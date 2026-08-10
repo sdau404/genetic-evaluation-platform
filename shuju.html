@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>遗传评估数据 - 遗传改良信息服务平台</title>
+    <title>遗传评估数据 - 山东省奶牛遗传改良信息服务平台</title>
     <!-- 图标库 -->
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- ECharts -->
@@ -27,7 +27,7 @@
             --clr-blue: #2980b9;
             --clr-blue-light: #3498db;
             --radius-sm: 8px;
-            --radius-md: 14px;
+            --radius-md: 12px;
             --radius-lg: 20px;
             --radius-btn: 30px;
             --transition-fast: 0.2s ease;
@@ -88,36 +88,21 @@
             align-items: center;
             height: 100%;
         }
-        /* ============ new顶部导航栏 ============ */
         .logo {
             display: flex;
             align-items: center;
             text-decoration: none;
             color: inherit;
+            gap: 12px;
         }
 
         .logo-img {
             height: 42px;
-            margin-right: 12px;
         }
 
         .site-title {
             font-size: 1.2rem;
             font-weight: bold;
-        }
-
-/* ============ old顶部导航栏 ============ */
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background-color: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: var(--primary);
-            flex-shrink: 0;
         }
 
         .logo h1 {
@@ -349,6 +334,13 @@
             box-shadow: var(--shadow-card);
             padding: 24px 28px;
             margin-bottom: 28px;
+            animation: fadeInUp 0.45s ease forwards;
+        }
+        .panel:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+        .panel:nth-child(3) {
+            animation-delay: 0.1s;
         }
         .panel h3 {
             font-size: 20px;
@@ -374,7 +366,7 @@
             align-items: center;
             margin-bottom: 18px;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 42px;
         }
         .panel-header h3 {
             margin-bottom: 0;
@@ -543,6 +535,7 @@
         }
         tbody tr:hover {
             background-color: #f9f7f2;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.05);
         }
         tbody tr:last-child {
             border-bottom: none;
@@ -569,6 +562,13 @@
             gap: 6px;
             margin-top: 24px;
             flex-wrap: wrap;
+        }
+        /* 分页页码容器 - 强制横向排列 */
+        #page-numbers {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
         }
         .pagination button {
             width: 36px;
@@ -606,7 +606,24 @@
             color: var(--clr-gray-light);
             user-select: none;
         }
+        /* 跳转输入框样式 */
+        .page-jump {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--clr-gray);
+            margin-left: 8px;
+        }
 
+        .page-jump input {
+            width: 60px;
+            padding: 4px 6px;
+            border: 1.5px solid var(--clr-border);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 13px;
+        }
         /* ============ 图表网格 ============ */
         .chart-grid {
             display: grid;
@@ -618,7 +635,12 @@
             border-radius: var(--radius-sm);
             border: 1px solid var(--clr-border);
             padding: 16px;
+            overflow-x: auto;          /* 内容过宽时出现横向滚动条 */
+            overflow-y: visible;       /* 垂直方向正常显示 */
+            min-width: 0;              /* 防止 flex/grid 子项撑开容器 */
         }
+
+
         .chart-card h4 {
             font-size: 14px;
             font-weight: 700;
@@ -629,6 +651,7 @@
         .chart-inner {
             width: 100%;
             height: 280px;
+            min-width: 0;              /* 同上，允许收缩 */
         }
 
         /* ============ 模态框 ============ */
@@ -769,6 +792,16 @@
                 transform: rotate(360deg);
             }
         }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         /* ============ 页脚 ============ */
         .footer {
@@ -884,24 +917,10 @@
             .pageTitle {
                 font-size: 26px;
             }
-            .logo h1 {
-                font-size: 17px;
-            }
         }
         @media (max-width: 768px) {
             .header {
                 height: 58px;
-            }
-            .header .container {
-                flex-direction: row;
-                gap: 0;
-            }
-            .logo h1 {
-                font-size: 15px;
-                letter-spacing: 0;
-            }
-            .logo i {
-                font-size: 22px;
             }
             .nav {
                 display: none;
@@ -989,12 +1008,6 @@
             .container {
                 width: 94%;
             }
-            .logo h1 {
-                font-size: 13px;
-            }
-            .logo i {
-                font-size: 19px;
-            }
             .pageTitle {
                 font-size: 20px;
             }
@@ -1022,26 +1035,6 @@
             }
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .panel {
-            animation: fadeInUp 0.45s ease forwards;
-        }
-        .panel:nth-child(2) {
-            animation-delay: 0.05s;
-        }
-        .panel:nth-child(3) {
-            animation-delay: 0.1s;
-        }
-
         @media print {
             .header,
             .footer,
@@ -1063,6 +1056,46 @@
                 grid-template-columns: 1fr;
             }
         }
+        .sort-icon {
+            margin-left: 5px;
+            font-size: 12px;
+            color: #999;
+        }
+        th[data-sort]:hover {
+            background-color: #f0f0f0;
+        }
+        .page-jump {
+            margin-left: 10px;
+            font-size: 13px;
+        }
+        .page-jump input {
+            width: 50px;
+            text-align: center;
+            padding: 4px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 20px;
+           border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+        }
+        .close-modal {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+        }
     </style>
 </head>
 <body>
@@ -1070,9 +1103,7 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <div class="logo">
-                     <img src="assets/image/logo.png" alt="平台Logo" class="logo-img">
-                </div>
+                <img src="assets/image/logo.png" alt="平台Logo" class="logo-img">
                 <h1>山东省奶牛遗传改良信息服务平台</h1>
             </div>
             <nav class="nav">
@@ -1117,49 +1148,55 @@
 
         <h2 class="pageTitle">遗传评估数据</h2>
 
-        <!-- 数据查询面板 -->
-        <div class="panel">
-            <h3>数据查询</h3>
-            <form id="data-query-form" class="form-grid">
-                <div class="form-group">
-                    <label for="pig-breed">牛种</label>
-                    <select id="pig-breed">
-                        <option value="all">全部</option>
-                        <option value="duroc">杜洛克</option>
-                        <option value="landrace">长白牛</option>
-                        <option value="yorkshire">大白牛</option>
-                        <option value="local">地方牛种</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="evaluation-index">评估指标</label>
-                    <select id="evaluation-index">
-                        <option value="daily_gain">日增重</option>
-                        <option value="lean_rate">瘦肉率</option>
-                        <option value="backfat">背膘厚</option>
-                        <option value="reproduction">繁殖力</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>时间范围</label>
-                    <div class="date-range">
-                        <input type="date" id="start-date" value="2024-01-01">
-                        <span>至</span>
-                        <input type="date" id="end-date" value="2025-03-01">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="individual-id">个体ID</label>
-                    <div class="btn-group">
-                        <input type="text" id="individual-id" placeholder="请输入" style="flex:1;min-width:100px;">
-                        <button type="submit" class="btn btn-primary btn-sm">查询</button>
-                        <button type="reset" class="btn btn-outline btn-sm">重置</button>
-                    </div>
-                </div>
-            </form>
+        <!-- 数据查询面板【已优化奶牛专用筛选】 -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3>遗传数据筛选查询</h3>
+            <button id="reset-all-btn" class="btn btn-outline btn-sm" type="button">
+                <i class="fa-solid fa-eraser"></i> 重置全部筛选
+            </button>
         </div>
+        <form id="data-query-form" class="form-grid" onsubmit="return false;">
+            
+            <div class="form-group">
+                <label for="farm-select"><i class="fa-solid fa-house-chimney"></i> 所属牧场</label>
+                <select id="farm-select">
+                    <option value="all">全部牧场</option>
+                    <option value="dezhou">德州视界</option>
+                    <option value="huaao">华澳大地</option>
+                    <option value="linqing">临清乳泰</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fa-solid fa-calendar-days"></i> 测定时间范围</label>
+                <div class="date-range">
+                    <input type="date" id="start-date" value="2024-01-01">
+                    <span>至</span>
+                    <input type="date" id="end-date" value="2025-03-01">
+                </div>
+            </div>
 
-        <!-- 查询结果 -->
+        <!--    <div class="form-group">
+                <label><i class="fa-solid fa-chart-line"></i> 产奶GEBV范围</label>
+                <div class="date-range">
+                    <input type="number" id="gebv-milk-min" placeholder="最小值" step="0.01">
+                    <span>-</span>
+                    <input type="number" id="gebv-milk-max" placeholder="最大值" step="0.01">
+                </div>
+            </div>-->
+            <div class="form-group">
+                <label for="individual-id"><i class="fa-solid fa-hashtag"></i> 奶牛个体ID</label>
+                <div class="btn-group">
+                    <input type="text" id="individual-id" placeholder="输入奶牛ID ">
+                    <button type="submit" id="search-btn" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i> 查询
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+        <!-- 查询结果【表头替换奶牛性状】 -->
         <div class="panel">
             <div class="panel-header">
                 <h3>查询结果</h3>
@@ -1170,134 +1207,36 @@
                     </button>
                 </div>
             </div>
+        </div>
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>个体ID</th>
-                            <th>性别</th>
-                            <th>100公斤日龄体重</th>
-                            <th>100公斤日龄体重育种值</th>
-                            <th>100公斤背膘厚</th>
-                            <th>育种值估计</th>
+                            <th data-sort="id">个体ID <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="farm">牧场名称 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="birthday">出生日期 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="gender">胎次 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th>操作</th>
                         </tr>
                     </thead>
-                    <tbody id="result-table-body">
-                        <tr>
-                            <td>YYSDYS322005110</td>
-                            <td>母</td>
-                            <td>145.46249</td>
-                            <td>9.34985</td>
-                            <td class="highlight-value">0.514</td>
-                            <td><button class="btn-link" onclick="showDataDetails('D1001')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005111</td>
-                            <td>母</td>
-                            <td>159.52437</td>
-                            <td>15.56904</td>
-                            <td class="highlight-value">0.534</td>
-                            <td><button class="btn-link" onclick="showDataDetails('L2034')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005112</td>
-                            <td>母</td>
-                            <td>151.88286</td>
-                            <td>14.24505</td>
-                            <td class="highlight-value">0.529</td>
-                            <td><button class="btn-link" onclick="showDataDetails('Y3156')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005128</td>
-                            <td>母</td>
-                            <td>150.99287</td>
-                            <td>9.99148</td>
-                            <td class="highlight-value">0.519</td>
-                            <td><button class="btn-link" onclick="showDataDetails('L2035')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005160</td>
-                            <td>母</td>
-                            <td>159.08413</td>
-                            <td>11.57093</td>
-                            <td class="highlight-value">0.527</td>
-                            <td><button class="btn-link" onclick="showDataDetails('D1002')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005162</td>
-                            <td>母</td>
-                            <td>155.5355</td>
-                            <td>13.39661</td>
-                            <td class="highlight-value">0.528</td>
-                            <td><button class="btn-link" onclick="showDataDetails('Y3157')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005164</td>
-                            <td>母</td>
-                            <td>151.49561</td>
-                            <td>9.95633</td>
-                            <td class="highlight-value">0.519</td>
-                            <td><button class="btn-link" onclick="showDataDetails('D1003')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005166</td>
-                            <td>母</td>
-                            <td>168.9034</td>
-                            <td>11.44291</td>
-                            <td class="highlight-value">0.527</td>
-                            <td><button class="btn-link" onclick="showDataDetails('L2036')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005168</td>
-                            <td>母</td>
-                            <td>154.59388</td>
-                            <td>11.78041</td>
-                            <td class="highlight-value">0.527</td>
-                            <td><button class="btn-link" onclick="showDataDetails('Y3158')">详情</button></td>
-                        </tr>
-                        <tr>
-                            <td>YYSDYS322005179</td>
-                            <td>母</td>
-                            <td>140.56019</td>
-                            <td>9.56643</td>
-                            <td class="highlight-value">0.517</td>
-                            <td><button class="btn-link" onclick="showDataDetails('L2037')">详情</button></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="result-table-body"></tbody>
                 </table>
             </div>
             <!-- 分页 -->
-            <div class="pagination">
-                <button id="prev-page" disabled><i class="fa-solid fa-chevron-left"></i></button>
-                <button class="active">1</button>
-                <button>2</button>
-                <button>3</button>
-                <span class="ellipsis">…</span>
-                <button>8</button>
-                <button id="next-page"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
+        <div class="pagination" id="pagination-container">
+            <button id="prev-page" disabled><i class="fa-solid fa-chevron-left"></i></button>
+            <span id="page-numbers"></span> <!-- 动态生成页码 -->
+            <button id="next-page"><i class="fa-solid fa-chevron-right"></i></button>
+            <span class="page-jump">跳至 <input type="number" id="page-jump-input" min="1" style="width:60px;"> 页</span>
         </div>
 
-        <!-- 数据统计图表 -->
-        <div class="panel">
-            <h3>数据统计</h3>
-            <div class="chart-grid">
-                <div class="chart-card">
-                    <h4>各牛种BF_Phe年度平均值（2017-2025）</h4>
-                    <div id="bf-phe-chart" class="chart-inner"></div>
-                </div>
-                <div class="chart-card">
-                    <h4>各牛种AGE_Phe年度平均值（2017-2025）</h4>
-                    <div id="age-phe-chart" class="chart-inner"></div>
-                </div>
-                <div class="chart-card">
-                    <h4>各牛种性状GEBV年度平均值（2017-2026）</h4>
-                    <div id="gebv-trend-chart" class="chart-inner"></div>
-                </div>
-                <div class="chart-card">
-                    <h4>各牛种TNB_Phe年度平均值（2017-2025）</h4>
-                    <div id="tnb-phe-chart" class="chart-inner"></div>
-                </div>
+
+            <!-- 新增个体详情模态框 -->
+        <div id="detail-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>个体详细信息</h3>
+                <div id="detail-content"></div>
             </div>
         </div>
     </main>
@@ -1311,13 +1250,13 @@
                         <i class="fa-solid fa-dna"></i>
                         <h1>遗传改良信息服务平台</h1>
                     </div>
-                    <p>面向科研项目的专业数据平台，提供动物遗传育种领域一体化服务</p>
+                    <p>面向科研项目的专业数据平台，提供奶牛遗传育种领域一体化服务</p>
                 </div>
                 <div class="footerGroup">
                     <h3>快速链接</h3>
                     <ul>
-                        <li><a href="index.html">首页</a></li>
-                        <li><a href="data.html">遗传评估数据</a></li>
+                        <li><a href="cow.html">首页</a></li>
+                        <li><a href="shuju.html">遗传评估数据</a></li>
                         <li><a href="show.html">优良牛种展览</a></li>
                     </ul>
                 </div>
@@ -1360,379 +1299,366 @@
     </div>
 
     <script>
-        (function() {
-            // ============ 移动端菜单 ============
-            const mobileBtn = document.getElementById('mobileBtn');
-            const closeBtn = document.getElementById('closeBtn');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const menuOverlay = document.getElementById('menuOverlay');
-            const body = document.body;
+(function() {
+    // ========== 数据与状态 ==========
+    const rawData = [
+        { id: '37DZ12231266', farm: '德州视界', birthday: '2023-06-03', gender: '1', milk_gebv: 7.26779, fat_gebv: 6.00604, protein_gebv: 10.34, scs: 10.1095, persistency: 0.24303, fertility: 1.33847, udder: 1.5284, feet_legs: 1.37268 },
+        { id: '37DZ12231526', farm: '德州视界', birthday: '2023-06-18', gender: '1', milk_gebv: 7.41535, fat_gebv: 6.15731, protein_gebv: 10.722, scs: 10.4401, persistency: 0.25362, fertility: 1.39742, udder: 1.59152, feet_legs: 1.40353 },
+        { id: '37DZ12231194', farm: '德州视界', birthday: '2023-05-29', gender: '1', milk_gebv: 7.49594, fat_gebv: 6.27219, protein_gebv: 10.5752, scs: 10.216, persistency: 0.248567, fertility: 1.38709, udder: 1.56071, feet_legs: 1.37985 },
+        { id: '37DZ12231799', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.4496, fat_gebv: 6.14476, protein_gebv: 10.6351, scs: 10.3651, persistency: 0.249017, fertility: 1.37431, udder: 1.56619, feet_legs: 1.41355 },
+        { id: '37DZ12231954', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.42803, fat_gebv: 6.20882, protein_gebv: 10.6922, scs: 10.405, persistency: 0.251474, fertility: 1.39494, udder: 1.57863, feet_legs: 1.39923 },
+        { id: '37DZ12231852', farm: '德州视界', birthday: '2023-07-10', gender: '1', milk_gebv: 7.49717, fat_gebv: 6.22873, protein_gebv: 10.7855, scs: 10.4875, persistency: 0.253546, fertility: 1.4082, udder: 1.59076, feet_legs: 1.40795 },
+        { id: '37DZ12231574', farm: '德州视界', birthday: '2023-06-20', gender: '1', milk_gebv: 7.37094, fat_gebv: 6.13675, protein_gebv: 10.6835, scs: 10.3991, persistency: 0.251485, fertility: 1.39248, udder: 1.57998, feet_legs: 1.39999 },
+        { id: '37DZ12231883', farm: '德州视界', birthday: '2023-07-11', gender: '1', milk_gebv: 7.31263, fat_gebv: 5.70414, protein_gebv: 10.0603, scs: 9.66959, persistency: 0.237741, fertility: 1.33283, udder: 1.48896, feet_legs: 1.30359 },
+        { id: '37DZ12231285', farm: '德州视界', birthday: '2023-06-04', gender: '1', milk_gebv: 7.46679, fat_gebv: 6.24757, protein_gebv: 10.8114, scs: 10.5351, persistency: 0.253935, fertility: 1.40037, udder: 1.59562, feet_legs: 1.42434 },
+        { id: '37DZ12231304', farm: '德州视界', birthday: '2023-06-05', gender: '1', milk_gebv: 7.43034, fat_gebv: 6.2007, protein_gebv: 10.7629, scs: 10.4792, persistency: 0.253434, fertility: 1.40132, udder: 1.58935, feet_legs: 1.41183 },
+        { id: '37DZ12231732', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.39614, fat_gebv: 6.19521, protein_gebv: 10.6865, scs: 10.4263, persistency: 0.251305, fertility: 1.3898, udder: 1.57878, feet_legs: 1.40314 },
+        { id: '37DZ12231808', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.18582, fat_gebv: 5.91536, protein_gebv: 10.2729, scs: 9.95841, persistency: 0.241697, fertility: 1.3464, udder: 1.5158, feet_legs: 1.34159 },
+        { id: '37DZ12231437', farm: '德州视界', birthday: '2023-06-13', gender: '1', milk_gebv: 7.6559, fat_gebv: 6.06821, protein_gebv: 10.1942, scs: 9.88049, persistency: 0.239648, fertility: 1.33384, udder: 1.50398, feet_legs: 1.34384 },
+        { id: '37DZ12231703', farm: '德州视界', birthday: '2023-06-30', gender: '1', milk_gebv: 7.25742, fat_gebv: 5.97987, protein_gebv: 10.0424, scs: 9.71983, persistency: 0.236185, fertility: 1.31534, udder: 1.48009, feet_legs: 1.32338 },
+        { id: '37DZ12231965', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.38663, fat_gebv: 6.15987, protein_gebv: 10.6911, scs: 10.4035, persistency: 0.251631, fertility: 1.39302, udder: 1.58012, feet_legs: 1.40135 },
+        { id: '37DZ12231383', farm: '德州视界', birthday: '2023-06-09', gender: '1', milk_gebv: 7.27852, fat_gebv: 6.0288, protein_gebv: 10.3561, scs: 10.118, persistency: 0.243481, fertility: 1.34208, udder: 1.53104, feet_legs: 1.37491 },
+        { id: '37DZ12231958', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.30153, fat_gebv: 6.05343, protein_gebv: 10.4, scs: 10.1635, persistency: 0.24455, fertility: 1.3446, udder: 1.53807, feet_legs: 1.38817 },
+        { id: '37DZ12231339', farm: '德州视界', birthday: '2023-06-07', gender: '1', milk_gebv: 7.22924, fat_gebv: 5.95089, protein_gebv: 10.235, scs: 10.0096, persistency: 0.24075, fertility: 1.32708, udder: 1.51314, feet_legs: 1.35905 },
+        { id: '37DZ12231713', farm: '德州视界', birthday: '2023-07-01', gender: '1', milk_gebv: 7.50987, fat_gebv: 6.25364, protein_gebv: 10.8722, scs: 10.5733, persistency: 0.25648, fertility: 1.41725, udder: 1.61087, feet_legs: 1.42345 },
+        { id: '37DZ12231974', farm: '德州视界', birthday: '2023-07-16', gender: '1', milk_gebv: 7.25749, fat_gebv: 5.99464, protein_gebv: 10.3048, scs: 10.071, persistency: 0.242792, fertility: 1.33642, udder: 1.5244, feet_legs: 1.36874 },
+        { id: '37DZ12231787', farm: '德州视界', birthday: '2023-07-06', gender: '1', milk_gebv: 7.46819, fat_gebv: 6.22971, protein_gebv: 10.8011, scs: 10.5142, persistency: 0.25434, fertility: 1.40918, udder: 1.59727, feet_legs: 1.41609 },
+        { id: '37DZ12230936', farm: '德州视界', birthday: '2023-05-06', gender: '1', milk_gebv: 7.19177, fat_gebv: 5.91935, protein_gebv: 10.151, scs: 9.92883, persistency: 0.239024, fertility: 1.31675, udder: 1.50094, feet_legs: 1.39663 },
+        { id: '37DZ12230658', farm: '德州视界', birthday: '2023-04-07', gender: '1', milk_gebv: 7.27189, fat_gebv: 6.02992, protein_gebv: 10.4805, scs: 10.1995, persistency: 0.24752, fertility: 1.36351, udder: 1.55394, feet_legs: 1.37809 },
+        { id: '37DZ12230921', farm: '德州视界', birthday: '2023-05-04', gender: '1', milk_gebv: 7.59216, fat_gebv: 6.31069, protein_gebv: 10.9296, scs: 10.6242, persistency: 0.256963, fertility: 1.42511, udder: 1.61385, feet_legs: 1.42563 },
+        { id: '37DZ12230881', farm: '德州视界', birthday: '2023-04-30', gender: '1', milk_gebv: 7.355, fat_gebv: 6.02998, protein_gebv: 10.4257, scs: 10.1683, persistency: 0.245109, fertility: 1.35573, udder: 1.54028, feet_legs: 1.37926 },
+        { id: '37DZ12230694', farm: '德州视界', birthday: '2023-04-11', gender: '1', milk_gebv: 7.28271, fat_gebv: 6.01995, protein_gebv: 10.1301, scs: 9.82245, persistency: 0.238135, fertility: 1.32164, udder: 1.49435, feet_legs: 1.33862 },
+        { id: '37DZ12231768', farm: '德州视界', birthday: '2023-07-04', gender: '1', milk_gebv: 7.38336, fat_gebv: 6.14323, protein_gebv: 10.6851, scs: 10.3804, persistency: 0.251482, fertility: 1.39589, udder: 1.57838, feet_legs: 1.39507 },
+        { id: '37DZ12231618', farm: '德州视界', birthday: '2023-06-24', gender: '1', milk_gebv: 7.48323, fat_gebv: 6.25331, protein_gebv: 10.7899, scs: 10.5575, persistency: 0.253625, fertility: 1.40159, udder: 1.59345, feet_legs: 1.41864 },
+        { id: '37DZ12231594', farm: '德州视界', birthday: '2023-06-22', gender: '1', milk_gebv: 7.38003, fat_gebv: 6.09117, protein_gebv: 10.4621, scs: 10.2106, persistency: 0.245893, fertility: 1.35783, udder: 1.54566, feet_legs: 1.38612 },
+        { id: '37DZ12231729', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.48581, fat_gebv: 6.27088, protein_gebv: 10.8058, scs: 10.5327, persistency: 0.2541, fertility: 1.40624, udder: 1.59496, feet_legs: 1.41887 },
+        { id: '37DZ12231694', farm: '德州视界', birthday: '2023-06-29', gender: '1', milk_gebv: 7.35453, fat_gebv: 6.10911, protein_gebv: 10.6334, scs: 10.2994, persistency: 0.25053, fertility: 1.39366, udder: 1.57145, feet_legs: 1.38213 },
+        { id: '37DZ12231608', farm: '德州视界', birthday: '2023-06-23', gender: '1', milk_gebv: 7.28825, fat_gebv: 6.04654, protein_gebv: 10.4198, scs: 10.1168, persistency: 0.24515, fertility: 1.36216, udder: 1.53706, feet_legs: 1.36624 },
+        { id: '37DZ12231796', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.73281, fat_gebv: 6.46549, protein_gebv: 11.1769, scs: 10.933, persistency: 0.262863, fertility: 1.44394, udder: 1.65261, feet_legs: 1.47416 },
+        { id: '37DZ12231344', farm: '德州视界', birthday: '2023-06-07', gender: '1', milk_gebv: 7.56355, fat_gebv: 6.31778, protein_gebv: 10.8954, scs: 10.6185, persistency: 0.256181, fertility: 1.41643, udder: 1.60924, feet_legs: 1.43073 },
+        { id: '37DZ12231131', farm: '德州视界', birthday: '2023-05-24', gender: '1', milk_gebv: 7.40918, fat_gebv: 6.15323, protein_gebv: 10.6828, scs: 10.3698, persistency: 0.251515, fertility: 1.39414, udder: 1.57877, feet_legs: 1.39848 },
+        { id: '37DZ12231452', farm: '德州视界', birthday: '2023-06-14', gender: '1', milk_gebv: 7.32415, fat_gebv: 6.01083, protein_gebv: 9.88563, scs: 9.49481, persistency: 0.232712, fertility: 1.30792, udder: 1.45592, feet_legs: 1.28707 },
+        { id: '37DZ12231635', farm: '德州视界', birthday: '2023-06-25', gender: '1', milk_gebv: 7.50938, fat_gebv: 6.33916, protein_gebv: 10.8711, scs: 10.66, persistency: 0.255527, fertility: 1.40673, udder: 1.60677, feet_legs: 1.43645 },
+        { id: '37DZ12231466', farm: '德州视界', birthday: '2023-06-15', gender: '1', milk_gebv: 7.28053, fat_gebv: 5.98582, protein_gebv: 10.311, scs: 10.0689, persistency: 0.242441, fertility: 1.33907, udder: 1.5234, feet_legs: 1.36572 },
+        { id: '37DZ12231728', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.46179, fat_gebv: 6.10328, protein_gebv: 10.5036, scs: 10.2267, persistency: 0.246699, fertility: 1.36895, udder: 1.55096, feet_legs: 1.38505 },
+        { id: '37DZ12231679', farm: '德州视界', birthday: '2023-06-28', gender: '1', milk_gebv: 7.33006, fat_gebv: 6.03965, protein_gebv: 10.1946, scs: 9.87357, persistency: 0.239408, fertility: 1.33353, udder: 1.50246, feet_legs: 1.34403 }
+    ];
 
-            function openMenu() {
-                mobileMenu.classList.add('show');
-                menuOverlay.classList.add('show');
-                body.style.overflow = 'hidden';
-                setTimeout(() => closeBtn.focus(), 350);
-            }
+    let filteredData = [...rawData];
+    let currentSort = { field: null, order: 'asc' };
+    let currentPage = 1;
+    const pageSize = 10;
 
-            function closeMenu() {
-                mobileMenu.classList.remove('show');
-                menuOverlay.classList.remove('show');
-                body.style.overflow = '';
-                mobileBtn.focus();
-            }
-            if (mobileBtn && closeBtn && mobileMenu && menuOverlay) {
-                mobileBtn.addEventListener('click', openMenu);
-                closeBtn.addEventListener('click', closeMenu);
-                menuOverlay.addEventListener('click', closeMenu);
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape' && mobileMenu.classList.contains('show')) {
-                        closeMenu();
-                    }
-                });
-                mobileMenu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => setTimeout(closeMenu, 150));
-                });
-                let prevW = window.innerWidth;
-                window.addEventListener('resize', function() {
-                    const curW = window.innerWidth;
-                    if ((prevW <= 768 && curW > 768) || (prevW > 768 && curW <= 768)) {
-                        if (mobileMenu.classList.contains('show')) closeMenu();
-                    }
-                    prevW = curW;
-                });
-            }
+    // ========== 移动端菜单 ==========
+    const mobileBtn = document.getElementById('mobileBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const body = document.body;
 
-            // ============ 模态框 ============
-            const modalOverlay = document.getElementById('modal-overlay');
-            const modalTitle = document.getElementById('modal-title');
-            const modalContent = document.getElementById('modal-content');
-            const closeModalBtn = document.getElementById('close-modal-btn');
-            const modalCloseFooter = document.getElementById('modal-close-footer');
+    function openMenu() {
+        mobileMenu.classList.add('show');
+        menuOverlay.classList.add('show');
+        body.style.overflow = 'hidden';
+        setTimeout(() => closeBtn.focus(), 350);
+    }
 
-            function openModal(title, content) {
-                modalTitle.textContent = title;
-                modalContent.innerHTML = content;
-                modalOverlay.classList.add('show');
-                body.style.overflow = 'hidden';
-            }
+    function closeMenu() {
+        mobileMenu.classList.remove('show');
+        menuOverlay.classList.remove('show');
+        body.style.overflow = '';
+        mobileBtn.focus();
+    }
 
-            function closeModalFunc() {
-                modalOverlay.classList.remove('show');
-                body.style.overflow = '';
+    if (mobileBtn && closeBtn && mobileMenu && menuOverlay) {
+        mobileBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('show')) {
+                closeMenu();
             }
-            if (closeModalBtn) closeModalBtn.addEventListener('click', closeModalFunc);
-            if (modalCloseFooter) modalCloseFooter.addEventListener('click', closeModalFunc);
-            if (modalOverlay) {
-                modalOverlay.addEventListener('click', function(e) {
-                    if (e.target === modalOverlay) closeModalFunc();
-                });
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
-                        closeModalFunc();
-                    }
-                });
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setTimeout(closeMenu, 150));
+        });
+        let prevW = window.innerWidth;
+        window.addEventListener('resize', function() {
+            const curW = window.innerWidth;
+            if ((prevW <= 768 && curW > 768) || (prevW > 768 && curW <= 768)) {
+                if (mobileMenu.classList.contains('show')) closeMenu();
             }
+            prevW = curW;
+        });
+    }
 
-            // ============ 数据详情 ============
-            window.showDataDetails = function(id) {
-                let pigType = '',
-                    dailyGain = 0,
-                    leanRate = 0,
-                    breedingValue = 0;
-                const map = {
-                    'D1001': ['杜洛克', 856, 68.2, 12.5],
-                    'L2034': ['长白猪', 792, 66.8, 9.2],
-                    'Y3156': ['大白猪', 823, 67.5, 10.8],
-                    'L2035': ['长白猪', 785, 66.3, 8.7],
-                    'D1002': ['杜洛克', 842, 67.8, 11.9],
-                    'Y3157': ['大白猪', 815, 67.2, 10.5],
-                    'D1003': ['杜洛克', 862, 68.5, 12.8],
-                    'L2036': ['长白猪', 798, 66.5, 9.5],
-                    'Y3158': ['大白猪', 828, 67.8, 11.0],
-                    'L2037': ['长白猪', 780, 66.0, 8.5]
-                };
-                if (map[id]) {
-                    [pigType, dailyGain, leanRate, breedingValue] = map[id];
-                }
-                const content = `
-                    <div style="margin-bottom:20px;">
-                        <h4 style="font-weight:700;margin-bottom:10px;color:#222;">个体基本信息</h4>
-                        <div class="detail-grid">
-                            <div class="detail-item"><div class="detail-label">个体ID</div><div class="detail-value">${id}</div></div>
-                            <div class="detail-item"><div class="detail-label">猪种</div><div class="detail-value">${pigType}</div></div>
-                            <div class="detail-item"><div class="detail-label">日龄</div><div class="detail-value">180天</div></div>
-                            <div class="detail-item"><div class="detail-label">性别</div><div class="detail-value">公</div></div>
-                        </div>
-                    </div>
-                    <div style="margin-bottom:20px;">
-                        <h4 style="font-weight:700;margin-bottom:10px;color:#222;">生产性能指标</h4>
-                        <div class="detail-grid">
-                            <div class="detail-item"><div class="detail-label">日增重(g)</div><div class="detail-value">${dailyGain}</div></div>
-                            <div class="detail-item"><div class="detail-label">瘦肉率(%)</div><div class="detail-value">${leanRate}</div></div>
-                            <div class="detail-item"><div class="detail-label">背膘厚(mm)</div><div class="detail-value">12.5</div></div>
-                            <div class="detail-item"><div class="detail-label">眼肌面积(cm²)</div><div class="detail-value">45.2</div></div>
-                        </div>
-                    </div>
-                    <div style="margin-bottom:20px;">
-                        <h4 style="font-weight:700;margin-bottom:10px;color:#222;">遗传评估结果</h4>
-                        <div class="detail-grid">
-                            <div class="detail-item"><div class="detail-label">综合育种值</div><div class="detail-value accent">+${breedingValue}</div></div>
-                            <div class="detail-item"><div class="detail-label">日增重育种值</div><div class="detail-value accent">+${(breedingValue*0.4).toFixed(1)}</div></div>
-                            <div class="detail-item"><div class="detail-label">瘦肉率育种值</div><div class="detail-value accent">+${(breedingValue*0.3).toFixed(1)}</div></div>
-                            <div class="detail-item"><div class="detail-label">繁殖力育种值</div><div class="detail-value accent">+${(breedingValue*0.3).toFixed(1)}</div></div>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 style="font-weight:700;margin-bottom:10px;color:#222;">遗传进展曲线</h4>
-                        <div style="background:#fff;border:1px solid #e0dcd5;border-radius:8px;padding:16px;">
-                            <div id="detail-chart" style="width:100%;height:300px;"></div>
-                        </div>
-                    </div>
-                `;
-                openModal('个体' + id + '详情', content);
-                setTimeout(() => {
-                    const chartDom = document.getElementById('detail-chart');
-                    if (chartDom && typeof echarts !== 'undefined') {
-                        const chart = echarts.init(chartDom);
-                        chart.setOption({
-                            tooltip: { trigger: 'axis' },
-                            legend: { data: ['EBV值', '群体均值'], bottom: 0 },
-                            grid: { left: '3%', right: '4%', bottom: '15%', top: '8%',
-                            containLabel: true },
-                            xAxis: { type: 'category', data: ['2020', '2021', '2022', '2023',
-                                    '2024', '2025'
-                                ] },
-                            yAxis: { type: 'value' },
-                            series: [
-                                { name: 'EBV值', type: 'line', data: [2.1, 3.5, 5.8, 8.2, 10.5,
-                                        breedingValue
-                                    ], lineStyle: { color: '#2980B9' },
-                                    itemStyle: { color: '#2980B9' } },
-                                { name: '群体均值', type: 'line', data: [0, 0.5, 1.2, 2.0, 3.1,
-                                        4.5
-                                    ], lineStyle: { color: '#7F8C8D' },
-                                    itemStyle: { color: '#7F8C8D' } }
-                            ]
-                        });
-                        window.addEventListener('resize', () => chart.resize());
-                    }
-                }, 150);
-            };
+    // ========== 模态框通用方法 ==========
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalCloseFooter = document.getElementById('modal-close-footer');
 
-            // ============ 查询表单 ============
-            const dataQueryForm = document.getElementById('data-query-form');
-            if (dataQueryForm) {
-                dataQueryForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const pigBreed = document.getElementById('pig-breed').value;
-                    const individualId = document.getElementById('individual-id').value;
-                    let resultCount = 156;
-                    let resultMessage = '共 ' + resultCount + ' 条记录';
-                    if (pigBreed !== 'all') {
-                        resultCount = Math.floor(Math.random() * 50) + 20;
-                        const breedSelect = document.getElementById('pig-breed');
-                        resultMessage = '共 ' + resultCount + ' 条记录 (猪种: ' + breedSelect.options[
-                            breedSelect.selectedIndex].text + ')';
-                    }
-                    if (individualId) {
-                        resultCount = Math.floor(Math.random() * 5) + 1;
-                        resultMessage = '共 ' + resultCount + ' 条记录 (个体ID: ' + individualId + ')';
-                    }
-                    document.getElementById('result-count').textContent = resultMessage;
-                });
-            }
+    function openModal(title, content) {
+        modalTitle.textContent = title;
+        modalContent.innerHTML = content;
+        modalOverlay.classList.add('show');
+        body.style.overflow = 'hidden';
+    }
 
-            // ============ 导出数据 ============
-            const exportDataBtn = document.getElementById('export-data-btn');
-            if (exportDataBtn) {
-                exportDataBtn.addEventListener('click', function() {
-                    const exportContent = `
-                        <div style="text-align:center;padding:20px 0;">
-                            <div class="spinner"></div>
-                            <p style="font-size:16px;color:#222;margin-bottom:12px;">正在导出数据，请稍候...</p>
-                            <div class="progress-bar">
-                                <div id="export-progress" class="progress-fill" style="width:0%;"></div>
-                            </div>
-                            <p id="export-status" style="font-size:13px;color:#999;margin-top:8px;">准备导出</p>
-                        </div>
-                    `;
-                    openModal('导出数据', exportContent);
-                    let progress = 0;
-                    const progressFill = document.getElementById('export-progress');
-                    const statusText = document.getElementById('export-status');
-                    const interval = setInterval(() => {
-                        progress += 5;
-                        if (progressFill) progressFill.style.width = progress + '%';
-                        if (statusText) {
-                            if (progress < 30) statusText.textContent = '正在收集数据...';
-                            else if (progress < 60) statusText.textContent = '正在处理数据...';
-                            else if (progress < 90) statusText.textContent = '正在生成文件...';
-                            else statusText.textContent = '准备下载...';
-                        }
-                        if (progress >= 100) {
-                            clearInterval(interval);
-                            setTimeout(() => {
-                                let csvContent =
-                                    '个体ID,猪种,日增重(g),瘦肉率(%),背膘厚(mm),育种值\n';
-                                document.querySelectorAll('#result-table-body tr').forEach(
-                                    row => {
-                                        const cells = row.querySelectorAll('td');
-                                        if (cells.length >= 5) {
-                                            const cid = cells[0].textContent.trim();
-                                            const breed = cells[1].textContent.trim();
-                                            const gain = cells[2].textContent.trim();
-                                            const lean = cells[3].textContent.trim();
-                                            const val = cells[4].textContent.trim()
-                                                .replace(/[+\s]/g, '');
-                                            const backfat = (Math.random() * 5 + 10).toFixed(
-                                                1);
-                                            csvContent +=
-                                                `${cid},${breed},${gain},${lean},${backfat},${val}\n`;
-                                        }
-                                    });
-                                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                                const url = URL.createObjectURL(blob);
-                                const link = document.createElement('a');
-                                link.href = url;
-                                const breedSelect = document.getElementById('pig-breed');
-                                const breedText = breedSelect ? breedSelect.options[breedSelect
-                                    .selectedIndex].text : '全部';
-                                const indexSelect = document.getElementById('evaluation-index');
-                                const indexText = indexSelect ? indexSelect.options[indexSelect
-                                    .selectedIndex].text : '';
-                                const startDate = document.getElementById('start-date')?.value ||
-                                    '2024-01-01';
-                                const endDate = document.getElementById('end-date')?.value ||
-                                    '2025-03-01';
-                                link.download =
-                                    `遗传评估数据_${breedText}_${indexText}_${startDate}_to_${endDate}.csv`;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                                closeModalFunc();
-                            }, 500);
-                        }
-                    }, 100);
-                });
-            }
+    function closeModalFunc() {
+        modalOverlay.classList.remove('show');
+        body.style.overflow = '';
+    }
 
-            // ============ 初始化图表 ============
-            function initCharts() {
-                if (typeof echarts === 'undefined') return;
-                const bfPheChart = echarts.init(document.getElementById('bf-phe-chart'));
-                bfPheChart && bfPheChart.setOption({
-                    tooltip: { trigger: 'axis' },
-                    legend: { data: ['LL', 'DD', 'YY'], bottom: 0, formatter: function(n) { return { LL: '长白猪',
-                            DD: '杜洛克', YY: '大白猪' } [n] || n; } },
-                    grid: { left: '3%', right: '4%', bottom: '15%', top: '10%', containLabel: true },
-                    xAxis: { type: 'category', data: ['2017', '2018', '2019', '2020', '2021', '2022', '2023',
-                            '2024', '2025'
-                        ] },
-                    yAxis: { type: 'value', name: 'Average Phe', min: 7.5, max: 13.5 },
-                    series: [
-                        { name: 'LL', type: 'line', data: [null, 13.4, 12.4, 10.5, 10.8, 11.7, 10.5, 8.7,
-                                7.8
-                            ], itemStyle: { color: '#008000' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false },
-                        { name: 'DD', type: 'line', data: [null, null, 12.3, 10.8, 10.8, 9.8, 10.9, 10.8,
-                                8.7
-                            ], itemStyle: { color: '#FF0000' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false },
-                        { name: 'YY', type: 'line', data: [10.7, 10.7, 10.3, 10.5, 11.1, 11.1, 8.8, 9.8,
-                                null
-                            ], itemStyle: { color: '#0000FF' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false }
-                    ]
-                });
-                const agePheChart = echarts.init(document.getElementById('age-phe-chart'));
-                agePheChart && agePheChart.setOption({
-                    tooltip: { trigger: 'axis' },
-                    legend: { data: ['LL', 'DD', 'YY'], bottom: 0, formatter: function(n) { return { LL: '长白猪',
-                            DD: '杜洛克', YY: '大白猪' } [n] || n; } },
-                    grid: { left: '3%', right: '4%', bottom: '15%', top: '10%', containLabel: true },
-                    xAxis: { type: 'category', data: ['2017', '2018', '2019', '2020', '2021', '2022', '2023',
-                            '2024', '2025'
-                        ] },
-                    yAxis: { type: 'value', name: 'Average Phe', min: 135, max: 165 },
-                    series: [
-                        { name: 'LL', type: 'line', data: [null, 158, 149, 157, 155, 154, 156, 162,
-                            153
-                        ], itemStyle: { color: '#008000' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false },
-                        { name: 'DD', type: 'line', data: [null, null, 139, 157, 155, 165, 157, 149,
-                            161
-                        ], itemStyle: { color: '#FF0000' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false },
-                        { name: 'YY', type: 'line', data: [152, 155, 158, 154, 155, 155, 164, 160,
-                            null
-                        ], itemStyle: { color: '#0000FF' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false }
-                    ]
-                });
-                const gebvTrendChart = echarts.init(document.getElementById('gebv-trend-chart'));
-                gebvTrendChart && gebvTrendChart.setOption({
-                    tooltip: { trigger: 'axis' },
-                    legend: { data: ['LL-AGE', 'LL-BF', 'LL-TNB', 'DD-AGE', 'DD-BF', 'YY-AGE', 'YY-BF',
-                            'YY-TNB'
-                        ], bottom: 0, formatter: function(n) { const m = { 'LL-AGE': '长白-日龄',
-                                'LL-BF': '长白-背膘', 'LL-TNB': '长白-产仔数', 'DD-AGE': '杜洛克-日龄',
-                                'DD-BF': '杜洛克-背膘', 'YY-AGE': '大白-日龄', 'YY-BF': '大白-背膘',
-                                'YY-TNB': '大白-产仔数' }; return m[n] || n; } },
-                    grid: { left: '3%', right: '4%', bottom: '20%', top: '10%', containLabel: true },
-                    xAxis: { type: 'category', data: ['2017', '2018', '2019', '2020', '2021', '2022', '2023',
-                            '2024', '2025', '2026'
-                        ] },
-                    yAxis: { type: 'value', name: 'Average GEBV', min: -10, max: 30 },
-                    series: [
-                        { name: 'LL-AGE', type: 'line', data: [0, 0, -5, -3, 13, 5, 14, 25, 27, 8],
-                            itemStyle: { color: '#008000' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'LL-BF', type: 'line', data: [0, 0, 0, 0, 0, 1, 1, 2, 1, 0],
-                            itemStyle: { color: '#00A000' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'LL-TNB', type: 'line', data: [0, 0, 0, 0, 0, 1, 1, 1, 1, 0],
-                            itemStyle: { color: '#00C000' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'DD-AGE', type: 'line', data: [-5, -8, -7, -3, -1, 0, 2, 6, 5, 4],
-                            itemStyle: { color: '#FF0000' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'DD-BF', type: 'line', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                            itemStyle: { color: '#FF4000' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'YY-AGE', type: 'line', data: [0, 0, 0, -2, 2, 2, 1, 1, 0, 0],
-                            itemStyle: { color: '#0000FF' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'YY-BF', type: 'line', data: [0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
-                            itemStyle: { color: '#4040FF' }, symbol: 'circle', symbolSize: 6 },
-                        { name: 'YY-TNB', type: 'line', data: [0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
-                            itemStyle: { color: '#8080FF' }, symbol: 'circle', symbolSize: 6 }
-                    ]
-                });
-                const tnbPheChart = echarts.init(document.getElementById('tnb-phe-chart'));
-                tnbPheChart && tnbPheChart.setOption({
-                    tooltip: { trigger: 'axis' },
-                    legend: { data: ['LL', 'YY'], bottom: 0, formatter: function(n) { return { LL: '长白猪',
-                            YY: '大白猪' } [n] || n; } },
-                    grid: { left: '3%', right: '4%', bottom: '15%', top: '10%', containLabel: true },
-                    xAxis: { type: 'category', data: ['2017', '2018', '2019', '2020', '2021', '2022', '2023',
-                            '2024', '2025'
-                        ] },
-                    yAxis: { type: 'value', name: 'Average Phe', min: 10, max: 18 },
-                    series: [
-                        { name: 'LL', type: 'line', data: [null, 14.0, 12.9, 12.9, 13.3, 11.0, 15.4, 16.3,
-                                16.9
-                            ], itemStyle: { color: '#008000' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false },
-                        { name: 'YY', type: 'line', data: [11.5, 13.0, 15.3, 13.8, 13.4, 13.9, 14.4, 15.1,
-                                15.2
-                            ], itemStyle: { color: '#0000FF' }, symbol: 'circle', symbolSize: 8,
-                            smooth: false }
-                    ]
-                });
-                window.addEventListener('resize', function() {
-                    bfPheChart && bfPheChart.resize();
-                    agePheChart && agePheChart.resize();
-                    gebvTrendChart && gebvTrendChart.resize();
-                    tnbPheChart && tnbPheChart.resize();
-                });
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModalFunc);
+    if (modalCloseFooter) modalCloseFooter.addEventListener('click', closeModalFunc);
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModalFunc();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                closeModalFunc();
             }
-            initCharts();
-        })();
-    </script>
+        });
+    }
+
+
+
+    // ========== 详情弹窗（仅基础信息 + 8个GEBV，两行） ==========
+    window.showDataDetails = function(id) {
+        // 从 rawData 中查找该个体
+        const item = rawData.find(d => d.id === id);
+        if (!item) {
+            openModal('错误', '<p>未找到该个体数据</p>');
+            return;
+        }
+
+        // 解构所有字段
+        const { farm, birthday, gender, milk_gebv, fat_gebv, protein_gebv, scs, persistency, fertility, udder, feet_legs } = item;
+
+        // 基础信息（四个）
+        const basicInfo = `
+            <div class="detail-item"><div class="detail-label">个体ID</div><div class="detail-value">${id}</div></div>
+            <div class="detail-item"><div class="detail-label">所属牧场</div><div class="detail-value">${farm}</div></div>
+            <div class="detail-item"><div class="detail-label">出生日期</div><div class="detail-value">${birthday}</div></div>
+            <div class="detail-item"><div class="detail-label">胎次</div><div class="detail-value">${gender}</div></div>
+        `;
+
+        // 8个GEBV，分两行（每行4个）
+        const gebvItems = [
+            { label: '初产日龄', value: milk_gebv },
+            { label: '初配日龄', value: fat_gebv },
+            { label: '空怀天数', value: protein_gebv },
+            { label: '首末次配种间隔', value: scs },
+            { label: '重复配种次数', value: persistency },
+            { label: '产犊间隔', value: fertility },
+            { label: '产后首配', value: udder },
+            { label: '妊娠长度', value: feet_legs }
+        ];
+
+        // 生成GEBV的HTML
+        const gebvHtml = gebvItems.map(item => `
+            <div class="detail-item">
+                <div class="detail-label">${item.label}</div>
+                <div class="detail-value accent">${item.value}</div>
+            </div>
+        `).join('');
+
+        const content = `
+            <div style="margin-bottom:24px;">
+                <h4 style="font-weight:700;margin-bottom:12px;color:#222;border-left:4px solid var(--clr-green);padding-left:10px;">个体基础信息</h4>
+                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    ${basicInfo}
+                </div>
+            </div>
+            <div>
+                <h4 style="font-weight:700;margin-bottom:12px;color:#222;border-left:4px solid var(--clr-green);padding-left:10px;">各性状基因组育种值GEBV</h4>
+                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    ${gebvHtml}
+                </div>
+            </div>
+        `;
+
+        openModal('个体 ' + id + ' 遗传评估详情', content);
+    };
+
+
+
+    // ========== 表格渲染与分页 ==========
+    function renderTable() {
+        const start = (currentPage - 1) * pageSize;
+        const pageData = filteredData.slice(start, start + pageSize);
+        const tbody = document.getElementById('result-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = pageData.map(item => `
+            <tr>
+                <td>${item.id}</td>
+                <td>${item.farm}</td>
+                <td>${item.birthday}</td>
+                <td>${item.gender}</td>
+                <td><button class="btn-link" onclick="showDataDetails('${item.id}')">详情</button></td>
+            </tr>
+        `).join('');
+        document.getElementById('result-count').textContent = `共 ${filteredData.length} 条记录`;
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
+        const pageNumbers = document.getElementById('page-numbers');
+        if (!pageNumbers) return;
+        let html = '';
+        for (let i = 1; i <= totalPages; i++) {
+            html += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        }
+        pageNumbers.innerHTML = html;
+        document.getElementById('prev-page').disabled = currentPage === 1;
+        document.getElementById('next-page').disabled = currentPage === totalPages;
+        const jumpInput = document.getElementById('page-jump-input');
+        if (jumpInput) jumpInput.value = currentPage;
+    }
+
+    // ========== 排序 ==========
+    function sortData(field) {
+        if (currentSort.field === field) {
+            currentSort.order = currentSort.order === 'asc' ? 'desc' : 'asc';
+        } else {
+            currentSort.field = field;
+            currentSort.order = 'asc';
+        }
+        filteredData.sort((a, b) => {
+            const valA = a[field];
+            const valB = b[field];
+            if (typeof valA === 'string') {
+                return currentSort.order === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            } else {
+                return currentSort.order === 'asc' ? valA - valB : valB - valA;
+            }
+        });
+        currentPage = 1;
+        renderTable();
+        updateSortIcons();
+    }
+
+    function updateSortIcons() {
+        document.querySelectorAll('.sort-icon').forEach(icon => {
+            const th = icon.parentElement;
+            const field = th.dataset.sort;
+            icon.className = 'sort-icon fa-solid fa-sort';
+            if (currentSort.field === field) {
+                icon.className = `sort-icon fa-solid fa-sort-${currentSort.order === 'asc' ? 'up' : 'down'}`;
+            }
+        });
+    }
+
+    // ========== 筛选 ==========
+    function applyFilters() {
+        const farm = document.getElementById('farm-select').value;
+        const genderSelect = document.getElementById('gender-select');
+        const gender = genderSelect ? genderSelect.value : 'all';
+        const milkMin = parseFloat(document.getElementById('gebv-milk-min')?.value) || -Infinity;
+        const milkMax = parseFloat(document.getElementById('gebv-milk-max')?.value) || Infinity;
+        const idSearch = document.getElementById('individual-id').value.trim().toLowerCase();
+
+        filteredData = rawData.filter(item => {
+            if (farm !== 'all' && item.farm !== farm) return false;
+            if (gender !== 'all' && item.gender !== gender) return false;
+            if (item.milk_gebv < milkMin || item.milk_gebv > milkMax) return false;
+            if (idSearch && !item.id.toLowerCase().includes(idSearch)) return false;
+            return true;
+        });
+        currentPage = 1;
+        renderTable();
+    }
+
+    // ========== 导出 CSV（修改列） ==========
+    function exportToCSV() {
+        const headers = ['个体ID', '牧场名称', '出生日期', '性别', '产奶GEBV', '乳脂率GEBV', '乳蛋白率GEBV', 'SCS', '泌乳持续力', '繁殖力', '乳房结构', '肢蹄结构'];
+        const rows = filteredData.map(item => [
+            item.id, item.farm, item.birthday, item.gender,
+            item.milk_gebv, item.fat_gebv, item.protein_gebv, item.scs,
+            item.persistency, item.fertility, item.udder, item.feet_legs
+        ]);
+        let csvContent = headers.join(',') + '\n';
+        rows.forEach(row => csvContent += row.join(',') + '\n');
+        const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `遗传数据_${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+    }
+
+    // ========== 查询表单提交与重置 ==========
+    const dataQueryForm = document.getElementById('data-query-form');
+    if (dataQueryForm) {
+        dataQueryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            applyFilters();
+        });
+
+        const resetAllBtn = document.getElementById('reset-all-btn');
+        if (resetAllBtn) {
+            resetAllBtn.addEventListener('click', function() {
+                dataQueryForm.reset();
+                applyFilters();
+            });
+        }
+    }
+
+    // ========== 导出按钮 ==========
+    const exportDataBtn = document.getElementById('export-data-btn');
+    if (exportDataBtn) {
+        exportDataBtn.addEventListener('click', exportToCSV);
+    }
+
+
+
+    // ========== 分页、排序事件绑定 ==========
+    const paginationContainer = document.getElementById('pagination-container');
+    if (paginationContainer) {
+        paginationContainer.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' && e.target.dataset.page) {
+                currentPage = parseInt(e.target.dataset.page);
+                renderTable();
+            }
+        });
+    }
+    document.getElementById('prev-page')?.addEventListener('click', function() {
+        if (currentPage > 1) { currentPage--; renderTable(); }
+    });
+    document.getElementById('next-page')?.addEventListener('click', function() {
+        const totalPages = Math.ceil(filteredData.length / pageSize);
+        if (currentPage < totalPages) { currentPage++; renderTable(); }
+    });
+    const pageJumpInput = document.getElementById('page-jump-input');
+    if (pageJumpInput) {
+        pageJumpInput.addEventListener('change', function() {
+            const page = parseInt(this.value);
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            if (!isNaN(page) && page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderTable();
+            }
+        });
+    }
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', function() {
+            sortData(this.dataset.sort);
+        });
+        th.style.cursor = 'pointer';
+    });
+
+    // ========== 初始渲染 ==========
+    renderTable();
+
+    // ========== 工具函数 ==========
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+})();
+</script>
 </body>
 </html>
