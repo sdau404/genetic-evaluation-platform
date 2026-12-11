@@ -1302,46 +1302,50 @@
 (function() {
     // ========== 数据与状态 ==========
     const rawData = [
-        { id: '37DZ12231266', farm: '德州视界', birthday: '2023-06-03', gender: '1', milk_gebv: 7.26779, fat_gebv: 6.00604, protein_gebv: 10.34, scs: 10.1095, persistency: 0.24303, fertility: 1.33847, udder: 1.5284, feet_legs: 1.37268 },
-        { id: '37DZ12231526', farm: '德州视界', birthday: '2023-06-18', gender: '1', milk_gebv: 7.41535, fat_gebv: 6.15731, protein_gebv: 10.722, scs: 10.4401, persistency: 0.25362, fertility: 1.39742, udder: 1.59152, feet_legs: 1.40353 },
-        { id: '37DZ12231194', farm: '德州视界', birthday: '2023-05-29', gender: '1', milk_gebv: 7.49594, fat_gebv: 6.27219, protein_gebv: 10.5752, scs: 10.216, persistency: 0.248567, fertility: 1.38709, udder: 1.56071, feet_legs: 1.37985 },
-        { id: '37DZ12231799', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.4496, fat_gebv: 6.14476, protein_gebv: 10.6351, scs: 10.3651, persistency: 0.249017, fertility: 1.37431, udder: 1.56619, feet_legs: 1.41355 },
-        { id: '37DZ12231954', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.42803, fat_gebv: 6.20882, protein_gebv: 10.6922, scs: 10.405, persistency: 0.251474, fertility: 1.39494, udder: 1.57863, feet_legs: 1.39923 },
-        { id: '37DZ12231852', farm: '德州视界', birthday: '2023-07-10', gender: '1', milk_gebv: 7.49717, fat_gebv: 6.22873, protein_gebv: 10.7855, scs: 10.4875, persistency: 0.253546, fertility: 1.4082, udder: 1.59076, feet_legs: 1.40795 },
-        { id: '37DZ12231574', farm: '德州视界', birthday: '2023-06-20', gender: '1', milk_gebv: 7.37094, fat_gebv: 6.13675, protein_gebv: 10.6835, scs: 10.3991, persistency: 0.251485, fertility: 1.39248, udder: 1.57998, feet_legs: 1.39999 },
-        { id: '37DZ12231883', farm: '德州视界', birthday: '2023-07-11', gender: '1', milk_gebv: 7.31263, fat_gebv: 5.70414, protein_gebv: 10.0603, scs: 9.66959, persistency: 0.237741, fertility: 1.33283, udder: 1.48896, feet_legs: 1.30359 },
-        { id: '37DZ12231285', farm: '德州视界', birthday: '2023-06-04', gender: '1', milk_gebv: 7.46679, fat_gebv: 6.24757, protein_gebv: 10.8114, scs: 10.5351, persistency: 0.253935, fertility: 1.40037, udder: 1.59562, feet_legs: 1.42434 },
-        { id: '37DZ12231304', farm: '德州视界', birthday: '2023-06-05', gender: '1', milk_gebv: 7.43034, fat_gebv: 6.2007, protein_gebv: 10.7629, scs: 10.4792, persistency: 0.253434, fertility: 1.40132, udder: 1.58935, feet_legs: 1.41183 },
-        { id: '37DZ12231732', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.39614, fat_gebv: 6.19521, protein_gebv: 10.6865, scs: 10.4263, persistency: 0.251305, fertility: 1.3898, udder: 1.57878, feet_legs: 1.40314 },
-        { id: '37DZ12231808', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.18582, fat_gebv: 5.91536, protein_gebv: 10.2729, scs: 9.95841, persistency: 0.241697, fertility: 1.3464, udder: 1.5158, feet_legs: 1.34159 },
-        { id: '37DZ12231437', farm: '德州视界', birthday: '2023-06-13', gender: '1', milk_gebv: 7.6559, fat_gebv: 6.06821, protein_gebv: 10.1942, scs: 9.88049, persistency: 0.239648, fertility: 1.33384, udder: 1.50398, feet_legs: 1.34384 },
-        { id: '37DZ12231703', farm: '德州视界', birthday: '2023-06-30', gender: '1', milk_gebv: 7.25742, fat_gebv: 5.97987, protein_gebv: 10.0424, scs: 9.71983, persistency: 0.236185, fertility: 1.31534, udder: 1.48009, feet_legs: 1.32338 },
-        { id: '37DZ12231965', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.38663, fat_gebv: 6.15987, protein_gebv: 10.6911, scs: 10.4035, persistency: 0.251631, fertility: 1.39302, udder: 1.58012, feet_legs: 1.40135 },
-        { id: '37DZ12231383', farm: '德州视界', birthday: '2023-06-09', gender: '1', milk_gebv: 7.27852, fat_gebv: 6.0288, protein_gebv: 10.3561, scs: 10.118, persistency: 0.243481, fertility: 1.34208, udder: 1.53104, feet_legs: 1.37491 },
-        { id: '37DZ12231958', farm: '德州视界', birthday: '2023-07-15', gender: '1', milk_gebv: 7.30153, fat_gebv: 6.05343, protein_gebv: 10.4, scs: 10.1635, persistency: 0.24455, fertility: 1.3446, udder: 1.53807, feet_legs: 1.38817 },
-        { id: '37DZ12231339', farm: '德州视界', birthday: '2023-06-07', gender: '1', milk_gebv: 7.22924, fat_gebv: 5.95089, protein_gebv: 10.235, scs: 10.0096, persistency: 0.24075, fertility: 1.32708, udder: 1.51314, feet_legs: 1.35905 },
-        { id: '37DZ12231713', farm: '德州视界', birthday: '2023-07-01', gender: '1', milk_gebv: 7.50987, fat_gebv: 6.25364, protein_gebv: 10.8722, scs: 10.5733, persistency: 0.25648, fertility: 1.41725, udder: 1.61087, feet_legs: 1.42345 },
-        { id: '37DZ12231974', farm: '德州视界', birthday: '2023-07-16', gender: '1', milk_gebv: 7.25749, fat_gebv: 5.99464, protein_gebv: 10.3048, scs: 10.071, persistency: 0.242792, fertility: 1.33642, udder: 1.5244, feet_legs: 1.36874 },
-        { id: '37DZ12231787', farm: '德州视界', birthday: '2023-07-06', gender: '1', milk_gebv: 7.46819, fat_gebv: 6.22971, protein_gebv: 10.8011, scs: 10.5142, persistency: 0.25434, fertility: 1.40918, udder: 1.59727, feet_legs: 1.41609 },
-        { id: '37DZ12230936', farm: '德州视界', birthday: '2023-05-06', gender: '1', milk_gebv: 7.19177, fat_gebv: 5.91935, protein_gebv: 10.151, scs: 9.92883, persistency: 0.239024, fertility: 1.31675, udder: 1.50094, feet_legs: 1.39663 },
-        { id: '37DZ12230658', farm: '德州视界', birthday: '2023-04-07', gender: '1', milk_gebv: 7.27189, fat_gebv: 6.02992, protein_gebv: 10.4805, scs: 10.1995, persistency: 0.24752, fertility: 1.36351, udder: 1.55394, feet_legs: 1.37809 },
-        { id: '37DZ12230921', farm: '德州视界', birthday: '2023-05-04', gender: '1', milk_gebv: 7.59216, fat_gebv: 6.31069, protein_gebv: 10.9296, scs: 10.6242, persistency: 0.256963, fertility: 1.42511, udder: 1.61385, feet_legs: 1.42563 },
-        { id: '37DZ12230881', farm: '德州视界', birthday: '2023-04-30', gender: '1', milk_gebv: 7.355, fat_gebv: 6.02998, protein_gebv: 10.4257, scs: 10.1683, persistency: 0.245109, fertility: 1.35573, udder: 1.54028, feet_legs: 1.37926 },
-        { id: '37DZ12230694', farm: '德州视界', birthday: '2023-04-11', gender: '1', milk_gebv: 7.28271, fat_gebv: 6.01995, protein_gebv: 10.1301, scs: 9.82245, persistency: 0.238135, fertility: 1.32164, udder: 1.49435, feet_legs: 1.33862 },
-        { id: '37DZ12231768', farm: '德州视界', birthday: '2023-07-04', gender: '1', milk_gebv: 7.38336, fat_gebv: 6.14323, protein_gebv: 10.6851, scs: 10.3804, persistency: 0.251482, fertility: 1.39589, udder: 1.57838, feet_legs: 1.39507 },
-        { id: '37DZ12231618', farm: '德州视界', birthday: '2023-06-24', gender: '1', milk_gebv: 7.48323, fat_gebv: 6.25331, protein_gebv: 10.7899, scs: 10.5575, persistency: 0.253625, fertility: 1.40159, udder: 1.59345, feet_legs: 1.41864 },
-        { id: '37DZ12231594', farm: '德州视界', birthday: '2023-06-22', gender: '1', milk_gebv: 7.38003, fat_gebv: 6.09117, protein_gebv: 10.4621, scs: 10.2106, persistency: 0.245893, fertility: 1.35783, udder: 1.54566, feet_legs: 1.38612 },
-        { id: '37DZ12231729', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.48581, fat_gebv: 6.27088, protein_gebv: 10.8058, scs: 10.5327, persistency: 0.2541, fertility: 1.40624, udder: 1.59496, feet_legs: 1.41887 },
-        { id: '37DZ12231694', farm: '德州视界', birthday: '2023-06-29', gender: '1', milk_gebv: 7.35453, fat_gebv: 6.10911, protein_gebv: 10.6334, scs: 10.2994, persistency: 0.25053, fertility: 1.39366, udder: 1.57145, feet_legs: 1.38213 },
-        { id: '37DZ12231608', farm: '德州视界', birthday: '2023-06-23', gender: '1', milk_gebv: 7.28825, fat_gebv: 6.04654, protein_gebv: 10.4198, scs: 10.1168, persistency: 0.24515, fertility: 1.36216, udder: 1.53706, feet_legs: 1.36624 },
-        { id: '37DZ12231796', farm: '德州视界', birthday: '2023-07-07', gender: '1', milk_gebv: 7.73281, fat_gebv: 6.46549, protein_gebv: 11.1769, scs: 10.933, persistency: 0.262863, fertility: 1.44394, udder: 1.65261, feet_legs: 1.47416 },
-        { id: '37DZ12231344', farm: '德州视界', birthday: '2023-06-07', gender: '1', milk_gebv: 7.56355, fat_gebv: 6.31778, protein_gebv: 10.8954, scs: 10.6185, persistency: 0.256181, fertility: 1.41643, udder: 1.60924, feet_legs: 1.43073 },
-        { id: '37DZ12231131', farm: '德州视界', birthday: '2023-05-24', gender: '1', milk_gebv: 7.40918, fat_gebv: 6.15323, protein_gebv: 10.6828, scs: 10.3698, persistency: 0.251515, fertility: 1.39414, udder: 1.57877, feet_legs: 1.39848 },
-        { id: '37DZ12231452', farm: '德州视界', birthday: '2023-06-14', gender: '1', milk_gebv: 7.32415, fat_gebv: 6.01083, protein_gebv: 9.88563, scs: 9.49481, persistency: 0.232712, fertility: 1.30792, udder: 1.45592, feet_legs: 1.28707 },
-        { id: '37DZ12231635', farm: '德州视界', birthday: '2023-06-25', gender: '1', milk_gebv: 7.50938, fat_gebv: 6.33916, protein_gebv: 10.8711, scs: 10.66, persistency: 0.255527, fertility: 1.40673, udder: 1.60677, feet_legs: 1.43645 },
-        { id: '37DZ12231466', farm: '德州视界', birthday: '2023-06-15', gender: '1', milk_gebv: 7.28053, fat_gebv: 5.98582, protein_gebv: 10.311, scs: 10.0689, persistency: 0.242441, fertility: 1.33907, udder: 1.5234, feet_legs: 1.36572 },
-        { id: '37DZ12231728', farm: '德州视界', birthday: '2023-07-02', gender: '1', milk_gebv: 7.46179, fat_gebv: 6.10328, protein_gebv: 10.5036, scs: 10.2267, persistency: 0.246699, fertility: 1.36895, udder: 1.55096, feet_legs: 1.38505 },
-        { id: '37DZ12231679', farm: '德州视界', birthday: '2023-06-28', gender: '1', milk_gebv: 7.33006, fat_gebv: 6.03965, protein_gebv: 10.1946, scs: 9.87357, persistency: 0.239408, fertility: 1.33353, udder: 1.50246, feet_legs: 1.34403 }
+
+
+
+  { id: '37DZ12182930', farm: '德州视界', birthday: '2018-10-24', gender: '5', milk_gebv: 7.8, fat_gebv: -0.129226, protein_gebv: 9.72712, scs: 7.9877, persistency: 4.11805, fertility: -0.50465, udder: 2.87925, feet_legs: 0.151903 },
+  { id: '37DZ12182954', farm: '德州视界', birthday: '2018-10-29', gender: '3', milk_gebv: 6.77624, fat_gebv: 0.231398, protein_gebv: 6.63343, scs: 3.75251, persistency: 6.04592, fertility: 0.3517, udder: 1.82224, feet_legs: 0.16747 },
+  { id: '37DZ12182959', farm: '德州视界', birthday: '2018-10-29', gender: '5', milk_gebv: -0.972259, fat_gebv: 0.121, protein_gebv: 0.131536, scs: 7.94247, persistency: 7.25244, fertility: -1.43624, udder: 1.20282, feet_legs: 0.184942 },
+  { id: '37DZ12182975', farm: '德州视界', birthday: '2018-10-31', gender: '5', milk_gebv: -7.09666, fat_gebv: -0.0107971, protein_gebv: -7.22802, scs: 9.69653, persistency: 5.68425, fertility: 0.101799, udder: 0.481885, feet_legs: -0.0221471 },
+  { id: '37DZ12182978', farm: '德州视界', birthday: '2018-11-01', gender: '4', milk_gebv: -8.35371, fat_gebv: 0.0498219, protein_gebv: -7.20962, scs: 9.76684, persistency: 4.69609, fertility: 0.474199, udder: -2.67411, feet_legs: 0.0515194 },
+  { id: '37DZ12182980', farm: '德州视界', birthday: '2018-11-01', gender: '4', milk_gebv: 1.22775, fat_gebv: 0.195673, protein_gebv: 3.22304, scs: -1.88717, persistency: -3.2818, fertility: -0.984597, udder: 1.59938, feet_legs: 0.0282552 },
+  { id: '37DZ12182984', farm: '德州视界', birthday: '2018-11-02', gender: '3', milk_gebv: -11.8607, fat_gebv: -0.0538924, protein_gebv: -10.5714, scs: 5.64039, persistency: 2.53233, fertility: 0.32206, udder: -2.04553, feet_legs: 0.0137378 },
+  { id: '37DZ12182986', farm: '德州视界', birthday: '2018-11-02', gender: '4', milk_gebv: 3.32577, fat_gebv: 0.107844, protein_gebv: 3.41358, scs: 8.86284, persistency: 3.35325, fertility: -0.204553, udder: 4.61459, feet_legs: 0.11734 },
+  { id: '37DZ12183810', farm: '德州视界', birthday: '2018-11-07', gender: '2', milk_gebv: 0.729974, fat_gebv: -0.0403156, protein_gebv: 1.46992, scs: 1.72301, persistency: -1.40853, fertility: -0.659526, udder: 3.8929, feet_legs: 0.152177 },
+  { id: '37DZ12183812', farm: '德州视界', birthday: '2018-11-07', gender: '3', milk_gebv: -5.69055, fat_gebv: -0.211196, protein_gebv: -4.58809, scs: -0.0145688, persistency: -2.55233, fertility: -0.183498, udder: -0.933384, feet_legs: -0.156051 },
+  { id: '37DZ12183813', farm: '德州视界', birthday: '2018-11-07', gender: '2', milk_gebv: -3.20803, fat_gebv: 0.0159696, protein_gebv: -2.34199, scs: 7.54558, persistency: 1.68796, fertility: 0.0590261, udder: -1.73526, feet_legs: 0.0344827 },
+  { id: '37DZ12183815', farm: '德州视界', birthday: '2018-11-07', gender: '3', milk_gebv: 10.4648, fat_gebv: 0.0510895, protein_gebv: 10.9318, scs: 6.08648, persistency: 6.33035, fertility: 0.567173, udder: 5.28548, feet_legs: 0.373955 },
+  { id: '37DZ12183821', farm: '德州视界', birthday: '2018-11-08', gender: '5', milk_gebv: -3.37542, fat_gebv: 0.192777, protein_gebv: -4.19104, scs: 9.85389, persistency: 14.4468, fertility: 0.189876, udder: -6.31299, feet_legs: -0.0444701 },
+  { id: '37DZ12183822', farm: '德州视界', birthday: '2018-11-08', gender: '4', milk_gebv: 2.38223, fat_gebv: -0.113762, protein_gebv: 2.56988, scs: 8.89568, persistency: -1.98209, fertility: 0.634047, udder: -0.729539, feet_legs: 0.140756 },
+  { id: '37DZ12183830', farm: '德州视界', birthday: '2018-11-10', gender: '4', milk_gebv: -1.22742, fat_gebv: 0.0743747, protein_gebv: -0.399078, scs: 5.02703, persistency: 4.03849, fertility: -0.542451, udder: -0.48486, feet_legs: 0.103598 },
+  { id: '37DZ12183831', farm: '德州视界', birthday: '2018-11-10', gender: '4', milk_gebv: 2.5302, fat_gebv: 0.158033, protein_gebv: 2.76669, scs: 7.81643, persistency: 2.76439, fertility: 0.0962311, udder: -1.25275, feet_legs: 0.0626038 },
+  { id: '37DZ12183837', farm: '德州视界', birthday: '2018-11-11', gender: '5', milk_gebv: 10.1335, fat_gebv: -0.069121, protein_gebv: 10.1554, scs: 7.03903, persistency: 4.18383, fertility: 0.491712, udder: 2.23616, feet_legs: 0.154384 },
+  { id: '37DZ12183840', farm: '德州视界', birthday: '2018-11-12', gender: '3', milk_gebv: 12.1507, fat_gebv: 0.189086, protein_gebv: 12.2509, scs: 11.2897, persistency: 11.1332, fertility: 0.703137, udder: 4.15359, feet_legs: 0.278459 },
+  { id: '37DZ12183844', farm: '德州视界', birthday: '2018-11-12', gender: '3', milk_gebv: 6.63051, fat_gebv: -0.0539279, protein_gebv: 7.54269, scs: 9.16898, persistency: 2.38563, fertility: -0.416945, udder: 1.60698, feet_legs: 0.33982 },
+  { id: '37DZ12183845', farm: '德州视界', birthday: '2018-11-13', gender: '3', milk_gebv: -5.87952, fat_gebv: 0.00966308, protein_gebv: -3.92372, scs: 4.79402, persistency: 1.26641, fertility: 1.42756, udder: -2.39206, feet_legs: 0.0943638 },
+  { id: '37DZ12183854', farm: '德州视界', birthday: '2018-11-14', gender: '3', milk_gebv: 5.47816, fat_gebv: 0.160537, protein_gebv: 6.92976, scs: 10.3163, persistency: 9.68864, fertility: 0.32947, udder: -1.68514, feet_legs: 0.31223 },
+  { id: '37DZ12183856', farm: '德州视界', birthday: '2018-11-15', gender: '2', milk_gebv: 2.1913, fat_gebv: -0.453007, protein_gebv: 2.51291, scs: 3.07945, persistency: -0.863742, fertility: 0.331215, udder: -2.12215, feet_legs: 0.135938 },
+  { id: '37DZ12183865', farm: '德州视界', birthday: '2018-11-17', gender: '2', milk_gebv: -3.92505, fat_gebv: 0.00643523, protein_gebv: -3.34148, scs: -0.15612, persistency: -1.26369, fertility: 0.431415, udder: -2.27824, feet_legs: 0.0716909 },
+  { id: '37DZ12183866', farm: '德州视界', birthday: '2018-11-18', gender: '2', milk_gebv: 7.24361, fat_gebv: -0.0192408, protein_gebv: 8.43921, scs: 3.79954, persistency: -1.0729, fertility: -0.257358, udder: 1.78058, feet_legs: 0.0742572 },
+  { id: '37DZ12183872', farm: '德州视界', birthday: '2018-11-19', gender: '3', milk_gebv: 3.49968, fat_gebv: -0.202932, protein_gebv: 3.9344, scs: 3.30122, persistency: 2.6715, fertility: 0.587631, udder: 3.65342, feet_legs: 0.0876182 },
+  { id: '37DZ12183875', farm: '德州视界', birthday: '2018-11-20', gender: '4', milk_gebv: -1.47233, fat_gebv: -0.121681, protein_gebv: -2.75419, scs: 7.7614, persistency: 2.08499, fertility: 0.651566, udder: 1.31837, feet_legs: 0.027429 },
+  { id: '37DZ12183885', farm: '德州视界', birthday: '2018-11-25', gender: '5', milk_gebv: 11.3659, fat_gebv: 0.137678, protein_gebv: 12.2604, scs: 0.838757, persistency: -2.70188, fertility: -0.0925963, udder: 2.56866, feet_legs: -0.0171258 },
+  { id: '37DZ12183886', farm: '德州视界', birthday: '2018-11-25', gender: '2', milk_gebv: 2.86122, fat_gebv: -0.0109897, protein_gebv: 3.53177, scs: 10.6807, persistency: 6.71313, fertility: 0.336908, udder: 4.7424, feet_legs: 0.179383 },
+  { id: '37DZ12183888', farm: '德州视界', birthday: '2018-11-25', gender: '4', milk_gebv: -5.80879, fat_gebv: -0.431323, protein_gebv: -4.40957, scs: 4.16851, persistency: 2.90232, fertility: 1.07062, udder: 1.23617, feet_legs: -0.0627743 },
+  { id: '37DZ12183897', farm: '德州视界', birthday: '2018-12-09', gender: '3', milk_gebv: 9.26153, fat_gebv: 0.080372, protein_gebv: 8.18994, scs: 6.59376, persistency: 3.14831, fertility: 0.627559, udder: 1.15486, feet_legs: 0.280194 },
+  { id: '37DZ12183909', farm: '德州视界', birthday: '2018-12-14', gender: '4', milk_gebv: -1.12166, fat_gebv: 0.0694627, protein_gebv: -0.851831, scs: 3.937, persistency: 2.46088, fertility: -0.616491, udder: -2.86514, feet_legs: -0.030299 },
+  { id: '37DZ12190349', farm: '德州视界', birthday: '2019-06-09', gender: '3', milk_gebv: -3.37566, fat_gebv: -0.425608, protein_gebv: -3.9328, scs: -5.19258, persistency: -12.1423, fertility: -0.390453, udder: -5.29865, feet_legs: -0.202213 },
+  { id: '37DZ12190431', farm: '德州视界', birthday: '2019-06-23', gender: '3', milk_gebv: 7.41592, fat_gebv: -0.284136, protein_gebv: 7.65994, scs: -4.04409, persistency: -11.9236, fertility: -0.667222, udder: -4.23794, feet_legs: -0.150901 },
+  { id: '37DZ12190435', farm: '德州视界', birthday: '2019-06-25', gender: '3', milk_gebv: -1.45262, fat_gebv: -0.227681, protein_gebv: -1.11496, scs: -4.0332, persistency: -8.35219, fertility: 0.524992, udder: -5.97712, feet_legs: -0.0782989 },
+  { id: '37DZ12190457', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: -5.70293, fat_gebv: -0.417921, protein_gebv: -6.52985, scs: -0.687863, persistency: -4.72231, fertility: 0.231244, udder: -2.02032, feet_legs: -0.0692814 },
+  { id: '37DZ12190459', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: -3.44355, fat_gebv: -0.267121, protein_gebv: -3.82893, scs: -2.41303, persistency: -5.68707, fertility: -0.236798, udder: 1.71677, feet_legs: -0.106479 },
+  { id: '37DZ12190461', farm: '德州视界', birthday: '2019-06-28', gender: '4', milk_gebv: 0.640092, fat_gebv: -0.62194, protein_gebv: 0.822352, scs: -1.04412, persistency: -7.12983, fertility: -0.433511, udder: -5.36994, feet_legs: -0.12287 },
+  { id: '37DZ12190464', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: 11.0156, fat_gebv: -0.291968, protein_gebv: 10.9527, scs: -1.78594, persistency: -6.16259, fertility: -0.241998, udder: -0.286468, feet_legs: 0.0590322 },
+  { id: '37DZ12190499', farm: '德州视界', birthday: '2019-07-03', gender: '4', milk_gebv: 2.39085, fat_gebv: -0.250717, protein_gebv: 1.99823, scs: -3.06516, persistency: -7.31708, fertility: -0.366805, udder: -0.417701, feet_legs: -0.016739 },
+  { id: '37DZ12190520', farm: '德州视界', birthday: '2019-07-05', gender: '3', milk_gebv: -7.82708, fat_gebv: -0.501885, protein_gebv: -8.36365, scs: -1.02005, persistency: -2.10951, fertility: -0.15395, udder: -4.23089, feet_legs: -0.22893 }
+
     ];
 
     let filteredData = [...rawData];
@@ -1575,7 +1579,7 @@
 
     // ========== 导出 CSV（修改列） ==========
     function exportToCSV() {
-        const headers = ['个体ID', '牧场名称', '出生日期', '性别', '产奶GEBV', '乳脂率GEBV', '乳蛋白率GEBV', 'SCS', '泌乳持续力', '繁殖力', '乳房结构', '肢蹄结构'];
+        const headers = ['个体ID', '牧场名称', '出生日期', '胎次', '初产日龄GEBV', '初配日龄GEBV', '空怀天数GEBV', '首末次配种间隔GEBV', '重复配种次数GEBV', '产犊间隔GEBV', '产后首配GEBV', '妊娠长度GEBV'];
         const rows = filteredData.map(item => [
             item.id, item.farm, item.birthday, item.gender,
             item.milk_gebv, item.fat_gebv, item.protein_gebv, item.scs,

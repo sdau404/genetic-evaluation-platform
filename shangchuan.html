@@ -1514,6 +1514,21 @@
             document.getElementById('close-success-btn')?.addEventListener('click', ()=>{ successModal.classList.remove('show'); document.body.style.overflow=''; });
             successModal?.addEventListener('click', e => { if(e.target===successModal) { successModal.classList.remove('show'); document.body.style.overflow=''; } });
         })();
+        // 防抖动部分
+        function debounce(fn, delay = 350) {
+          let timer;
+          return (...args) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn.apply(this, args), delay);
+          };
+        }
+        const debouncedApply = debounce(applyFilters);
+        // 页面绑定，不要写 oninput="applyFilters()"
+        document.getElementById("idInput").addEventListener("input", debouncedApply);
+        document.getElementById("farmSelect").addEventListener("change", debouncedApply);
+        document.getElementById("startDate").addEventListener("change", debouncedApply);
+        document.getElementById("endDate").addEventListener("change", debouncedApply);
+
     </script>
 </body>
 </html>

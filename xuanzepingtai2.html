@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="山东省奶牛基因组选择公共技术平台 - 山东省奶牛基因组选择公共技术平台">
+    <meta name="keywords" content="奶牛基因组选择,基因组选择,全基因组关联分析,表型数据处理,基因型数据处理,山东农业大学">
+    <title>山东省奶牛基因组选择公共技术平台</title>
+    <style>
+        /* ============ CSS变量 ============ */
+        :root {
+            --primary: #1a5319;
+            --primary-light: #2a7328;
+            --primary-dark: #123d12;
+            --accent: #f9d342;
+            --accent-hover: #ffe066;
+            --text: #333;
+            --text-light: #666;
+            --text-muted: #888;
+            --bg: #f5f7f9;
+            --white: #fff;
+            --border: #e8ecf0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1400px;
+            --nav-height: 64px;
+        }
+
+        /* ============ 全局样式重置 ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-family: "Microsoft Yahei", "PingFang SC", "Helvetica Neue", "Arial", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ============ 顶部导航栏 ============ */
+        .header {
+            background-color: var(--primary);
+            padding: 0 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            transition: box-shadow var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+    /* ============ new顶部导航栏 ============ */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-img {
+            height: 42px;
+            margin-right: 12px;
+        }
+
+        .site-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+/* ============ old顶部导航栏 ============ */
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 700;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        /* 导航菜单 */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            height: 100%;
+            gap: 2px;
+        }
+
+        .nav-menu li {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu>li>a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-menu>li>a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background-color: var(--accent);
+            border-radius: 2px;
+            transition: transform var(--transition);
+        }
+
+        .nav-menu>li>a:hover::after,
+        .nav-menu>li>a.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-menu>li>a:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .nav-menu>li>a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 子菜单指示箭头 */
+        .has-submenu>a::before {
+            content: '\f107';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 11px;
+            margin-left: 2px;
+            transition: transform var(--transition);
+            opacity: 0.7;
+        }
+
+        /* 下拉菜单 */
+        .nav-menu .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            min-width: 220px;
+            z-index: 99;
+            border-radius: var(--radius-sm);
+            padding: 8px 0;
+            animation: fadeInDown 0.25s ease-out;
+            border: 1px solid var(--border);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-menu .submenu a {
+            color: var(--text);
+            padding: 11px 20px;
+            display: block;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-bottom: none;
+            white-space: nowrap;
+        }
+
+        .nav-menu .submenu a:hover {
+            background-color: #f0f5f0;
+            color: var(--primary);
+            padding-left: 24px;
+        }
+
+        .nav-menu li:hover>.submenu {
+            display: block;
+        }
+
+        /* 汉堡菜单按钮 */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            transition: background-color var(--transition);
+        }
+
+        .hamburger:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background-color: #fff;
+            border-radius: 2px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* 移动端遮罩 */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            transition: opacity var(--transition);
+        }
+        .nav-overlay.active {
+            display: block;
+        }
+
+        /* ============ 横幅区域 ============ */
+        .banner {
+            background: linear-gradient(135deg,
+                    rgba(26, 83, 25, 0.88) 0%,
+                    rgba(18, 61, 18, 0.92) 40%,
+                    rgba(26, 83, 25, 0.85) 100%),
+                url("https://picsum.photos/id/287/1920/600");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            padding: 120px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 横幅装饰 */
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%,
+                    rgba(249, 211, 66, 0.08) 0%,
+                    transparent 50%),
+                radial-gradient(ellipse at 70% 80%,
+                    rgba(255, 255, 255, 0.04) 0%,
+                    transparent 50%);
+            pointer-events: none;
+        }
+
+        .banner-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(4px);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUpDelayed {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner h2 .highlight {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .banner p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            opacity: 0.92;
+            line-height: 1.8;
+            animation: fadeInUpDelayed 0.8s 0.15s ease-out both;
+        }
+
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUpDelayed 0.8s 0.3s ease-out both;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all var(--transition);
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(249, 211, 66, 0.3);
+        }
+
+        .banner-btn:hover {
+            background-color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            color: var(--primary-dark);
+        }
+
+        .banner-btn-outline {
+            display: inline-block;
+            background-color: transparent;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all var(--transition);
+            letter-spacing: 0.5px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .banner-btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============ 统计数据条 ============ */
+        .stats-bar {
+    background-color: #fff;
+    padding: 40px 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    z-index: 2;
+    margin-top: -1px;
+}
+
+.stats-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 改为3列 */
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+}
+
+.stat-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.stat-icon {
+    font-size: 28px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+.stat-number .counter-unit {
+    font-size: 22px;
+    font-weight: 600;
+}
+        /* ============ 核心功能板块 ============ */
+        .features {
+            padding: 90px 20px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title .title-tag {
+            display: inline-block;
+            background: #e8f5e8;
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .section-title h3 {
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .section-title p {
+            color: var(--text-light);
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        /* 卡片链接容器 */
+        .feature-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            border-radius: var(--radius);
+            transition: transform var(--transition), box-shadow var(--transition);
+            outline: none;
+            height: 100%;
+        }
+        .feature-link:hover {
+            transform: translateY(-8px);
+        }
+        .feature-link:focus-visible {
+            box-shadow: 0 0 0 4px rgba(26, 83, 25, 0.35);
+            border-radius: var(--radius);
+        }
+
+        /* 卡片主体 */
+        .feature-card {
+            background-color: #fff;
+            padding: 45px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all var(--transition);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            border: 1px solid transparent;
+            overflow: hidden;
+        }
+        .feature-link:hover .feature-card {
+            box-shadow: var(--shadow-lg);
+            border-color: #d5e8d5;
+        }
+
+        /* 卡片顶部色条 */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 0 0 4px 4px;
+            transition: transform var(--transition);
+        }
+        .feature-link:hover .feature-card::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* 卡片右上角箭头 */
+        .feature-card .card-arrow {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            font-size: 14px;
+            color: #ccc;
+            opacity: 0;
+            transition: all var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f5f7f9;
+        }
+        .feature-link:hover .feature-card .card-arrow {
+            opacity: 1;
+            right: 14px;
+            color: var(--primary);
+            background: #e8f5e8;
+        }
+
+        .feature-icon {
+            font-size: 44px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            background: #eef7ee;
+            transition: all var(--transition);
+        }
+        .feature-link:hover .feature-icon {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(26, 83, 25, 0.25);
+        }
+
+        .feature-card h4 {
+            font-size: 19px;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .feature-card .card-tag {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all var(--transition);
+        }
+        .feature-link:hover .feature-card .card-tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ 工作流程板块 ============ */
+        .workflow {
+            background-color: #fff;
+            padding: 90px 20px;
+        }
+        .workflow-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .workflow-step {
+            text-align: center;
+            position: relative;
+        }
+        .workflow-step:not(:last-child)::after {
+            content: '\f061';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            top: 40px;
+            color: #ccc;
+            font-size: 16px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .workflow-step h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .workflow-step p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ============ 新闻动态板块 ============ */
+        .news {
+            padding: 90px 20px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .news-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .news-card:hover {
+            box-shadow: var(--shadow);
+            border-left-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .news-card .news-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        .news-card h4 {
+            font-size: 16px;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .news-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .news-card .news-tag {
+            display: inline-block;
+            background: #eef7ee;
+            color: var(--primary);
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        /* ============ 联系我们板块 ============ */
+        .contact {
+            background-color: var(--primary-dark);
+            color: #fff;
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 140%;
+            height: 160%;
+            background: radial-gradient(ellipse at center,
+                    rgba(249, 211, 66, 0.06) 0%,
+                    transparent 60%);
+            pointer-events: none;
+        }
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .contact h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .contact p {
+            margin-bottom: 12px;
+            opacity: 0.9;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .contact .email {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        .contact .email:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .contact-info-row {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+        .contact-info-item i {
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        /* ============ 页脚 ============ */
+        .footer {
+            background-color: #0d0d0d;
+            color: #aaa;
+            padding: 40px 20px 30px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .footer-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color var(--transition);
+            font-size: 13px;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-divider {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 20px 0;
+        }
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* ============ 回到顶部按钮 ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============ 响应式适配 ============ */
+        @media (max-width: 1024px) {
+            .workflow-step:not(:last-child)::after {
+                display: none;
+            }
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .stat-number {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --nav-height: 56px;
+            }
+
+            .header {
+                padding: 0 15px;
+            }
+            .logo h1 {
+                font-size: 16px;
+            }
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 15px;
+            }
+
+            /* 汉堡菜单 */
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 280px;
+                height: 100vh;
+                background-color: #fff;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 70px 0 30px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+                transition: right var(--transition);
+                z-index: 999;
+                overflow-y: auto;
+                gap: 0;
+            }
+            .nav-menu.active {
+                right: 0;
+            }
+            .nav-menu li {
+                height: auto;
+                display: block;
+            }
+            .nav-menu>li>a {
+                color: var(--text);
+                padding: 14px 25px;
+                font-size: 15px;
+                border-bottom: 1px solid #f0f0f0;
+                border-radius: 0;
+                justify-content: space-between;
+            }
+            .nav-menu>li>a:hover {
+                background-color: #f5f7f9;
+                color: var(--primary);
+            }
+            .nav-menu>li>a::after {
+                display: none;
+            }
+            .has-submenu>a::before {
+                content: '\f105';
+                font-size: 14px;
+            }
+            .has-submenu.submenu-open>a::before {
+                transform: rotate(90deg);
+            }
+
+            /* 移动端子菜单 */
+            .nav-menu .submenu {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+                display: none;
+                background-color: #fafbfa;
+                padding: 0;
+                animation: none;
+                min-width: auto;
+            }
+            .nav-menu .submenu.open {
+                display: block;
+            }
+            .nav-menu .submenu a {
+                padding: 12px 40px;
+                font-size: 13px;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .nav-menu li:hover>.submenu {
+                display: none;
+            }
+            .nav-menu li.submenu-open>.submenu {
+                display: block;
+            }
+
+            /* Banner */
+            .banner {
+                padding: 70px 0 60px;
+                background-attachment: scroll;
+            }
+            .banner h2 {
+                font-size: 26px;
+            }
+            .banner p {
+                font-size: 15px;
+            }
+            .banner-btn,
+            .banner-btn-outline {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+            .banner-badge {
+                font-size: 12px;
+                padding: 6px 16px;
+                letter-spacing: 1px;
+            }
+
+            /* 统计 */
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .stat-number {
+                font-size: 30px;
+            }
+            .stat-label {
+                font-size: 12px;
+            }
+
+            /* 功能 */
+            .features {
+                padding: 60px 15px;
+            }
+            .section-title h3 {
+                font-size: 24px;
+            }
+            .section-title p {
+                font-size: 14px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .feature-card {
+                padding: 30px 20px;
+            }
+            .feature-card .card-arrow {
+                opacity: 1;
+                right: 14px;
+                color: #aaa;
+                background: #f5f7f9;
+            }
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 30px;
+            }
+
+            /* 工作流程 */
+            .workflow {
+                padding: 60px 15px;
+            }
+            .workflow-steps {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .step-number {
+                width: 46px;
+                height: 46px;
+                line-height: 46px;
+                font-size: 18px;
+            }
+
+            /* 新闻 */
+            .news {
+                padding: 60px 15px;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* 联系 */
+            .contact {
+                padding: 50px 15px;
+            }
+            .contact h3 {
+                font-size: 22px;
+            }
+            .contact .email {
+                font-size: 16px;
+            }
+            .contact-info-row {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* 页脚 */
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner h2 {
+                font-size: 22px;
+            }
+            .banner p {
+                font-size: 13px;
+            }
+            .banner-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .banner-btn,
+            .banner-btn-outline {
+                width: 80%;
+                text-align: center;
+                padding: 12px 20px;
+            }
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-number {
+                font-size: 26px;
+            }
+            .workflow-steps {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                width: 260px;
+                right: -260px;
+            }
+        }
+
+    </style>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ============ 顶部导航栏 ============ -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo">
+                     <img src="assets/image/logo.png" alt="平台Logo" class="logo-img">
+                </div>
+                <h1>山东省奶牛基因组选择公共技术平台</h1>
+            </div>
+
+            <!-- 汉堡菜单按钮（移动端） -->
+            <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- 导航菜单 -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" >首页</a></li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)" >数据处理</a>
+                    <ul class="submenu">
+                        <li><a href="gaiban2.html?cat=data_process&second=phenotype">表型数据处理</a></li>
+                        <li><a href="gaiban2.html?cat=data_process&second=genotype">基因型数据处理</a></li>
+                        <li><a href="gaiban2.html?cat=data_process&second=kinship">亲缘关系矩阵计算</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">GWAS</a>
+                    <ul class="submenu">
+                        <li><a href="gaiban2.html?cat=gwas&second=gwas_all">全基因组关联分析</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">基因组选择</a>
+                    <ul class="submenu">
+                        <li><a href="gaiban2.html?cat=genomic_selection&second=evaluation">基因组选择</a></li>
+                        <li><a href="gaiban2.html?cat=genomic_selection&second=machine_learning">机器学习方法</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">可视化工具</a>
+                    <ul class="submenu">
+                        <li><a href="gaiban2.html?cat=visualization_analysis&second=phenotype_viz">表型可视化</a></li>
+                        <li><a href="gaiban2.html?cat=visualization_analysis&second=genotype_viz">基因型可视化</a></li>
+                        <li><a href="gaiban2.html?cat=visualization_analysis&second=gwas_viz">GWAS可视化</a></li>
+                        <li><a href="gaiban2.html?cat=visualization_analysis&second=gs_viz">基因组选择可视化</a></li>
+                    </ul>
+                </li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 移动端遮罩层 -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ============ 横幅区域 ============ -->
+    <section class="banner" id="home">
+        <div class="banner-container">
+           <!-- ============ 横幅区域  <div class="banner-badge">============ -->
+               <!-- ============ 横幅区域  <i class="fas fa-dna"></i> 山东省奶牛基因组选择公共技术平台============ -->
+           <!-- ============ 横幅区域 == </div>========== -->
+            <h2>山东省奶牛基因组选择公共技术平台</h2>
+            <p>聚焦构建奶牛全基因组选择平台及遗传评估技术体系，为山东省奶牛种业自主创新提供重要的技术支撑与服务保障。</p>
+            <div class="banner-buttons">
+                <a href="#features" class="banner-btn">
+                    <i class="fas fa-rocket"></i> 查看核心功能
+                </a>
+                <a href="#workflow" class="banner-btn-outline">
+                    <i class="fas fa-play-circle"></i> 了解工作流程
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stats-container">
+            <!-- 参考群 -->
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="stat-number" id="refPopNum">3</div>
+                <div class="stat-label">牛场数</div>
+            </div>
+            <!-- 个体数 -->
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-cow"></i></div>
+                <div class="stat-number" >1700+</div>
+                <div class="stat-label">个体数</div>
+            </div>
+            <!-- 表型数据记录数 -->
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-table"></i></div>
+                <div class="stat-number">17<span class="counter-unit">万+</span></div>
+                <div class="stat-label">表型数据记录数</div>
+            </div>
+            <!-- 基因型个体数 -->
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-dna"></i></div>
+                <div class="stat-number">140<span class="counter-unit">K</span></div>
+                <div class="stat-label">基因型标记密度</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 核心功能板块 ============ -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <span class="title-tag">核心功能</span>
+            <h3>一站式基因组分析服务</h3>
+            <p>基于专业的基因组分析算法，为奶牛遗传改良提供精准、高效的数据分析支撑</p>
+        </div>
+        <div class="features-grid">
+
+            <!-- 卡片1：表型/基因型数据处理 -->
+            <a href="gaiban2.html" class="feature-link" title="点击进入表型/基因型数据处理">
+                <div class="feature-card">
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>表型/基因型数据处理</h4>
+                    <p>支持奶牛表型数据（产奶量、乳脂率等）、基因型数据的标准化清洗、格式转换、缺失值填充等预处理操作。</p>
+                    <span class="card-tag">了解详情 →</span>
+                </div>
+            </a>
+
+            <!-- 卡片2：亲缘关系矩阵计算 -->
+            <a href="gaiban2.html" class="feature-link" title="点击进入亲缘关系矩阵计算">
+                <div class="feature-card">
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h4>亲缘关系矩阵计算</h4>
+                    <p>基于基因组数据快速计算奶牛群体亲缘关系矩阵，为遗传评估提供可靠的基础数据支撑。</p>
+                    <span class="card-tag">了解详情 →</span>
+                </div>
+            </a>
+
+            <!-- 卡片3：全基因组关联分析 -->
+            <a href="gaiban2.html" class="feature-link" title="点击进入全基因组关联分析">
+                <div class="feature-card">
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>全基因组关联分析</h4>
+                    <p>挖掘与奶牛高产、高繁性状相关的候选基因，精准定位遗传标记，辅助科学育种决策。</p>
+                    <span class="card-tag">了解详情 →</span>
+                </div>
+            </a>
+
+            <!-- 卡片4：遗传评估 -->
+            <a href="gaiban2.html" class="feature-link" title="点击进入遗传评估">
+                <div class="feature-card">
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>基因组选择</h4>
+                    <p>基于多种基因组选择模型，精准评估奶牛育种值，高效筛选优秀种牛个体。</p>
+                    <span class="card-tag">了解详情 →</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ============ 工作流程板块 ============ -->
+    <section class="workflow" id="workflow">
+        <div class="workflow-container">
+            <div class="section-title">
+                <span class="title-tag">工作流程</span>
+                <h3>简单四步，完成基因组分析</h3>
+                <p>从数据上传到结果可视化，全程在线操作，无需安装任何软件</p>
+            </div>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h4><i class="fas fa-upload"></i> 上传数据</h4>
+                    <p>上传表型数据与基因型数据文件，支持多种通用格式</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h4><i class="fas fa-sliders-h"></i> 参数配置</h4>
+                    <p>选择分析模型与参数，灵活配置分析流程</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h4><i class="fas fa-server"></i> 云端计算</h4>
+                    <p>高性能服务器自动运算，无需担心性能问题</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h4><i class="fas fa-chart-pie"></i> 结果可视化</h4>
+                    <p>生成精美图表与详细报告，支持一键导出</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 新闻动态板块 ============ -->
+    <section class="news" id="news">
+        <div class="section-title">
+            <span class="title-tag">最新动态</span>
+            <h3>平台资讯与科研成果</h3>
+            <p>关注基因组选择技术前沿，分享最新研究进展</p>
+        </div>
+        <div class="news-grid">
+            <a href="gaiban2.html?cat=genomic_selection&second=machine_learning" class="news-card">
+                <div class="news-date"><i class="far fa-calendar-alt"></i> 2025年12月</div>
+                <h4>平台新增机器学习遗传评估模块</h4>
+                <p>基于深度学习的基因组预测模型正式上线，预测准确率提升显著。</p>
+                <span class="news-tag">平台更新</span>
+            </a>
+            <a href="https://dkdy.sdau.edu.cn/2025/0408/c14952a253256/page.htm" class="news-card"target="_blank" rel="noopener noreferrer">
+                <div class="news-date"><i class="far fa-calendar-alt"></i>2025年2月</div>
+                <h4>张勤教授团队在多性状/多群体基因组预测方法研究取得重要进展</h4>
+                <p>该研究成果分别以“Improving multi-population genomic prediction accuracy using multi-trait GBLUP
+                    models which incorporate global or local genetic correlation information”为题发表于《Briefings in Bioinformatics》
+                以“Improving multi-trait genomic prediction by incorporating local genetic correlations”为题，
+                    于《Communications Biology》上发表</p>
+                <span class="news-tag">科研成果</span>
+            </a>
+            <a href="#" class="news-card">
+                <div class="news-date"><i class="far fa-calendar-alt"></i> 2025年8月</div>
+                <h4>温湿度指数对中国荷斯坦牛产奶性状的影响及基因-环境互作研究</h4>
+                <p>针对 7240 头中国荷斯坦牛产奶、乳脂、乳蛋白性状，结合气象与 SNP 数据，用随机回归 GWAS 解析连续 THI 下 SNP 与热应激互作。
+                    THI 升高各产奶性状下降，共检出 149 个显著 SNP×THI 互作，注释得到 52 个候选基因，含 DGAT1 等已验证功能基因。
+                    相比传统交互 GWAS，该方法能挖掘独特环境调控位点，可为耐热奶牛育种提供靶点。</p>
+                <span class="news-tag">学术成果</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ 联系我们板块 ============ -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h3><i class="fas fa-envelope"></i> 联系我们</h3>
+            <p>山东农业大学 · 数量小组 —— 让数据分析变得简单！</p>
+            <p>如有技术问题、合作意向或发现Bug，欢迎随时与我们联系：</p>
+            <p>📧 邮箱：<a href= # class="email">ningchao@sdau.edu.cn</a></p>
+            <div class="contact-info-row">
+                <span class="contact-info-item">
+                    <!-- ============ <i class="fas fa-map-marker-alt"></i> 山东省泰安市岱宗大街61号 ============ -->
+                </span>
+                <span class="contact-info-item">
+                    <i class="fas fa-university"></i> 山东农业大学
+                </span>
+                <span class="contact-info-item">
+                    <i class="fas fa-flask"></i> 数量遗传学课题组
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#home">首页</a>
+                <a href="#features">核心功能</a>
+                <a href="#workflow">工作流程</a>
+                <a href="#news">最新动态</a>
+                <a href="#contact">联系我们</a>
+                <a href="gaiban1.html">帮助文档</a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>© 2025 高繁产奶牛基因组选择公共技术平台 版权所有 | 山东农业大学 数量小组</p>
+                <p style="margin-top:4px;">技术支持：数量遗传学与生物信息学课题组 | 鲁ICP备XXXXXXXX号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ 回到顶部按钮 ============ -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部" title="回到顶部">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============ JavaScript ============ -->
+    <script>
+        (function() {
+            // ===== DOM元素 =====
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navOverlay = document.getElementById('navOverlay');
+            const backToTop = document.getElementById('backToTop');
+            const submenuParents = document.querySelectorAll('.has-submenu');
+
+            // ===== 导航栏滚动阴影 =====
+            function updateHeaderShadow() {
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+
+            // ===== 回到顶部按钮显示/隐藏 =====
+            function updateBackToTop() {
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+
+            // ===== 滚动监听（合并处理） =====
+            let scrollTicking = false;
+            window.addEventListener('scroll', function() {
+                if (!scrollTicking) {
+                    requestAnimationFrame(function() {
+                        updateHeaderShadow();
+                        updateBackToTop();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            });
+
+            // ===== 回到顶部点击 =====
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ===== 移动端菜单切换 =====
+            function openMobileMenu() {
+                navMenu.classList.add('active');
+                hamburger.classList.add('active');
+                navOverlay.classList.add('active');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                navOverlay.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                // 关闭所有展开的子菜单
+                submenuParents.forEach(function(item) {
+                    item.classList.remove('submenu-open');
+                    const sub = item.querySelector('.submenu');
+                    if (sub) sub.classList.remove('open');
+                });
+            }
+
+            hamburger.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+
+            navOverlay.addEventListener('click', closeMobileMenu);
+
+            // ===== 移动端子菜单展开/收起 =====
+            submenuParents.forEach(function(parent) {
+                const link = parent.querySelector(':scope > a');
+                const submenu = parent.querySelector('.submenu');
+
+                link.addEventListener('click', function(e) {
+                    // 仅在移动端（宽度 <= 768px）拦截
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        // 关闭其他子菜单
+                        submenuParents.forEach(function(other) {
+                            if (other !== parent) {
+                                other.classList.remove('submenu-open');
+                                const otherSub = other.querySelector('.submenu');
+                                if (otherSub) otherSub.classList.remove('open');
+                            }
+                        });
+
+                        // 切换当前子菜单
+                        parent.classList.toggle('submenu-open');
+                        if (submenu) {
+                            submenu.classList.toggle('open');
+                        }
+                    }
+                });
+            });
+
+            // ===== 窗口大小改变时重置移动端菜单 =====
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    if (window.innerWidth > 768) {
+                        closeMobileMenu();
+                        // 重置所有子菜单状态
+                        submenuParents.forEach(function(item) {
+                            item.classList.remove('submenu-open');
+                            const sub = item.querySelector('.submenu');
+                            if (sub) sub.classList.remove('open');
+                        });
+                    }
+                }, 200);
+            });
+
+            // ===== 点击导航链接后关闭移动端菜单 =====
+            navMenu.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link && !link.closest('.has-submenu') && window.innerWidth <= 768) {
+                    // 非子菜单的链接点击后关闭菜单（给予短暂延迟以完成导航）
+                    setTimeout(closeMobileMenu, 150);
+                }
+                // 子菜单内的链接点击后也关闭
+                if (link && link.closest('.submenu') && window.innerWidth <= 768) {
+                    setTimeout(closeMobileMenu, 150);
+                }
+            });
+
+            // ===== 键盘导航支持 =====
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                    hamburger.focus();
+                }
+            });
+
+
+            // ===== 初始状态检查 =====
+            updateHeaderShadow();
+            updateBackToTop();
+
+            console.log('🐄 山东省奶牛基因组选择公共技术平台 - 已就绪');
+            console.log('📧 联系邮箱：ningchao@sdau.edu.cn');
+            console.log('🏫 山东农业大学 · 数量小组');
+        })();
+    </script>
+</body>
+</html>

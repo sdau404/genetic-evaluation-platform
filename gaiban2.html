@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="数据处理中心 - 山东省奶牛基因组选择公共技术平台">
+    <title>数据处理中心 - 山东省奶牛基因组选择公共技术平台</title>
+    <style>
+        :root {
+            --primary: #1a5319;
+            --primary-light: #2a7328;
+            --primary-dark: #123d12;
+            --accent: #f9d342;
+            --accent-hover: #ffe066;
+            --text: #333;
+            --text-light: #666;
+            --text-muted: #888;
+            --bg: #f5f7f9;
+            --white: #fff;
+            --border: #e0e4e8;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --nav-height: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", "PingFang SC", "Helvetica Neue", "Arial", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ 导航栏 ============ */
+        .header {
+            background-color: var(--primary);
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            transition: box-shadow var(--transition);
+        }
+        .header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-img {
+            height: 42px;
+            margin-right: 12px;
+        }
+
+        .site-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 700;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            height: 100%;
+            gap: 1px;
+        }
+        .nav-menu li {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .nav-menu>li>a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-menu>li>a::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 55%;
+            height: 2px;
+            background-color: var(--accent);
+            border-radius: 2px;
+            transition: transform var(--transition);
+        }
+        .nav-menu>li>a:hover::after,
+        .nav-menu>li>a.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        .nav-menu>li>a:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #fff;
+        }
+        .nav-menu>li>a.active {
+            background-color: rgba(255, 255, 255, 0.10);
+        }
+        .has-submenu>a::before {
+            content: '\f107';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 10px;
+            margin-left: 2px;
+            opacity: 0.7;
+            transition: transform var(--transition);
+        }
+        .nav-menu .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            min-width: 210px;
+            z-index: 99;
+            border-radius: var(--radius-sm);
+            padding: 6px 0;
+            animation: fadeInDown 0.22s ease-out;
+            border: 1px solid var(--border);
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-menu .submenu a {
+            color: var(--text);
+            padding: 11px 20px;
+            display: block;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-bottom: none;
+            white-space: nowrap;
+        }
+        .nav-menu .submenu a:hover {
+            background-color: #f0f5f0;
+            color: var(--primary);
+            padding-left: 24px;
+        }
+        .nav-menu li:hover>.submenu {
+            display: block;
+        }
+
+        /* 汉堡菜单 */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            transition: background-color var(--transition);
+        }
+        .hamburger:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background-color: #fff;
+            border-radius: 2px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+            transition: opacity var(--transition);
+        }
+        .nav-overlay.active {
+            display: block;
+        }
+
+        /* ============ 面包屑导航 ============ */
+        .breadcrumb-bar {
+            max-width: 1400px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+        .breadcrumb a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+        .breadcrumb i {
+            font-size: 10px;
+            color: #bbb;
+        }
+        .breadcrumb .current {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ============ 页面标题 ============ */
+        .page-header {
+            max-width: 1400px;
+            margin: 18px auto 22px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .page-header .header-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .page-header h2 {
+            font-size: 28px;
+            color: var(--primary-dark);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .page-header .badge {
+            display: inline-block;
+            background: #e8f5e8;
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-left: 4px;
+        }
+
+        /* ============ 功能选择栏 ============ */
+        .toolbar {
+            max-width: 1400px;
+            margin: 0 auto 16px;
+            padding: 0 20px;
+        }
+        .toolbar-inner {
+            background-color: #fff;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: all var(--transition);
+        }
+        .toolbar-inner:focus-within {
+            border-color: #c5dcc5;
+            box-shadow: var(--shadow);
+        }
+        .toolbar-inner .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        /* 标签文字 */
+        .toolbar-inner .tool-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+            margin-right: 4px;
+        }
+        /* 下拉框放大 */
+        .toolbar-inner select {
+            padding: 11px 16px;
+            border: 1.5px solid #dde1e6;
+            border-radius: 7px;
+            font-size: 15px;
+            transition: all var(--transition);
+            outline: none;
+            background-color: #fafbfc;
+            color: var(--text);
+            min-width: 180px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+        .toolbar-actions {
+            flex-basis: 100%;            /* 强制换行 */
+            display: flex;
+            gap: 12px;
+            justify-content: center;     /* 居中，也可以改为 flex-start 靠左 */
+            margin-top: 4px;
+        }
+        .toolbar-inner select:hover {
+            border-color: #bcc5c0;
+        }
+        .toolbar-inner select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 83, 25, 0.08);
+            background-color: #fff;
+        }
+        .toolbar-inner select.has-value {
+            border-color: var(--primary);
+            background-color: #f8fdf8;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        /* 按钮字体放大 */
+        .toolbar-inner .btn {
+            padding: 10px 22px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 7px;
+        }
+        /* 响应式：小屏幕下按钮堆叠 */
+        @media (max-width: 768px) {
+            .toolbar-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .toolbar-actions .btn {
+                width: 100%;
+            }
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(26, 83, 25, 0.25);
+        }
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(249, 211, 66, 0.35);
+        }
+        .btn-outline {
+            background-color: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background-color: #f0f7f0;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* ============ 主容器 ============ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto 35px;
+            padding: 0 20px;
+            display: flex;
+            gap: 22px;
+            flex: 1;
+        }
+
+        /* ============ 参数面板 ============ */
+        .param-box {
+            background-color: #fff;
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            width: 62%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+            position: relative;
+        }
+        .param-box:hover {
+            box-shadow: var(--shadow);
+            border-color: #e8efe8;
+        }
+        .param-box h3 {
+            font-size: 19px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .param-box h3 i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+        .param-box .param-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        .param-box .divider {
+            border: none;
+            border-top: 1px solid #eef2ee;
+            margin: 0 0 18px;
+        }
+
+        #formContent {
+            flex: 1;
+            min-height: 180px;
+            transition: opacity 0.25s;
+        }
+        #formContent.loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .form-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInUp 0.3s ease-out both;
+        }
+        .form-item:nth-child(1) { animation-delay: 0s; }
+        .form-item:nth-child(2) { animation-delay: 0.04s; }
+        .form-item:nth-child(3) { animation-delay: 0.08s; }
+        .form-item:nth-child(4) { animation-delay: 0.12s; }
+        .form-item:nth-child(5) { animation-delay: 0.16s; }
+        .form-item:nth-child(6) { animation-delay: 0.20s; }
+        .form-item:nth-child(7) { animation-delay: 0.24s; }
+        .form-item:nth-child(8) { animation-delay: 0.28s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-item label {
+            width: 155px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 13px;
+            flex-shrink: 0;
+            text-align: right;
+            letter-spacing: 0.3px;
+        }
+        .form-item label.required::after {
+            content: ' *';
+            color: #d32f2f;
+            font-weight: 700;
+        }
+        .form-item input[type="text"],
+        .form-item input[type="number"] {
+            padding: 10px 14px;
+            width: 260px;
+            border: 1.5px solid #dde1e6;
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            transition: all var(--transition);
+            background-color: #fafbfc;
+            color: var(--text);
+        }
+        .form-item input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 83, 25, 0.07);
+            background-color: #fff;
+        }
+        .form-item input.error {
+            border-color: #e57373;
+            background-color: #fff5f5;
+            animation: shake 0.4s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .form-item .input-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+        .form-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .form-item.checkbox-item label {
+            width: auto;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .placeholder-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #bbb;
+            text-align: center;
+            gap: 10px;
+        }
+        .placeholder-text i {
+            font-size: 48px;
+            opacity: 0.5;
+        }
+        .placeholder-text span {
+            font-size: 14px;
+        }
+
+        /* 脚本预览区 */
+        .script-preview {
+            margin-top: 16px;
+            background: #1e1e1e;
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            color: #d4d4d4;
+            max-height: 200px;
+            overflow-y: auto;
+            position: relative;
+            display: none;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .script-preview.visible {
+            display: block;
+        }
+        .script-preview .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #ccc;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .script-preview .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+        .script-preview .copy-btn.copied {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        /* 按钮组 */
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-group button {
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #saveSh {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        #saveSh:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(26, 83, 25, 0.25);
+        }
+        #clear {
+            background-color: #666;
+            color: #fff;
+        }
+        #clear:hover {
+            background-color: #888;
+            transform: translateY(-2px);
+        }
+        #previewScript {
+            background-color: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        #previewScript:hover {
+            background-color: #f0f7f0;
+            transform: translateY(-2px);
+        }
+
+        /* ============ 日志面板 ============ */
+        .log-box {
+            background-color: #fff;
+            padding: 24px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            width: 38%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+            position: relative;
+        }
+        .log-box:hover {
+            box-shadow: var(--shadow);
+            border-color: #e8efe8;
+        }
+        .log-box h3 {
+            font-size: 17px;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .log-box h3 i {
+            color: var(--accent);
+        }
+        .log-box .log-status {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+        .log-box .log-status span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+        }
+        .log-box .log-status .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot.idle { background: #bbb; }
+        .dot.running { background: #ff9800; animation: pulse 1.2s infinite; }
+        .dot.success { background: #4caf50; }
+        .dot.error { background: #e53935; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        #log {
+            width: 100%;
+            flex: 1;
+            min-height: 350px;
+            border: 1.5px solid #e0e4e8;
+            padding: 12px;
+            border-radius: 7px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            resize: none;
+            outline: none;
+            transition: border-color var(--transition);
+            background-color: #fafbfc;
+            color: #333;
+            line-height: 1.7;
+        }
+        #log:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 83, 25, 0.06);
+        }
+        .log-box .log-actions {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+        }
+        .log-box .log-actions button {
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+        .log-box .log-actions button:hover {
+            background: #f5f5f5;
+            border-color: #bbb;
+        }
+
+        /* ============ Toast提示 ============ */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 2000;
+            letter-spacing: 0.5px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success {
+            background: #2e7d32;
+        }
+        .toast.warning {
+            background: #e65100;
+        }
+
+        /* ============ 页脚 ============ */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 28px 20px;
+            text-align: center;
+            font-size: 13px;
+            margin-top: auto;
+        }
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 1024px) {
+            .container { flex-direction: column; }
+            .param-box, .log-box { width: 100%; }
+            .param-box { padding: 22px 18px; }
+            .log-box { padding: 20px 16px; min-height: 300px; }
+            #log { min-height: 200px; }
+            .toolbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+            .toolbar-inner select { min-width: auto; width: 100%; }
+            .toolbar-inner .tool-group { flex-wrap: wrap; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --nav-height: 54px; }
+            .header { padding: 0 12px; }
+            .logo h1 { font-size: 15px; }
+            .logo-icon { width: 32px; height: 32px; font-size: 14px; }
+            .hamburger { display: flex; }
+            .nav-menu {
+                position: fixed; top: 0; right: -280px; width: 260px; height: 100vh;
+                background-color: #fff; flex-direction: column; align-items: stretch;
+                padding: 65px 0 25px; box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+                transition: right var(--transition); z-index: 999; overflow-y: auto; gap: 0;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-menu li { height: auto; display: block; }
+            .nav-menu>li>a {
+                color: var(--text); padding: 13px 22px; font-size: 14px;
+                border-bottom: 1px solid #f0f0f0; border-radius: 0; justify-content: space-between;
+            }
+            .nav-menu>li>a:hover { background-color: #f5f7f9; color: var(--primary); }
+            .nav-menu>li>a::after { display: none; }
+            .has-submenu>a::before { content: '\f105'; font-size: 13px; }
+            .has-submenu.submenu-open>a::before { transform: rotate(90deg); }
+            .nav-menu .submenu {
+                position: static; box-shadow: none; border-radius: 0; border: none;
+                display: none; background-color: #fafbfa; padding: 0; animation: none; min-width: auto;
+            }
+            .nav-menu .submenu.open { display: block; }
+            .nav-menu .submenu a { padding: 11px 38px; font-size: 12px; border-bottom: 1px solid #f0f0f0; }
+            .nav-menu li:hover>.submenu { display: none; }
+            .nav-menu li.submenu-open>.submenu { display: block; }
+
+            .page-header h2 { font-size: 22px; }
+            .page-header .header-icon { width: 38px; height: 38px; font-size: 17px; }
+            .form-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .form-item label { width: 100%; text-align: left; }
+            .form-item input[type="text"], .form-item input[type="number"] { width: 100%; }
+            .btn-group { flex-direction: column; }
+            .btn-group button { width: 100%; justify-content: center; }
+            .script-preview { max-height: 140px; font-size: 11px; }
+        }
+
+        @media (max-width: 480px) {
+            .page-header { flex-wrap: wrap; gap: 8px; }
+            .page-header h2 { font-size: 19px; }
+            .toolbar-inner select { font-size: 12px; padding: 9px 10px; padding-right: 28px; }
+            .toolbar-inner .btn { font-size: 12px; padding: 9px 14px; }
+            .breadcrumb { font-size: 11px; }
+            #log { min-height: 150px; font-size: 11px; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ============ 导航栏 ============ -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/image/logo.png" alt="平台Logo" class="logo-img">
+                <h1>山东省奶牛基因组选择公共技术平台</h1>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="xuanzepingtai2.html">首页</a></li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)" >数据处理</a>
+                    <ul class="submenu">
+                        <li><a href="javascript:void(0)" data-cat="data_process" data-second="phenotype">表型数据处理</a></li>
+                        <li><a href="javascript:void(0)" data-cat="data_process" data-second="genotype">基因型数据处理</a></li>
+                        <li><a href="javascript:void(0)" data-cat="data_process" data-second="kinship">亲缘关系矩阵计算</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">GWAS</a>
+                    <ul class="submenu">
+                        <li><a href="javascript:void(0)" data-cat="gwas" data-second="gwas_all">全基因组关联分析</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">基因组选择</a>
+                    <ul class="submenu">
+                        <li><a href="javascript:void(0)" data-cat="genomic_selection" data-second="evaluation">GBLUP</a></li>
+                        <li><a href="javascript:void(0)" data-cat="genomic_selection" data-second="machine_learning">机器学习方法</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)">可视化工具</a>
+                    <ul class="submenu">
+                        <li><a href="javascript:void(0)" data-cat="visualization_analysis" data-second="phenotype_viz">表型可视化</a></li>
+                        <li><a href="javascript:void(0)" data-cat="visualization_analysis" data-second="genotype_viz">基因型可视化</a></li>
+                        <li><a href="javascript:void(0)" data-cat="visualization_analysis" data-second="gwas_viz">GWAS可视化</a></li>
+                        <li><a href="javascript:void(0)" data-cat="visualization_analysis" data-second="gs_viz">基因组选择可视化</a></li>
+                    </ul>
+                </li>
+                <li><a href="xuanzepingtai2.html#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ============
+    <div class="breadcrumb-bar">
+        <nav class="breadcrumb">
+            <a href="jiyinzuxuanze.html"><i class="fas fa-home"></i> 首页</a>
+            <i class="fas fa-chevron-right"></i>
+            <span class="current">数据处理中心</span>
+        </nav>
+    </div>面包屑 ============ -->
+
+    <!-- ============
+    <div class="page-header">
+        <div class="header-icon"><i class="fas fa-cogs"></i></div>
+        <h2>数据处理工具中心</h2>
+        <span class="badge">v1.0</span>
+    </div>页面标题 ============ -->
+
+    <!-- ============ 功能选择工具栏 ============ -->
+    <div class="toolbar">
+        <div class="toolbar-inner">
+            <span class="tool-label">选择功能模块：</span>
+            <div class="tool-group">
+                <select id="menuCategory" aria-label="功能分类">
+                    <option value="">-- 选择分类 --</option>
+                    <option value="data_process">数据处理</option>
+                    <option value="gwas">全基因组关联分析(GWAS)</option>
+                    <option value="genomic_selection">基因组选择</option>
+                    <option value="visualization_analysis">可视化工具</option>
+                </select>
+                <select id="menuFunction" aria-label="二级功能分组" disabled>
+                    <option value="">-- 请先选择分类 --</option>
+                </select>
+                <!-- 三级下拉 -->
+                <select id="menuThirdFunc" aria-label="三级细分功能" disabled style="margin-left:8px;">
+                    <option value="">-- 选择三级具体功能 --</option>
+                </select>
+            </div>
+            <div class="toolbar-actions">
+                <button class="btn btn-primary" onclick="loadFunctionParams()" id="btnLoad">
+                    <i class="fas fa-folder-open"></i> 加载参数面板
+                </button>
+                <button class="btn btn-accent" onclick="runTask()" id="btnSubmit">
+                    <i class="fas fa-paper-plane"></i> 生成脚本并提交
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 主容器 ============ -->
+    <div class="container">
+        <!-- 参数配置面板 -->
+        <div class="param-box" id="paramBox">
+            <h3><i class="fas fa-sliders-h"></i> 参数配置区</h3>
+            <p class="param-subtitle">请从顶部工具栏选择功能模块，自动加载对应参数表单</p>
+            <hr class="divider">
+            <div id="formContent">
+                <div class="placeholder-text">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>请先在顶部选择功能模块</span>
+                    <span style="font-size:11px;color:#ccc;">选择分类 → 选择功能 → 点击"加载参数面板"</span>
+                </div>
+            </div>
+            <!-- 脚本预览区 -->
+            <div class="script-preview" id="scriptPreview">
+                <button class="copy-btn" id="copyScriptBtn" title="复制脚本">
+                    <i class="fas fa-copy"></i> 复制
+                </button>
+                <code id="scriptPreviewCode"></code>
+            </div>
+            <div class="btn-group">
+                <button id="saveSh"><i class="fas fa-download"></i> 导出 gmat.sh 脚本</button>
+                <button id="previewScript"><i class="fas fa-eye"></i> 预览脚本内容</button>
+                <button id="clear"><i class="fas fa-eraser"></i> 清空重置</button>
+            </div>
+        </div>
+
+        <!-- 运行日志面板 -->
+        <div class="log-box" id="logBox">
+            <h3><i class="fas fa-terminal"></i> 运行日志</h3>
+            <div class="log-status">
+                <span><span class="dot idle" id="statusDot"></span> 状态：<strong id="statusText">就绪</strong></span>
+                <span><i class="far fa-clock"></i> <span id="logTime">--</span></span>
+            </div>
+            <textarea id="log" readonly placeholder="日志输出将显示在这里...&#10;&#10;提示：选择功能并提交任务后，此处将显示脚本内容和提交状态。"></textarea>
+            <div class="log-actions">
+                <button onclick="clearLog()" title="清空日志"><i class="fas fa-trash-alt"></i> 清空</button>
+                <button onclick="exportLog()" title="导出日志"><i class="fas fa-save"></i> 导出日志</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Toast ============ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <p>© 2025 山东省奶牛基因组选择公共技术平台 版权所有 | 山东农业大学 数量小组</p>
+        <p style="margin-top:3px;font-size:11px;">技术支持：数量遗传学与生物信息学课题组 | <a href="mailto:ningchao@sdau.edu.cn">ningchao@sdau.edu.cn</a></p>
+    </footer>
+
+    <script>
+        (function() {
+            // ============ DOM元素 ============
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navOverlay = document.getElementById('navOverlay');
+            const menuCategory = document.getElementById('menuCategory');
+            const menuFunction = document.getElementById('menuFunction');
+            const formContent = document.getElementById('formContent');
+            const logDom = document.getElementById('log');
+            const scriptPreview = document.getElementById('scriptPreview');
+            const scriptPreviewCode = document.getElementById('scriptPreviewCode');
+            const copyScriptBtn = document.getElementById('copyScriptBtn');
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            const logTime = document.getElementById('logTime');
+            const toast = document.getElementById('toast');
+            const btnLoad = document.getElementById('btnLoad');
+            const btnSubmit = document.getElementById('btnSubmit');
+            const btnPreview = document.getElementById('btnPreview');
+            const menuThirdFunc = document.getElementById('menuThirdFunc');
+
+
+            // ============ 全局状态 ============
+            let shContent = '#!/bin/bash\n# 山东省奶牛基因组选择公共技术平台 - 自动生成脚本\n';
+            let nowFunc = '';
+            let nowCategory = '';
+            let toastTimer = null;
+            let nowThirdFunc = '';
+
+            // ============ 功能选项映射 ============
+            const functionOptions = {
+                data_process: [
+                    {
+                        val: "phenotype",
+                        label: "表型数据处理",
+                        thirdList: [
+                            { value: '表型数据质控', label: '表型数据质控 - 缺失值处理与清洗' },
+                            { value: '正态分布检验', label: '正态分布检验 - Shapiro-Wilk' },
+                            { value: '正态分布转化', label: '正态分布转化 - Box-Cox' },
+                        ]
+                    },
+                    {
+                        val: "genotype",
+                        label: "基因型数据处理",
+                        thirdList: [
+                            { value: 'fastp过滤', label: '测序数据 - fastp过滤' },
+                            { value: 'bwa比对', label: '测序 - bwa比对' },
+                            { value: 'samtools排序', label: 'samtools排序' },
+                            { value: 'qualimap质控', label: 'qualimap质控' },
+                            { value: 'GATK去重', label: 'GATK去重' },
+                            { value: 'plink基因型过滤', label: 'plink基因型过滤' },
+                            { value: 'beagle填充', label: 'beagle填充' },
+                            { value: 'stitch填充', label: 'stitch填充' },
+                            { value: '芯片数据处理', label: '芯片数据处理' }
+                        ]
+                    },
+                    {
+                        val: "kinship",
+                        label: "亲缘关系矩阵计算",
+                        thirdList: [
+                            { value: 'G矩阵', label: 'G矩阵 - 基因组关系矩阵' },
+                            { value: 'A矩阵', label: 'A矩阵 - 系谱关系矩阵' }
+                        ]
+                    }
+                ],
+                gwas: [
+                    {
+                        val: "gwas_all",
+                        label: "全基因组关联分析",
+                        thirdList: [
+                            { value: '单性状GWAS', label: '单性状模型 - GWAS' },
+                            { value: '多性状GWAS', label: '多性状模型 - GWAS' },
+                            { value: '纵向性状GWAS', label: '纵向性状模型 - GWAS' },
+                            { value: '非加性模型GWAS', label: '非加性模型 - GWAS' }
+                        ]
+                    }
+                ],
+                genomic_selection: [
+                    {
+                        val: "evaluation",
+                        label: "GBLUP遗传评估",
+                        thirdList: [
+                            { value: '单性状GBLUP', label: '单性状GBLUP评估' },
+                            { value: '多性状GBLUP', label: '多性状GBLUP评估' },
+                            { value: '重复力模型', label: '单性状重复力模型评估' },
+                            { value: 'LGC模型', label: 'LGC局部遗传相关' }
+                        ]
+                    },
+                    {
+                        val: "machine_learning",
+                        label: "机器学习预测",
+                        thirdList: [
+                            { value: 'SVR回归', label: 'SVR回归 - 支持向量回归' },
+                            { value: 'KNN回归', label: 'KNN回归 - K近邻回归' },
+                            { value: 'KRR回归', label: 'KRR回归 - 核岭回归' },
+                            { value: 'RF回归', label: 'RF回归 - 随机森林回归' }
+                        ]
+                    }
+                ],
+                visualization_analysis: [
+                    {
+                        val: "phenotype_viz",
+                        label: "表型可视化",
+                        thirdList: [
+                            { value: '直方图', label: '直方图' },
+                            { value: '箱线图', label: '箱线图' }
+                        ]
+                    },
+                    {
+                        val: "genotype_viz",
+                        label: "基因型可视化",
+                        thirdList: [
+                            { value: 'SNP密度分布图', label: 'SNP 密度分布图' }
+                        ]
+                    },
+                    {
+                        val: "gwas_viz",
+                        label: "GWAS可视化",
+                        thirdList: [
+                            { value: '曼哈顿图', label: '曼哈顿图' },
+                            { value: 'QQ图', label: 'QQ图' }
+                        ]
+                    },
+                    {
+                        val: "gs_viz",
+                        label: "基因组选择可视化",
+                        thirdList: [
+                            { value: '分组柱状图', label: '柱状图' },
+                            { value: '误差棒柱状图', label: '误差棒柱状图' }
+                        ]
+                    }
+                ]
+            };
+
+            // ============ Toast ============
+            function showToast(msg, type = '') {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = msg;
+                toast.className = 'toast ' + type + ' show';
+                toastTimer = setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            // ============ 日志 ============
+            function addLog(msg) {
+                const now = new Date();
+                const ts = now.toLocaleTimeString('zh-CN', { hour12: false });
+                logDom.value += '[' + ts + '] ' + msg + '\n';
+                logDom.scrollTop = logDom.scrollHeight;
+                logTime.textContent = ts;
+            }
+
+            function clearLog() {
+                logDom.value = '';
+                addLog('日志已清空');
+                setStatus('idle', '就绪');
+            }
+
+            function exportLog() {
+                const blob = new Blob([logDom.value], { type: 'text/plain;charset=utf-8' });
+                const a = document.createElement('a');
+                a.download = 'processing_log_' + new Date().toISOString().slice(0, 10) + '.txt';
+                a.href = URL.createObjectURL(blob);
+                a.click();
+                addLog('日志已导出');
+                showToast('日志已导出', 'success');
+            }
+
+            function setStatus(status, text) {
+                statusDot.className = 'dot ' + status;
+                statusText.textContent = text;
+            }
+
+            // ============ 分类选择变化 ============
+            menuCategory.addEventListener('change', function() {
+                const cat = this.value;
+                // 重置全部下拉
+                menuFunction.innerHTML = '<option value="">-- 选择二级功能分组 --</option>';
+                menuFunction.disabled = true;
+                menuFunction.classList.remove('has-value');
+                menuThirdFunc.innerHTML = '<option value="">-- 选择三级具体功能 --</option>';
+                menuThirdFunc.disabled = true;
+                nowCategory = '';
+                nowFunc = '';
+                nowThirdFunc = '';
+
+                if (cat && functionOptions[cat]) {
+                    menuFunction.disabled = false;
+                    // 填充二级分组
+                    functionOptions[cat].forEach(group => {
+                        const opt = document.createElement('option');
+                        opt.value = group.val;
+                        opt.textContent = group.label;
+                        menuFunction.appendChild(opt);
+                    });
+                    nowCategory = cat;
+                    menuFunction.focus();
+                }
+            });
+
+            menuFunction.addEventListener('change', function() {
+                const secondVal = this.value;
+                // 重置三级
+                menuThirdFunc.innerHTML = '<option value="">-- 选择三级具体功能 --</option>';
+                menuThirdFunc.disabled = true;
+                nowThirdFunc = '';
+                nowFunc = '';
+
+                if (!secondVal) {
+                    this.classList.remove('has-value');
+                    return;
+                }
+                this.classList.add('has-value');
+
+                // 找到当前二级分组对应的三级列表
+                const targetGroup = functionOptions[nowCategory].find(item => item.val === secondVal);
+                if (!targetGroup) return;
+
+                // 解锁三级下拉，填充所有细分功能
+                menuThirdFunc.disabled = false;
+                targetGroup.thirdList.forEach(thirdItem => {
+                    const opt = document.createElement('option');
+                    opt.value = thirdItem.value;
+                    opt.textContent = thirdItem.label;
+                    menuThirdFunc.appendChild(opt);
+                });
+            });
+            menuThirdFunc.addEventListener('change', function() {
+                nowThirdFunc = this.value;
+                // 三级选中值作为渲染表单的唯一标识，完全兼容你原有renderForm
+                nowFunc = nowThirdFunc;
+            });
+            // ========== 根据 URL 参数自动跳转到二级分组 ==========
+            (function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                const catParam = urlParams.get('cat');
+                const secondParam = urlParams.get('second');
+
+                if (catParam && secondParam) {
+                    // 验证分类和二级分组是否存在
+                    if (functionOptions[catParam] && functionOptions[catParam].some(g => g.val === secondParam)) {
+                        // 设置一级下拉，触发 change 以填充二级选项
+                        menuCategory.value = catParam;
+                        menuCategory.dispatchEvent(new Event('change'));
+
+                        // 等待二级下拉填充完毕
+                        setTimeout(function () {
+                            menuFunction.value = secondParam;
+                            menuFunction.dispatchEvent(new Event('change'));
+
+                            // 只更新参数面板的提示文字，不动三级菜单
+                            nowCategory = catParam;  // 修正：cat 改为 catParam
+                            nowFunc = '';  // 清空当前功能，确保不自动加载
+                            formContent.innerHTML = `
+                                <div class="placeholder-text">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    <span>已选择：<strong>${menuFunction.options[menuFunction.selectedIndex].text}</strong></span>
+                                    <span style="font-size:11px;color:#999;">请在右侧三级下拉框中选择具体功能，然后点击"加载参数面板"</span>
+                                </div>`;
+                            scriptPreview.classList.remove('visible');
+                            // 不自动滚动
+                        }, 150);
+                    }
+                }
+            })();
+            // ============ 加载参数面板 ============
+            function loadFunctionParams() {
+                // 优先读取三级选中项
+                if (menuThirdFunc.value) {
+                    nowFunc = menuThirdFunc.value;
+                }
+                if (!nowFunc) {
+                    if (menuFunction.value && menuCategory.value) {
+                        nowCategory = menuCategory.value;
+                        showToast('请在右侧下拉框选择具体功能', 'warning');
+                        return;
+                    } else {
+                        showToast('请完整选择：一级分类 → 二级分组 → 三级功能', 'warning');
+                        addLog('【警告】未选择功能模块，无法加载参数面板');
+                        return;
+                    }
+                }
+
+                formContent.classList.add('loading');
+                setStatus('running', '加载中...');
+
+                setTimeout(function() {
+                    renderForm(nowFunc);
+                    formContent.classList.remove('loading');
+                    setStatus('idle', '就绪');
+                    addLog('【加载】功能模块：' + nowFunc);
+                    menuFunction.classList.add('has-value');
+                }, 200);
+            }
+            // ============ 渲染表单 ============
+            function renderForm(func) {
+                let html = '';
+                shContent = '#!/bin/bash\n# 平台自动生成脚本 - ' + func + '\n# 生成时间：' + new Date().toLocaleString('zh-CN') + '\n\n';
+
+                switch (func) {
+                    // ==================== 原有功能（保持不变） ====================
+                    case '表型数据质控':
+                        html = `
+                        <div class="form-item"><label class="required">表型数据文件路径：</label><input type="text" id="p_data" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">需要质控的表型列名：</label><input type="text" id="p_cols" placeholder="milk_yield,fat_rate,protein_rate"></div>
+                        <div class="form-item"><label>0值替换为：</label><input type="text" id="p_zero" placeholder="NA" value="NA"></div>
+                        <div class="form-item checkbox-item"><label><input type="checkbox" id="ck_missing"> 将'N/A'标记为缺失值</label></div>
+                        <div class="form-item"><label>输出文件前缀：</label><input type="text" id="p_out" placeholder="qc_phenotype"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="4" value="4" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号(可选)"></div>
+                        `;
+                        shContent += `# 表型数据质控脚本
+python /**/**/GWAS/quchong/4_mark_loss/MarkDuplicates.py \\
+    -d [数据路径] \\
+    -c [列名] \\
+    -z [零值替换] \\
+    -o [输出前缀] \\
+    --threads [线程数]
+
+# 提交命令模板：
+# sbatch -c [线程数] -p [分区] -w [节点] gmat.sh
+`;
+                        break;
+                    case '正态分布检验':
+                        html = `
+                        <div class="form-item"><label class="required">输入数据文件：</label><input type="text" id="p_data" placeholder="/path/to/data.csv"></div>
+                        <div class="form-item"><label class="required">检验列名：</label><input type="text" id="p_col" placeholder="trait_value"></div>
+                        <div class="form-item"><label>显著性阈值：</label><input type="text" id="p_alpha" placeholder="0.05" value="0.05"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="p_out" placeholder="normality_test"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="2" value="2" min="1" max="64"></div>
+                        `;
+                        shContent += `# 正态分布检验脚本
+Rscript /****/scripts/normality_test.R \\
+    --input [数据文件] \\
+    --column [列名] \\
+    --alpha [阈值] \\
+    --output [输出前缀]
+`;
+                        break;
+                    case '正态分布转化':
+                        html = `
+                        <div class="form-item"><label class="required">输入数据文件：</label><input type="text" id="p_data" placeholder="/path/to/data.csv"></div>
+                        <div class="form-item"><label class="required">转化列名：</label><input type="text" id="p_col" placeholder="trait_value"></div>
+                        <div class="form-item"><label>转化方法：</label><input type="text" id="p_method" placeholder="boxcox / log / sqrt" value="boxcox"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="p_out" placeholder="transformed"></div>
+                        `;
+                        shContent += `# 正态分布转化脚本
+Rscript /****/scripts/transform_normal.R \\
+    --input [数据文件] \\
+    --column [列名] \\
+    --method [转化方法] \\
+    --output [输出前缀]
+`;
+                        break;
+                    case 'plink基因型过滤':
+                        html = `
+                        <div class="form-item"><label class="required">文件路径：</label><input type="text" id="p_vcf" placeholder="/path/to/genotypes.vcf.gz"></div>
+                        <div class="form-item"><label>缺失率阈值(geno)：</label><input type="text" id="p_geno" placeholder="0.05" value="0.05"></div>
+                        <div class="form-item"><label>最小MAF：</label><input type="text" id="p_maf" placeholder="0.01" value="0.01"></div>
+                        <div class="form-item"><label>HWE阈值：</label><input type="text" id="p_hwe" placeholder="1e-6" value="1e-6"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="filtered_genotypes"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号(可选)"></div>
+                        `;
+                        shContent += `# Plink基因型过滤脚本
+plink2 \\
+    --vcf [VCF路径] \\
+    --geno [缺失率] \\
+    --maf [最小MAF] \\
+    --hwe [HWE阈值] \\
+    --recode vcf-iid \\
+    --out [输出前缀] \\
+    --allow-extra-chr \\
+    --threads [线程数]
+
+# 提交命令模板：
+# sbatch -c [线程数] -w [节点] gmat.sh
+`;
+                        break;
+                    case 'beagle填充':
+                        html = `
+                        <div class="form-item"><label class="required">输入VCF文件：</label><input type="text" id="p_input" placeholder="/path/to/input.vcf.gz"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="imputed_output"></div>
+                        <div class="form-item"><label>参考面板(可选)：</label><input type="text" id="p_ref" placeholder="/path/to/ref.vcf.gz"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="20" value="20" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号"></div>
+                        `;
+                        shContent += `# Beagle基因型填充脚本
+java -jar /****/software/beagle/beagle5.4/beagle.jar \\
+    gt=[输入VCF] \\
+    out=[输出前缀] \\
+    ref=[参考面板] \\
+    nthreads=[线程数] \\
+    impute=true
+
+# 提交命令模板：
+# sbatch -c [线程数] -w [节点] gmat.sh
+`;
+                        break;
+                    case 'G矩阵':
+                        html = `
+                        <div class="form-item"><label class="required">基因型文件前缀：</label><input type="text" id="p_grm" placeholder="/path/to/geno_prefix"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="g_matrix_output"></div>
+                        <div class="form-item"><label>是否计算PCA：</label><input type="text" id="p_pca" placeholder="yes / no" value="yes"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号"></div>
+                        `;
+                        shContent += `# G矩阵计算脚本
+gmat \\
+    --process-grm \\
+    --pca \\
+    --grm [基因型前缀].agrm \\
+    --out [输出前缀] \\
+    --threads [线程数]
+
+# 提交命令模板：
+# sbatch -c [线程数] -w [节点] gmat.sh
+`;
+                        break;
+
+                    case '单性状GWAS':
+                        html = `
+                        <div class="form-item"><label class="required">基因型文件前缀：</label><input type="text" id="p_geno" placeholder="/path/to/geno_prefix"></div>
+                        <div class="form-item"><label class="required">表型文件：</label><input type="text" id="p_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">分析性状列名：</label><input type="text" id="p_trait" placeholder="milk_yield"></div>
+                        <div class="form-item"><label>协变量(可选)：</label><input type="text" id="p_covar" placeholder="age,parity"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="gwas_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="16" value="16" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号"></div>
+                        `;
+                        shContent += `# 单性状GWAS脚本
+gmat \\
+    --gwas \\
+    --grm [基因型前缀].agrm \\
+    --pheno [表型文件] \\
+    --trait [性状列名] \\
+    --covar [协变量] \\
+    --out [输出前缀] \\
+    --threads [线程数]
+
+# 提交命令模板：
+# sbatch -c [线程数] -w [节点] gmat.sh
+`;
+                        break;
+                    case '单性状GBLUP':
+                        html = `
+                        <div class="form-item"><label class="required">基因型文件前缀：</label><input type="text" id="p_geno" placeholder="/path/to/geno_prefix"></div>
+                        <div class="form-item"><label class="required">表型文件：</label><input type="text" id="p_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">分析性状：</label><input type="text" id="p_trait" placeholder="milk_yield"></div>
+                        <div class="form-item"><label>固定效应：</label><input type="text" id="p_fixed" placeholder="herd-year-season"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="gblup_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算节点：</label><input type="text" id="node" placeholder="节点编号"></div>
+                        `;
+                        shContent += `# 单性状GBLUP评估脚本
+gmat \\
+    --gblup \\
+    --grm [基因型前缀].agrm \\
+    --pheno [表型文件] \\
+    --trait [性状] \\
+    --fixed [固定效应] \\
+    --out [输出前缀] \\
+    --threads [线程数]
+
+# 提交命令模板：
+# sbatch -c [线程数] -w [节点] gmat.sh
+`;
+                        break;
+                    case 'fastp过滤':
+                        html = `
+                        <div class="form-item"><label class="required">输入R1文件：</label><input type="text" id="p_r1" placeholder="/path/to/sample_R1.fq.gz"></div>
+                        <div class="form-item"><label class="required">输入R2文件：</label><input type="text" id="p_r2" placeholder="/path/to/sample_R2.fq.gz"></div>
+                        <div class="form-item"><label>质量阈值：</label><input type="text" id="p_qual" placeholder="20" value="20"></div>
+                        <div class="form-item"><label>最小长度：</label><input type="text" id="p_len" placeholder="50" value="50"></div>
+                        <div class="form-item"><label class="required">输出前缀：</label><input type="text" id="p_out" placeholder="filtered_sample"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        `;
+                        shContent += `# Fastp过滤脚本
+fastp \\
+    -i [R1文件] \\
+    -I [R2文件] \\
+    -o [输出前缀]_R1.fq.gz \\
+    -O [输出前缀]_R2.fq.gz \\
+    -q [质量阈值] \\
+    -l [最小长度] \\
+    -w [线程数] \\
+    -h [输出前缀]_report.html
+`;
+                        break;
+
+                    // ==================== 机器学习模型（带 SBATCH 头） ====================
+                    case 'SVR回归':
+                        html = `
+                        <div class="form-item"><label class="required">文件路径：</label><input type="text" id="ml_vcf" placeholder="/path/to/genotypes.vcf"></div>
+                        <div class="form-item"><label class="required">表型路径：</label><input type="text" id="ml_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">表型列名：</label><input type="text" id="ml_trait" placeholder="100AGE_corrected" value="100AGE_corrected"></div>
+                        <div class="form-item"><label>C 最小值：</label><input type="text" id="ml_cmin" placeholder="0.01" value="0.01"></div>
+                        <div class="form-item"><label>C 最大值：</label><input type="text" id="ml_cmax" placeholder="1000" value="1000"></div>
+                        <div class="form-item"><label>gamma 最小值：</label><input type="text" id="ml_gmin" placeholder="1e-5" value="1e-5"></div>
+                        <div class="form-item"><label>gamma 最大值：</label><input type="text" id="ml_gmax" placeholder="1" value="1"></div>
+                        <div class="form-item"><label>epsilon 最小值：</label><input type="text" id="ml_emin" placeholder="0.01" value="0.01"></div>
+                        <div class="form-item"><label>epsilon 最大值：</label><input type="text" id="ml_emax" placeholder="0.5" value="0.5"></div>
+                        <div class="form-item"><label>迭代次数(n_iter)：</label><input type="number" id="ml_iter" placeholder="50" value="50" min="10" max="500"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="ml_out" placeholder="svr_result" value="svr_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="ml_cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算分区(可选)：</label><input type="text" id="ml_partition" placeholder="如 fat_computer"></div>
+                        <div class="form-item"><label>计算节点(可选)：</label><input type="text" id="ml_node" placeholder="如 srv6"></div>
+                        `;
+                        shContent = `#!/bin/bash
+#SBATCH --job-name=[输出前缀]_svr
+#SBATCH --output=[输出前缀]_%j.out
+#SBATCH --error=[输出前缀]_%j.err
+#SBATCH --cpus-per-task=[线程数]
+#SBATCH --partition=[分区]
+#SBATCH --nodelist=[节点]
+#SBATCH --get-user-env
+
+# ========== 环境初始化（按需修改） ==========
+source /****/*******/miniconda3/etc/profile.d/conda.sh
+conda activate genomic_selection
+
+# ========== 切换到工作目录 ==========
+WORK_DIR="/****/*******/GS/scripts"
+cd $WORK_DIR || { echo "Error: cannot cd to $WORK_DIR"; exit 1; }
+
+echo "=========================================="
+echo "任务开始时间: $(date)"
+echo "节点: $(hostname)"
+echo "模型: SVR回归"
+echo "VCF: [VCF路径]"
+echo "表型: [表型路径]"
+echo "表型列: [表型列名]"
+echo "输出前缀: [输出前缀]"
+echo "CPU数: [线程数]"
+echo "=========================================="
+
+python svr_train.py \\
+    --vcf [VCF路径] \\
+    --pheno [表型路径] \\
+    --trait [表型列名] \\
+    --C-min [C最小值] \\
+    --C-max [C最大值] \\
+    --gamma-min [gamma最小值] \\
+    --gamma-max [gamma最大值] \\
+    --epsilon-min [epsilon最小值] \\
+    --epsilon-max [epsilon最大值] \\
+    --n-iter [迭代次数] \\
+    --output [输出前缀] \\
+    --threads [线程数]
+
+echo "任务结束时间: $(date)"
+exit $?
+`;
+                        break;
+
+                    case 'KNN回归':
+                        html = `
+                        <div class="form-item"><label class="required">文件路径：</label><input type="text" id="ml_vcf" placeholder="/path/to/genotypes.vcf"></div>
+                        <div class="form-item"><label class="required">表型路径：</label><input type="text" id="ml_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">表型列名：</label><input type="text" id="ml_trait" placeholder="100AGE_corrected" value="100AGE_corrected"></div>
+                        <div class="form-item"><label>n_neighbors 最小值：</label><input type="number" id="ml_kmin" placeholder="5" value="5" min="1"></div>
+                        <div class="form-item"><label>n_neighbors 最大值：</label><input type="number" id="ml_kmax" placeholder="150" value="150" min="1"></div>
+                        <div class="form-item"><label>weights：</label><input type="text" id="ml_weights" placeholder="uniform/distance" value="uniform"></div>
+                        <div class="form-item"><label>p (Minkowski)：</label><input type="text" id="ml_p" placeholder="1/2/3" value="2"></div>
+                        <div class="form-item"><label>leaf_size 最小值：</label><input type="number" id="ml_leafmin" placeholder="10" value="10" min="1"></div>
+                        <div class="form-item"><label>leaf_size 最大值：</label><input type="number" id="ml_leafmax" placeholder="60" value="60" min="1"></div>
+                        <div class="form-item"><label>迭代次数(n_iter)：</label><input type="number" id="ml_iter" placeholder="50" value="50" min="10" max="500"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="ml_out" placeholder="knn_result" value="knn_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="ml_cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算分区(可选)：</label><input type="text" id="ml_partition" placeholder="如 fat_computer"></div>
+                        <div class="form-item"><label>计算节点(可选)：</label><input type="text" id="ml_node" placeholder="如 srv6"></div>
+                        `;
+                        shContent = `#!/bin/bash
+#SBATCH --job-name=[输出前缀]_knn
+#SBATCH --output=[输出前缀]_%j.out
+#SBATCH --error=[输出前缀]_%j.err
+#SBATCH --cpus-per-task=[线程数]
+#SBATCH --partition=[分区]
+#SBATCH --nodelist=[节点]
+#SBATCH --get-user-env
+
+source /****/*******/miniconda3/etc/profile.d/conda.sh
+conda activate genomic_selection
+
+WORK_DIR="/****/*******/GS/scripts"
+cd $WORK_DIR || { echo "Error: cannot cd to $WORK_DIR"; exit 1; }
+
+echo "任务开始时间: $(date)"
+echo "模型: KNN回归"
+echo "VCF: [VCF路径]"
+echo "表型: [表型路径]"
+echo "表型列: [表型列名]"
+echo "输出前缀: [输出前缀]"
+
+python knn_train.py \\
+    --vcf [VCF路径] \\
+    --pheno [表型路径] \\
+    --trait [表型列名] \\
+    --n-neighbors-min [n_neighbors最小值] \\
+    --n-neighbors-max [n_neighbors最大值] \\
+    --weights [weights] \\
+    --p [p] \\
+    --leaf-size-min [leaf_size最小值] \\
+    --leaf-size-max [leaf_size最大值] \\
+    --n-iter [迭代次数] \\
+    --output [输出前缀] \\
+    --threads [线程数]
+
+echo "任务结束时间: $(date)"
+exit $?
+`;
+                        break;
+
+                    case 'KRR回归':
+                        html = `
+                        <div class="form-item"><label class="required">VCF文件路径：</label><input type="text" id="ml_vcf" placeholder="/path/to/genotypes.vcf"></div>
+                        <div class="form-item"><label class="required">表型路径：</label><input type="text" id="ml_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">表型列名：</label><input type="text" id="ml_trait" placeholder="residuals" value="residuals"></div>
+                        <div class="form-item"><label>alpha 最小值：</label><input type="text" id="ml_amin" placeholder="1e-5" value="1e-5"></div>
+                        <div class="form-item"><label>alpha 最大值：</label><input type="text" id="ml_amax" placeholder="1000" value="1000"></div>
+                        <div class="form-item"><label>kernel：</label><input type="text" id="ml_kernel" placeholder="linear/rbf/polynomial" value="rbf"></div>
+                        <div class="form-item"><label>gamma 最小值：</label><input type="text" id="ml_gmin" placeholder="1e-5" value="1e-5"></div>
+                        <div class="form-item"><label>gamma 最大值：</label><input type="text" id="ml_gmax" placeholder="1" value="1"></div>
+                        <div class="form-item"><label>迭代次数(n_iter)：</label><input type="number" id="ml_iter" placeholder="50" value="50" min="10" max="500"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="ml_out" placeholder="krr_result" value="krr_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="ml_cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算分区(可选)：</label><input type="text" id="ml_partition" placeholder="如 fat_computer"></div>
+                        <div class="form-item"><label>计算节点(可选)：</label><input type="text" id="ml_node" placeholder="如 srv6"></div>
+                        `;
+                        shContent = `#!/bin/bash
+#SBATCH --job-name=[输出前缀]_krr
+#SBATCH --output=[输出前缀]_%j.out
+#SBATCH --error=[输出前缀]_%j.err
+#SBATCH --cpus-per-task=[线程数]
+#SBATCH --partition=[分区]
+#SBATCH --nodelist=[节点]
+#SBATCH --get-user-env
+
+source /****/*******/miniconda3/etc/profile.d/conda.sh
+conda activate genomic_selection
+
+WORK_DIR="/****/*******/GS/scripts"
+cd $WORK_DIR || { echo "Error: cannot cd to $WORK_DIR"; exit 1; }
+
+echo "任务开始时间: $(date)"
+echo "模型: KRR回归"
+echo "VCF: [VCF路径]"
+echo "表型: [表型路径]"
+echo "表型列: [表型列名]"
+echo "输出前缀: [输出前缀]"
+
+python krr_train.py \\
+    --vcf [VCF路径] \\
+    --pheno [表型路径] \\
+    --trait [表型列名] \\
+    --alpha-min [alpha最小值] \\
+    --alpha-max [alpha最大值] \\
+    --kernel [kernel] \\
+    --gamma-min [gamma最小值] \\
+    --gamma-max [gamma最大值] \\
+    --n-iter [迭代次数] \\
+    --output [输出前缀] \\
+    --threads [线程数]
+
+echo "任务结束时间: $(date)"
+exit $?
+`;
+                        break;
+
+                    case 'RF回归':
+                        html = `
+                        <div class="form-item"><label class="required">文件路径：</label><input type="text" id="ml_vcf" placeholder="/path/to/genotypes.vcf"></div>
+                        <div class="form-item"><label class="required">表型路径：</label><input type="text" id="ml_pheno" placeholder="/path/to/phenotype.csv"></div>
+                        <div class="form-item"><label class="required">表型列名：</label><input type="text" id="ml_trait" placeholder="100AGE_corrected" value="100AGE_corrected"></div>
+                        <div class="form-item"><label>n_estimators 最小值：</label><input type="number" id="ml_nmin" placeholder="100" value="100" min="10"></div>
+                        <div class="form-item"><label>n_estimators 最大值：</label><input type="number" id="ml_nmax" placeholder="500" value="500" min="10"></div>
+                        <div class="form-item"><label>max_depth 最小值：</label><input type="number" id="ml_dmin" placeholder="5" value="5" min="1"></div>
+                        <div class="form-item"><label>max_depth 最大值：</label><input type="number" id="ml_dmax" placeholder="30" value="30" min="1"></div>
+                        <div class="form-item"><label>min_samples_split 最小值：</label><input type="number" id="ml_smin" placeholder="2" value="2" min="2"></div>
+                        <div class="form-item"><label>min_samples_split 最大值：</label><input type="number" id="ml_smax" placeholder="10" value="10" min="2"></div>
+                        <div class="form-item"><label>min_samples_leaf 最小值：</label><input type="number" id="ml_lmin" placeholder="1" value="1" min="1"></div>
+                        <div class="form-item"><label>min_samples_leaf 最大值：</label><input type="number" id="ml_lmax" placeholder="5" value="5" min="1"></div>
+                        <div class="form-item"><label>max_features：</label><input type="text" id="ml_feat" placeholder="sqrt/log2/0.5" value="sqrt"></div>
+                        <div class="form-item"><label>bootstrap：</label><input type="text" id="ml_boot" placeholder="True/False" value="True"></div>
+                        <div class="form-item"><label>迭代次数(n_iter)：</label><input type="number" id="ml_iter" placeholder="50" value="50" min="10" max="500"></div>
+                        <div class="form-item"><label>输出前缀：</label><input type="text" id="ml_out" placeholder="rf_result" value="rf_result"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="ml_cpu" placeholder="8" value="8" min="1" max="64"></div>
+                        <div class="form-item"><label>计算分区(可选)：</label><input type="text" id="ml_partition" placeholder="如 fat_computer"></div>
+                        <div class="form-item"><label>计算节点(可选)：</label><input type="text" id="ml_node" placeholder="如 srv6"></div>
+                        `;
+                        shContent = `#!/bin/bash
+#SBATCH --job-name=[输出前缀]_rf
+#SBATCH --output=[输出前缀]_%j.out
+#SBATCH --error=[输出前缀]_%j.err
+#SBATCH --cpus-per-task=[线程数]
+#SBATCH --partition=[分区]
+#SBATCH --nodelist=[节点]
+#SBATCH --get-user-env
+
+source /****/*******/miniconda3/etc/profile.d/conda.sh
+conda activate genomic_selection
+
+WORK_DIR="/****/*******/GS/scripts"
+cd $WORK_DIR || { echo "Error: cannot cd to $WORK_DIR"; exit 1; }
+
+echo "任务开始时间: $(date)"
+echo "模型: 随机森林回归"
+echo "VCF: [VCF路径]"
+echo "表型: [表型路径]"
+echo "表型列: [表型列名]"
+echo "输出前缀: [输出前缀]"
+
+python rf_train.py \\
+    --vcf [VCF路径] \\
+    --pheno [表型路径] \\
+    --trait [表型列名] \\
+    --n-estimators-min [n_estimators最小值] \\
+    --n-estimators-max [n_estimators最大值] \\
+    --max-depth-min [max_depth最小值] \\
+    --max-depth-max [max_depth最大值] \\
+    --min-samples-split-min [min_samples_split最小值] \\
+    --min-samples-split-max [min_samples_split最大值] \\
+    --min-samples-leaf-min [min_samples_leaf最小值] \\
+    --min-samples-leaf-max [min_samples_leaf最大值] \\
+    --max-features [max_features] \\
+    --bootstrap [bootstrap] \\
+    --n-iter [迭代次数] \\
+    --output [输出前缀] \\
+    --threads [线程数]
+
+echo "任务结束时间: $(date)"
+exit $?
+`;
+                        break;
+
+                    case 'SNP密度分布图':
+                        html = `
+                        <div class="form-item"><label class="required">VCF 文件路径：</label><input type="text" id="p_vcf" placeholder="/path/to/genotypes.vcf.gz"></div>
+                        <div class="form-item"><label class="required">输出目录：</label><input type="text" id="p_outdir" placeholder="/path/to/output/SNP_density"></div>
+                        <div class="form-item"><label>临时 PLINK 前缀：</label><input type="text" id="p_prefix" placeholder="temp_snp_density" value="temp_snp_density"></div>
+                        <div class="form-item"><label>窗口大小 (Mb)：</label><input type="number" id="p_window" placeholder="1" value="1" min="1" step="0.1"></div>
+                        <div class="form-item"><label>染色体数目：</label><input type="number" id="p_chroms" placeholder="18" value="18" min="1" max="100"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="4" value="4" min="1" max="64"></div>
+                        `;
+                        shContent += `# SNP 密度分布图脚本
+Rscript /path/to/snp_density.R \\
+    --vcf __VCF__ \\
+    --outdir __OUTDIR__ \\
+    --bim-prefix __PREFIX__ \\
+    --window-size __WINDOW__ \\
+    --chroms __CHROMS__ \\
+    --threads __CPU__
+
+# 提交命令模板：
+# sbatch -c __CPU__ gmat.sh
+`;
+                        break;
+                    case '曼哈顿图':
+                        html = `
+                        <div class="form-item"><label class="required">GWAS 结果文件：</label><input type="text" id="p_gwas" placeholder="/path/to/gwas_result.txt"></div>
+                        <div class="form-item"><label class="required">输出目录：</label><input type="text" id="p_outdir" placeholder="/path/to/output"></div>
+                        <div class="form-item"><label>显著性阈值：</label><input type="text" id="p_thresh" placeholder="0.00000407166" value="0.00000407166"></div>
+                        <div class="form-item"><label>图片宽度 (inch)：</label><input type="number" id="p_width" placeholder="14" value="14" step="0.1"></div>
+                        <div class="form-item"><label>图片高度 (inch)：</label><input type="number" id="p_height" placeholder="7" value="7" step="0.1"></div>
+                        <div class="form-item"><label>DPI：</label><input type="number" id="p_dpi" placeholder="300" value="300"></div>
+                        <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="1" value="1" min="1" max="64"></div>
+                        `;
+                        shContent += `# 曼哈顿图绘制脚本
+Rscript /path/to/manhattan_plot.R \\
+    --gwas __GWAS__ \\
+    --outdir __OUTDIR__ \\
+    --threshold __THRESH__ \\
+    --width __WIDTH__ \\
+    --height __HEIGHT__ \\
+    --dpi __DPI__ \\
+    --threads __CPU__
+
+# 提交命令模板：
+# sbatch -c __CPU__ gmat.sh
+`;
+                         break;
+                     case 'QQ图':
+                         html = `
+                         <div class="form-item"><label class="required">GWAS 结果文件：</label><input type="text" id="p_gwas" placeholder="/path/to/gwas_result.txt"></div>
+                         <div class="form-item"><label class="required">输出目录：</label><input type="text" id="p_outdir" placeholder="/path/to/output"></div>
+                         <div class="form-item"><label>图片宽度 (inch)：</label><input type="number" id="p_width" placeholder="10" value="10" step="0.1"></div>
+                         <div class="form-item"><label>图片高度 (inch)：</label><input type="number" id="p_height" placeholder="10" value="10" step="0.1"></div>
+                         <div class="form-item"><label>DPI：</label><input type="number" id="p_dpi" placeholder="600" value="600"></div>
+                         <div class="form-item"><label>线程数：</label><input type="number" id="cpu" placeholder="1" value="1" min="1" max="64"></div>
+                         `;
+                         shContent += `# QQ图绘制脚本
+Rscript /path/to/qq_plot.R \\
+    --gwas __GWAS__ \\
+    --outdir __OUTDIR__ \\
+    --width __WIDTH__ \\
+    --height __HEIGHT__ \\
+    --dpi __DPI__ \\
+    --threads __CPU__
+
+# 提交命令模板：
+# sbatch -c __CPU__ gmat.sh
+`;
+                          break;
+                      case '直方图':
+                          html = `
+                          <div class="form-item"><label class="required">数据文件路径：</label><input type="text" id="p_data" placeholder="/path/to/data.txt"></div>
+                          <div class="form-item"><label class="required">数据列名：</label><input type="text" id="p_col" placeholder="trait_value"></div>
+                          <div class="form-item"><label>Y 轴定义：</label><input type="text" id="p_y" placeholder="..density.." value="..density.."></div>
+                          <div class="form-item"><label>边框颜色：</label><input type="text" id="p_color_border" placeholder="black" value="black"></div>
+                          <div class="form-item"><label>填充颜色：</label><input type="text" id="p_color_fill" placeholder="lightgray" value="lightgray"></div>
+                          <div class="form-item"><label>区间数 (bins)：</label><input type="number" id="p_bins" placeholder="30" value="30" min="1"></div>
+                          <div class="form-item"><label>边框粗细：</label><input type="number" id="p_linewidth" placeholder="1" value="1" step="0.1"></div>
+                          <div class="form-item"><label>X 轴标签：</label><input type="text" id="p_xlab" placeholder="Value"></div>
+                          <div class="form-item"><label>Y 轴标签：</label><input type="text" id="p_ylab" placeholder="Density"></div>
+                          <div class="form-item"><label>透明度 (alpha)：</label><input type="number" id="p_alpha" placeholder="0.5" value="0.5" min="0" max="1" step="0.1"></div>
+                          <div class="form-item"><label>X/Y 轴扩展边界：</label><input type="text" id="p_scale_expand" placeholder="0,0" value="0,0"></div>
+                          <div class="form-item"><label>坐标轴线宽：</label><input type="number" id="p_axis_linewidth" placeholder="1" value="1" step="0.1"></div>
+                          <div class="form-item"><label>坐标轴文本字号：</label><input type="number" id="p_axis_text_size" placeholder="12" value="12"></div>
+                          <div class="form-item"><label>坐标轴字体样式：</label><input type="text" id="p_axis_fontface" placeholder="plain" value="plain"></div>
+                          <div class="form-item"><label>坐标轴标题字号：</label><input type="number" id="p_axis_title_size" placeholder="14" value="14"></div>
+                          <div class="form-item"><label>坐标轴标题字体样式：</label><input type="text" id="p_axis_title_fontface" placeholder="bold" value="bold"></div>
+                          <div class="form-item"><label>输出图片前缀：</label><input type="text" id="p_out" placeholder="histogram" value="histogram"></div>
+                          `;
+                          shContent = `#!/bin/bash
+# 直方图绘制脚本（自动生成）
+Rscript --no-save --no-restore - <<'REOF'
+library(ggpubr)
+data <- read.table(file = "__DATA__", header = T, sep = "\\t", check.names = F)
+gghistogram(data = data$__COL__, y = "__Y__", color = "__COLOR_BORDER__", fill = "__COLOR_FILL__",
+  bins = __BINS__, add.params = list(linewidth = __LINEWIDTH__),
+  xlab = "__XLAB__", ylab = "__YLAB__", add_density = T, alpha = __ALPHA__) +
+  scale_x_continuous(expand = c(__SCALE_EXPAND__)) +
+  scale_y_continuous(expand = c(0, 0)) +
+  theme(axis.line = element_line(linewidth = __AXIS_LINEWIDTH__),
+    axis.text = element_text(size = __AXIS_TEXT_SIZE__, face = "__AXIS_FONT_FACE__"),
+    axis.title = element_text(size = __AXIS_TITLE_SIZE__, face = "__AXIS_TITLE_FONT_FACE__"))
+ggsave("__OUT__.png", width = 8, height = 6)
+REOF
+`;
+                          break;
+                      case '箱线图':
+                          html = `
+                          <div class="form-item"><label class="required">数据文件路径：</label><input type="text" id="p_data" placeholder="/path/to/data.txt"></div>
+                          <div class="form-item"><label class="required">数据列名：</label><input type="text" id="p_col" placeholder="trait_value"></div>
+                          <div class="form-item"><label>填充颜色：</label><input type="text" id="p_color" placeholder="#69b3a2" value="#69b3a2"></div>
+                          <div class="form-item"><label>X 轴标签：</label><input type="text" id="p_xlab" placeholder="Group" value="Group"></div>
+                          <div class="form-item"><label>Y 轴标签：</label><input type="text" id="p_ylab" placeholder="Value" value="Value"></div>
+                          <div class="form-item"><label>输出图片前缀：</label><input type="text" id="p_out" placeholder="boxplot" value="boxplot"></div>
+                          `;
+                          shContent = `#!/bin/bash
+# 箱线图绘制脚本（自动生成）
+Rscript --no-save --no-restore - <<'REOF'
+library(ggpubr)
+data <- read.table(file = "__DATA__", header = T, sep = "\\t", check.names = F)
+p <- ggboxplot(data, x = "__COL__", y = "__COL__", color = "black", fill = "__COLOR__",
+               xlab = "__XLAB__", ylab = "__YLAB__") +
+  theme(legend.position = "none")
+ggsave("__OUT__.png", plot = p, width = 8, height = 6)
+REOF
+`;
+                          break;
+                      case '分组柱状图':
+                          html = `
+                          <div class="form-item"><label class="required">数据文件路径：</label><input type="text" id="p_data" placeholder="/path/to/performance_data.csv"></div>
+                          <div class="form-item"><label>X 轴标签：</label><input type="text" id="p_xlabel" placeholder="SNP Set" value="SNP Set"></div>
+                          <div class="form-item"><label>Y 轴标签：</label><input type="text" id="p_ylabel" placeholder="Pearson Correlation Coefficient" value="Pearson Correlation Coefficient"></div>
+                          <div class="form-item"><label>图表标题：</label><input type="text" id="p_title" placeholder="Performance Comparison" value="Performance Comparison Across Models and SNP Sets"></div>
+                          <div class="form-item"><label>输出图片前缀：</label><input type="text" id="p_out" placeholder="barplot" value="barplot"></div>
+                          <div class="form-item"><label>图片宽度 (inch)：</label><input type="number" id="p_width" placeholder="13" value="13" min="1"></div>
+                          <div class="form-item"><label>图片高度 (inch)：</label><input type="number" id="p_height" placeholder="8" value="8" min="1"></div>
+                          <div class="form-item"><label>DPI：</label><input type="number" id="p_dpi" placeholder="300" value="300" min="72"></div>
+                          `;
+                          shContent = `#!/bin/bash
+# 分组柱状图绘制脚本（自动生成）
+Rscript --no-save --no-restore - <<'REOF'
+library(ggplot2)
+library(tidyr)
+library(dplyr)
+
+# 读取数据（期望列: SNP_Set, Model, Pearson）
+data <- read.table("__DATA__", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+
+# 转换为宽格式用于分组柱状图
+plot_data <- data %>%
+  pivot_wider(names_from = Model, values_from = Pearson)
+
+# 绘制分组柱状图
+p <- ggplot(data, aes(x = SNP_Set, y = Pearson, fill = Model)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.8), width = 0.7,
+           alpha = 0.85, color = "black", linewidth = 0.3) +
+  geom_text(aes(label = sprintf("%.4f", Pearson)),
+            position = position_dodge(width = 0.8),
+            vjust = -0.5, size = 2.5) +
+  scale_fill_manual(values = c("KNN" = "#1f77b4", "KRR" = "#ff7f0e",
+                               "RF" = "#2ca02c", "SVR" = "#d62728")) +
+  labs(x = "__XLABEL__", y = "__YLABEL__", title = "__TITLE__") +
+  theme_classic(base_size = 12) +
+  theme(axis.text = element_text(size = 11),
+        axis.title = element_text(size = 13, face = "bold"),
+        plot.title = element_text(size = 15, face = "bold", hjust = 0.5),
+        legend.position = "top")
+
+ggsave("__OUT__.png", plot = p, width = __WIDTH__, height = __HEIGHT__, dpi = __DPI__)
+REOF
+`;
+                          break;
+
+                      case '误差棒柱状图':
+                          html = `
+                          <div class="form-item"><label class="required">十折结果 CSV 文件：</label><input type="text" id="p_data" placeholder="/path/to/results.csv"></div>
+                          <div class="form-item"><label>性状列名（默认自动识别）：</label><input type="text" id="p_trait_col" placeholder="Trait" value="Trait"></div>
+                          <div class="form-item"><label>Pearson 列名：</label><input type="text" id="p_value_col" placeholder="Pearson" value="Pearson"></div>
+                          <div class="form-item"><label>误差棒列名（可选）：</label><input type="text" id="p_error_col" placeholder="留空使用标准差"></div>
+                          <div class="form-item"><label>图片宽度 (inch)：</label><input type="number" id="p_width" placeholder="10" value="10" step="0.1"></div>
+                          <div class="form-item"><label>图片高度 (inch)：</label><input type="number" id="p_height" placeholder="6" value="6" step="0.1"></div>
+                          <div class="form-item"><label>输出图片前缀：</label><input type="text" id="p_out" placeholder="Pearson_barplot" value="Pearson_barplot"></div>
+                          `;
+                          shContent = `#!/bin/bash
+# 性状性能柱状图（自动生成）
+python - <<'PYEOF'
+import pandas as pd
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv('__DATA__', header=None)
+df.columns = ['__TRAIT_COL__', 'Fold', '__VALUE_COL__', 'RMSE', 'R2', 'Slope', 'Intercept', 'Bias']
+df['__TRAIT_COL__'] = df['__TRAIT_COL__'].replace('', np.nan).ffill()
+df = df[df['Fold'].apply(lambda x: str(x).strip().isdigit())]
+df['__VALUE_COL__'] = pd.to_numeric(df['__VALUE_COL__'], errors='coerce')
+df = df.dropna(subset=['__VALUE_COL__'])
+
+grouped = df.groupby('__TRAIT_COL__')['__VALUE_COL__']
+means = grouped.mean()
+stds = grouped.std()
+trait_order = means.index.tolist()
+
+sns.set_style('whitegrid')
+palette = sns.color_palette('tab10', len(trait_order))
+plt.figure(figsize=(__WIDTH__, __HEIGHT__))
+bars = plt.bar(trait_order, means, yerr=stds, capsize=5,
+               color=palette, edgecolor='black', linewidth=0.5)
+plt.ylabel('__VALUE_COL__', fontsize=14)
+plt.xlabel('__TRAIT_COL__', fontsize=14)
+plt.title('Mean __VALUE_COL__ across 10 Folds', fontsize=16)
+ymin = means.min() - 0.1
+ymax = means.max() + 0.1
+plt.ylim(ymin, ymax)
+for bar, mean in zip(bars, means):
+    plt.text(bar.get_x() + bar.get_width()/2., bar.get_height() + 0.005,
+             f'{mean:.3f}', ha='center', va='bottom', fontsize=10)
+plt.tight_layout()
+plt.savefig('__OUT__.png', dpi=300)
+print('柱状图已保存为 __OUT__.png')
+PYEOF
+`;
+                        break;
+
+                    default:
+                        html = `
+                        <div class="placeholder-text">
+                            <i class="fas fa-tools"></i>
+                            <span>功能模块：<strong>` + func + `</strong></span>
+                            <span style="font-size:12px;color:#999;">该功能的参数模板正在开发中，敬请期待...</span>
+                        </div>`;
+                        shContent += '# 功能模板开发中，暂无预设脚本\n# 请手动编写或联系管理员\n';
+                        addLog('【提示】"' + func + '"的参数模板尚未完善，请联系管理员');
+                }
+
+                formContent.innerHTML = html;
+                scriptPreview.classList.remove('visible');
+                addLog('【加载】参数面板已更新：' + func);
+            }
+
+            // 字段 ID 与占位符的映射表（按模型分类）
+            const placeholderMap = {
+    // ========== 表型数据处理 ==========
+    '表型数据质控': {
+        'p_data': '__DATA__',
+        'p_cols': '__COLS__',
+        'p_zero': '__ZERO__',
+        'ck_missing': '__CK_MISSING__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+    '正态分布检验': {
+        'p_data': '__DATA__',
+        'p_col': '__COL__',
+        'p_alpha': '__ALPHA__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    '正态分布转化': {
+        'p_data': '__DATA__',
+        'p_col': '__COL__',
+        'p_method': '__METHOD__',
+        'p_out': '__OUTPUT__'
+    },
+
+
+    // ========== 基因型数据处理 ==========
+    'fastp过滤': {
+        'p_r1': '__R1__',
+        'p_r2': '__R2__',
+        'p_qual': '__QUAL__',
+        'p_len': '__LEN__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'bwa比对': {
+        'p_r1': '__R1__',
+        'p_r2': '__R2__',
+        'p_ref': '__REF__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'samtools排序': {
+        'p_input': '__INPUT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'qualimap质控': {
+        'p_bam': '__BAM__',
+        'p_out': '__OUTPUT__'
+    },
+    'GATK去重': {
+        'p_bam': '__BAM__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'plink基因型过滤': {
+        'p_vcf': '__VCF__',
+        'p_geno': '__GENO__',
+        'p_maf': '__MAF__',
+        'p_hwe': '__HWE__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+    'plink score质控': {
+        'p_vcf': '__VCF__',
+        'p_score': '__SCORE__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'beagle填充': {
+        'p_input': '__INPUT__',
+        'p_out': '__OUTPUT__',
+        'p_ref': '__REF__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+    'stitch填充': {
+        'p_vcf': '__VCF__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    '芯片数据处理': {
+        'p_input': '__INPUT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+
+    // ========== 亲缘关系矩阵 ==========
+    'G矩阵': {
+        'p_grm': '__GRM__',
+        'p_out': '__OUTPUT__',
+        'p_pca': '__PCA__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+
+    'A矩阵': {
+        'p_ped': '__PED__',
+        'p_out': '__OUTPUT__'
+    },
+
+    // ========== GWAS ==========
+    '单性状GWAS': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_covar': '__COVAR__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+    '多性状GWAS': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    '纵向性状GWAS': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_time': '__TIME__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    '非加性模型GWAS': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+
+    // ========== 遗传评估 ==========
+    '单性状GBLUP': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_fixed': '__FIXED__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__',
+        'node': '__NODE__'
+    },
+    '多性状GBLUP': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    '重复力模型': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+    'LGC模型': {
+        'p_geno': '__GENO__',
+        'p_pheno': '__PHENO__',
+        'p_trait': '__TRAIT__',
+        'p_out': '__OUTPUT__',
+        'cpu': '__CPU__'
+    },
+
+    // ========== 机器学习 ==========
+    'SVR回归': {
+        'ml_vcf': '__VCF__',
+        'ml_pheno': '__PHENO__',
+        'ml_trait': '__TRAIT__',
+        'ml_cmin': '__C_MIN__',
+        'ml_cmax': '__C_MAX__',
+        'ml_gmin': '__GAMMA_MIN__',
+        'ml_gmax': '__GAMMA_MAX__',
+        'ml_emin': '__EPSILON_MIN__',
+        'ml_emax': '__EPSILON_MAX__',
+        'ml_iter': '__ITER__',
+        'ml_out': '__OUTPUT__',
+        'ml_cpu': '__CPU__',
+        'ml_partition': '__PARTITION__',
+        'ml_node': '__NODE__'
+    },
+    'KNN回归': {
+        'ml_vcf': '__VCF__',
+        'ml_pheno': '__PHENO__',
+        'ml_trait': '__TRAIT__',
+        'ml_kmin': '__KMIN__',
+        'ml_kmax': '__KMAX__',
+        'ml_weights': '__WEIGHTS__',
+        'ml_p': '__P__',
+        'ml_leafmin': '__LEAFMIN__',
+        'ml_leafmax': '__LEAFMAX__',
+        'ml_iter': '__ITER__',
+        'ml_out': '__OUTPUT__',
+        'ml_cpu': '__CPU__',
+        'ml_partition': '__PARTITION__',
+        'ml_node': '__NODE__'
+    },
+    'KRR回归': {
+        'ml_vcf': '__VCF__',
+        'ml_pheno': '__PHENO__',
+        'ml_trait': '__TRAIT__',
+        'ml_amin': '__ALPHA_MIN__',
+        'ml_amax': '__ALPHA_MAX__',
+        'ml_kernel': '__KERNEL__',
+        'ml_gmin': '__GAMMA_MIN__',
+        'ml_gmax': '__GAMMA_MAX__',
+        'ml_iter': '__ITER__',
+        'ml_out': '__OUTPUT__',
+        'ml_cpu': '__CPU__',
+        'ml_partition': '__PARTITION__',
+        'ml_node': '__NODE__'
+    },
+        'RF回归': {
+            'ml_vcf': '__VCF__',
+            'ml_pheno': '__PHENO__',
+            'ml_trait': '__TRAIT__',
+            'ml_nmin': '__NEST_MIN__',
+            'ml_nmax': '__NEST_MAX__',
+            'ml_dmin': '__DEPTH_MIN__',
+            'ml_dmax': '__DEPTH_MAX__',
+            'ml_smin': '__SPLIT_MIN__',
+            'ml_smax': '__SPLIT_MAX__',
+            'ml_lmin': '__LEAF_MIN__',
+            'ml_lmax': '__LEAF_MAX__',
+            'ml_feat': '__FEAT__',
+            'ml_boot': '__BOOT__',
+            'ml_iter': '__ITER__',
+            'ml_out': '__OUTPUT__',
+            'ml_cpu': '__CPU__',
+            'ml_partition': '__PARTITION__',
+            'ml_node': '__NODE__'
+
+    },
+        // ========== 可视化工具 ==========
+
+        '直方图': {
+            'p_data': '__DATA__',
+            'p_col': '__COL__',
+            'p_y': '__Y__',
+            'p_color_border': '__COLOR_BORDER__',
+            'p_color_fill': '__COLOR_FILL__',
+            'p_bins': '__BINS__',
+            'p_linewidth': '__LINEWIDTH__',
+            'p_xlab': '__XLAB__',
+            'p_ylab': '__YLAB__',
+            'p_alpha': '__ALPHA__',
+            'p_scale_expand': '__SCALE_EXPAND__',
+            'p_axis_linewidth': '__AXIS_LINEWIDTH__',
+            'p_axis_text_size': '__AXIS_TEXT_SIZE__',
+            'p_axis_fontface': '__AXIS_FONT_FACE__',
+            'p_axis_title_size': '__AXIS_TITLE_SIZE__',
+            'p_axis_title_fontface': '__AXIS_TITLE_FONT_FACE__',
+            'p_out': '__OUT__'
+        },
+        '箱线图': {
+            'p_data': '__DATA__',
+            'p_col': '__COL__',
+            'p_color': '__COLOR__',
+            'p_xlab': '__XLAB__',
+            'p_ylab': '__YLAB__',
+            'p_out': '__OUT__'
+        },
+        'SNP密度分布图': {
+            'p_vcf': '__VCF__',
+            'p_outdir': '__OUTDIR__',
+            'p_prefix': '__PREFIX__',
+            'p_window': '__WINDOW__',
+            'p_chroms': '__CHROMS__',
+            'cpu': '__CPU__'
+        },
+        '曼哈顿图': {
+            'p_gwas': '__GWAS__',
+            'p_outdir': '__OUTDIR__',
+            'p_thresh': '__THRESH__',
+            'p_width': '__WIDTH__',
+            'p_height': '__HEIGHT__',
+            'p_dpi': '__DPI__',
+            'cpu': '__CPU__'
+        },
+        'QQ图': {
+            'p_gwas': '__GWAS__',
+            'p_outdir': '__OUTDIR__',
+            'p_width': '__WIDTH__',
+            'p_height': '__HEIGHT__',
+            'p_dpi': '__DPI__',
+            'cpu': '__CPU__'
+        },
+        '折线图': {
+            'p_data': '__DATA__',
+            'p_out': '__OUTPUT__'
+            },
+        '分组柱状图': {
+            'p_data': '__DATA__',
+            'p_xlabel': '__XLABEL__',
+            'p_ylabel': '__YLABEL__',
+            'p_title': '__TITLE__',
+            'p_out': '__OUT__',
+            'p_width': '__WIDTH__',
+            'p_height': '__HEIGHT__',
+            'p_dpi': '__DPI__'
+        },
+        '误差棒柱状图': {
+            'p_data': '__DATA__',
+            'p_trait_col': '__TRAIT_COL__',
+            'p_value_col': '__VALUE_COL__',
+            'p_error_col': '__ERROR_COL__',
+            'p_width': '__WIDTH__',
+            'p_height': '__HEIGHT__',
+            'p_out': '__OUT__'
+        }
+    };
+            // 收集全部参数（返回对象，键为ID，值为用户输入）
+            function collectAllParams() {
+                const inputs = formContent.querySelectorAll('input:not([type="checkbox"])');
+                const params = {};
+                inputs.forEach(inp => {
+                    if (inp.id) params[inp.id] = inp.value.trim();
+                });
+                // 也收集复选框状态
+                const checkboxes = formContent.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    params[cb.id] = cb.checked ? 'true' : 'false';
+                });
+                return params;
+            }
+
+            // 生成参数摘要注释
+            function generateParamSummary(params) {
+                const lines = [];
+                lines.push('# ========== 参数摘要 ==========');
+                for (const [key, value] of Object.entries(params)) {
+                    if (value !== '') {
+                        lines.push(`# ${key}: ${value}`);
+                    }
+                }
+                lines.push('# ================================');
+                lines.push('');
+                return lines.join('\n');
+            }
+
+            // 用映射表替换脚本中的所有占位符
+            function replacePlaceholders(script, params, funcName) {
+                let result = script;
+                const map = placeholderMap[funcName];
+                if (!map) return result; // 如果没有定义映射表，回退到顺序替换
+
+                for (const [id, placeholder] of Object.entries(map)) {
+                    const value = params[id] || '';
+                    // 全局替换该占位符
+                    result = result.split(placeholder).join(value);
+                }
+
+                // 清理可能残留的双下划线占位符（如果未填写则为空）
+                result = result.replace(/__[A-Z_]+__/g, '');
+
+                return result;
+            }
+
+            // ============ 验证必填参数 ============
+            function validateParams() {
+                const requiredInputs = formContent.querySelectorAll('label.required');
+                let allValid = true;
+                requiredInputs.forEach(function(label) {
+                    const input = label.closest('.form-item')?.querySelector('input');
+                    if (input && input.type !== 'checkbox' && !input.value.trim()) {
+                        input.classList.add('error');
+                        allValid = false;
+                        setTimeout(function() { input.classList.remove('error'); }, 2000);
+                    }
+                });
+                if (!allValid) {
+                    showToast('请填写所有必填参数（标记*的字段）', 'warning');
+                    addLog('【错误】存在未填写的必填参数');
+                }
+                return allValid;
+            }
+
+            // ============ 预览脚本 ============
+            function previewScript() {
+                if (!nowFunc && !menuFunction.value) {
+                    showToast('请先加载功能模块', 'warning');
+                    return;
+                }
+                if (!formContent.querySelector('input') && !formContent.querySelector('.placeholder-text')) {
+                    showToast('请先加载参数面板', 'warning');
+                    return;
+                }
+                if (formContent.querySelector('.placeholder-text') && nowFunc) {
+                    loadFunctionParams();
+                    setTimeout(function() { doPreview(); }, 300);
+                } else {
+                    doPreview();
+                }
+            }
+
+            function doPreview() {
+            const params = collectAllParams();
+            let previewSh = shContent;
+
+            // 插入参数摘要
+            const summary = generateParamSummary(params);
+            const shebangEnd = previewSh.indexOf('\n');
+            if (shebangEnd !== -1) {
+                previewSh = previewSh.slice(0, shebangEnd + 1) + summary + previewSh.slice(shebangEnd + 1);
+            } else {
+                previewSh = summary + previewSh;
+            }
+
+            // 替换占位符（自动判断使用映射还是顺序替换）
+            previewSh = replacePlaceholders(previewSh, params, nowFunc);
+
+            // 清理未使用的 SBATCH 行
+            previewSh = previewSh.replace(/^#SBATCH --partition=.*\n?/gm, '');
+            previewSh = previewSh.replace(/^#SBATCH --nodelist=.*\n?/gm, '');
+            previewSh = previewSh.replace(/\n{3,}/g, '\n\n');
+
+            scriptPreviewCode.textContent = previewSh;
+            scriptPreview.classList.add('visible');
+            scriptPreview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            addLog('【预览】脚本已生成预览');
+            showToast('脚本预览已更新', 'success');
+            }
+
+            // ============ 复制脚本 ============
+            copyScriptBtn.addEventListener('click', function() {
+                const code = scriptPreviewCode.textContent;
+                if (!code || code.trim() === '') {
+                    showToast('请先生成脚本预览', 'warning');
+                    return;
+                }
+                navigator.clipboard.writeText(code).then(function() {
+                    copyScriptBtn.classList.add('copied');
+                    copyScriptBtn.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                    showToast('脚本已复制到剪贴板', 'success');
+                    setTimeout(function() {
+                        copyScriptBtn.classList.remove('copied');
+                        copyScriptBtn.innerHTML = '<i class="fas fa-copy"></i> 复制';
+                    }, 2000);
+                }).catch(function() {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = code;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast('脚本已复制', 'success');
+                });
+            });
+
+            // ============ 生成脚本并提交 ============
+            function runTask() {
+                if (!nowFunc && !menuFunction.value) {
+                    showToast('请先选择并加载功能模块', 'warning');
+                    addLog('【错误】未选择功能模块');
+                    return;
+                }
+                if (formContent.querySelector('.placeholder-text') && nowFunc) {
+                    loadFunctionParams();
+                    setTimeout(function() { doRunTask(); }, 300);
+                    return;
+                }
+                if (!formContent.querySelector('input') && formContent.querySelector('.placeholder-text')) {
+                    showToast('请先加载参数面板', 'warning');
+                    return;
+                }
+                doRunTask();
+            }
+
+            function doRunTask() {
+            if (!validateParams()) return;
+
+            setStatus('running', '生成脚本中...');
+            const params = collectAllParams();
+            let newSh = shContent;
+
+            // 先插入参数摘要
+            const summary = generateParamSummary(params);
+            // 在 shebang 行之后插入（保持 shebang 在第一行）
+            const shebangEnd = newSh.indexOf('\n');
+            if (shebangEnd !== -1) {
+                newSh = newSh.slice(0, shebangEnd + 1) + summary + newSh.slice(shebangEnd + 1);
+            } else {
+                newSh = summary + newSh;
+            }
+
+            // 替换占位符
+            newSh = replacePlaceholders(newSh, params, nowFunc);
+
+            // 清理未使用的 SBATCH 行（可选）
+            newSh = newSh.replace(/^#SBATCH --partition=.*\n?/gm, '');
+            newSh = newSh.replace(/^#SBATCH --nodelist=.*\n?/gm, '');
+            newSh = newSh.replace(/\n{3,}/g, '\n\n');
+
+            shContent = newSh;
+
+            // 获取 cpu 和 node（优先从 params 取，更可靠）
+            const cpu = params['ml_cpu'] || params['cpu'] || '20';
+            const node = params['ml_node'] || params['node'] || '';
+
+            let sbatchCmd = 'sbatch ';
+            if (cpu) sbatchCmd += '-c ' + cpu + ' ';
+            if (node) {
+                if (['6', '7', '8'].includes(node)) {
+                    sbatchCmd += '-p fat_computer -w srv' + node + ' ';
+                } else {
+                    sbatchCmd += '-w srv' + node + ' ';
+                }
+            }
+            sbatchCmd += 'gmat.sh';
+
+            addLog('========== 生成脚本 ==========');
+            addLog(newSh);
+            addLog('========== 提交命令 ==========');
+            addLog(sbatchCmd);
+            addLog('【提交】任务已提交至计算集群');
+            addLog('');
+
+            scriptPreviewCode.textContent = newSh;
+            scriptPreview.classList.add('visible');
+
+            setStatus('success', '任务已提交');
+            showToast('脚本已生成，任务已提交！', 'success');
+
+            setTimeout(function() {
+                if (statusText.textContent === '任务已提交') {
+                    setStatus('idle', '就绪');
+                }
+            }, 3000);
+        }
+
+            // ============ 导出脚本文件 ============
+            document.getElementById('saveSh').addEventListener('click', function() {
+                // 确保脚本已是最新内容（如果没有点过生成/预览，先强制生成）
+                if (!nowFunc && !menuFunction.value) {
+                    showToast('请先选择并加载功能模块', 'warning');
+                    return;
+                }
+                if (formContent.querySelector('.placeholder-text') && nowFunc) {
+                    loadFunctionParams();
+                    setTimeout(() => exportCurrentScript(), 400);
+                    return;
+                }
+                exportCurrentScript();
+            });
+
+            function exportCurrentScript() {
+            if (!validateParams()) return;
+            const params = collectAllParams();
+            let finalSh = shContent;
+
+            const summary = generateParamSummary(params);
+            const shebangEnd = finalSh.indexOf('\n');
+            if (shebangEnd !== -1) {
+                finalSh = finalSh.slice(0, shebangEnd + 1) + summary + finalSh.slice(shebangEnd + 1);
+            } else {
+                finalSh = summary + finalSh;
+            }
+
+            finalSh = replacePlaceholders(finalSh, params, nowFunc);
+            finalSh = finalSh.replace(/^#SBATCH --partition=.*\n?/gm, '');
+            finalSh = finalSh.replace(/^#SBATCH --nodelist=.*\n?/gm, '');
+            finalSh = finalSh.replace(/\n{3,}/g, '\n\n');
+
+            const blob = new Blob([finalSh], { type: 'text/x-sh;charset=utf-8' });
+            const a = document.createElement('a');
+            a.download = 'gmat.sh';
+            a.href = URL.createObjectURL(blob);
+            a.click();
+            URL.revokeObjectURL(a.href);
+            addLog('【导出】gmat.sh 已下载到本地（可直接 sbatch 提交）');
+            showToast('脚本已导出：gmat.sh', 'success');
+        }
+
+            // ============ 清空重置 ============
+            document.getElementById('clear').addEventListener('click', function() {
+                formContent.innerHTML = `
+                <div class="placeholder-text">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>请先在顶部选择功能模块</span>
+                    <span style="font-size:11px;color:#ccc;">选择分类 → 选择功能 → 点击"加载参数面板"</span>
+                </div>`;
+                logDom.value = '';
+                shContent = '#!/bin/bash\n# 山东省奶牛基因组选择公共技术平台 - 自动生成脚本\n';
+                nowFunc = '';
+                nowCategory = '';
+                scriptPreview.classList.remove('visible');
+                scriptPreviewCode.textContent = '';
+                menuCategory.value = '';
+                menuFunction.innerHTML = '<option value="">-- 请先选择分类 --</option>';
+                menuFunction.disabled = true;
+                menuFunction.classList.remove('has-value');
+                setStatus('idle', '就绪');
+                logTime.textContent = '--';
+                addLog('【重置】所有参数已清空');
+                showToast('已重置所有参数', 'success');
+            });
+
+            // ============ 导航栏跳转 ============
+            document.querySelectorAll('.submenu a[data-cat][data-second]').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const cat = this.getAttribute('data-cat');
+                    const second = this.getAttribute('data-second');
+
+                    // 1. 设置一级分类
+                    menuCategory.value = cat;
+                    menuCategory.dispatchEvent(new Event('change'));
+
+                    // 2. 轮询等待二级option渲染完成
+                    let pollCount = 0;
+                    const maxPoll = 20;
+                    const pollTimer = setInterval(() => {
+                        pollCount++;
+                        const hasOption = Array.from(menuFunction.options).some(opt => opt.value === second);
+                        if (hasOption || pollCount >= maxPoll) {
+                            clearInterval(pollTimer);
+
+                            // 3. 设置二级菜单
+                            menuFunction.value = second;
+                            menuFunction.dispatchEvent(new Event('change'));
+
+                            // 4. 更新参数区域的提示信息，让用户自己选择三级
+                            nowCategory = cat;
+                            formContent.innerHTML = `
+                                <div class="placeholder-text">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    <span>已选择：<strong>${menuFunction.options[menuFunction.selectedIndex].text}</strong></span>
+                                    <span style="font-size:11px;color:#999;">请在右侧三级下拉框中选择具体功能，然后点击"加载参数面板"</span>
+                                </div>`;
+                            scriptPreview.classList.remove('visible');
+
+                            // 移动端关闭菜单
+                            if (window.innerWidth <= 768) {
+                                closeMobileMenu();
+                            }
+
+
+                        }
+                    }, 50);
+                });
+            });
+
+            // ============ 移动端导航 ============
+            function openMobileMenu() {
+                navMenu.classList.add('active');
+                hamburger.classList.add('active');
+                navOverlay.classList.add('active');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                navOverlay.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                document.querySelectorAll('.has-submenu').forEach(function(item) {
+                    item.classList.remove('submenu-open');
+                    const sub = item.querySelector('.submenu');
+                    if (sub) sub.classList.remove('open');
+                });
+            }
+
+            hamburger.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+            navOverlay.addEventListener('click', closeMobileMenu);
+
+            document.querySelectorAll('.has-submenu').forEach(function(parent) {
+                const link = parent.querySelector(':scope > a');
+                link.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        document.querySelectorAll('.has-submenu').forEach(function(other) {
+                            if (other !== parent) {
+                                other.classList.remove('submenu-open');
+                                const otherSub = other.querySelector('.submenu');
+                                if (otherSub) otherSub.classList.remove('open');
+                            }
+                        });
+                        parent.classList.toggle('submenu-open');
+                        const sub = parent.querySelector('.submenu');
+                        if (sub) sub.classList.toggle('open');
+                    }
+                });
+            });
+
+            navMenu.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link && !link.closest('.has-submenu') && window.innerWidth <= 768) {
+                    setTimeout(closeMobileMenu, 150);
+                }
+                if (link && link.closest('.submenu') && !link.hasAttribute('data-func') && window.innerWidth <= 768) {
+                    setTimeout(closeMobileMenu, 150);
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                    hamburger.focus();
+                }
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    if (window.innerWidth > 768) {
+                        closeMobileMenu();
+                    }
+                }, 200);
+            });
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+
+            addLog('数据处理中心已就绪');
+            addLog('平台：山东省奶牛基因组选择公共技术平台');
+            addLog('请从顶部工具栏选择功能模块开始操作');
+            addLog('');
+
+            window.loadFunctionParams = loadFunctionParams;
+            window.runTask = runTask;
+            window.previewScript = previewScript;
+            window.clearLog = clearLog;
+            window.exportLog = exportLog;
+
+            console.log('数据处理中心已就绪 | 山东农业大学 数量小组');
+        })();
+    </script>
+</body>
+</html>
