@@ -461,7 +461,7 @@
     max-width: var(--max-width);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);   /* 改为3列 */
+    grid-template-columns: repeat(5, 1fr);   /* 5项：牛场数 / 性状数 / 个体数 / 表型记录数 / 基因型标记 */
     gap: 20px;
     text-align: center;
 }
@@ -937,6 +937,9 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 20px;
             }
+            .stats-bar .stat-item:last-child {
+                grid-column: 1 / -1;
+            }
             .stat-number {
                 font-size: 34px;
             }
@@ -1275,19 +1278,25 @@
             <!-- 参考群 -->
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
-                <div class="stat-number" id="refPopNum">3</div>
+                <div class="stat-number" id="refPopNum">9</div>
                 <div class="stat-label">牛场数</div>
+            </div>
+            <!-- 性状数 -->
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
+                <div class="stat-number">42</div>
+                <div class="stat-label">性状数</div>
             </div>
             <!-- 个体数 -->
             <div class="stat-item">
                 <div class="stat-icon"><i class="fa-solid fa-cow"></i></div>
-                <div class="stat-number" >1700+</div>
+                <div class="stat-number" >3000+</div>
                 <div class="stat-label">个体数</div>
             </div>
             <!-- 表型数据记录数 -->
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-table"></i></div>
-                <div class="stat-number">17<span class="counter-unit">万+</span></div>
+                <div class="stat-number">22<span class="counter-unit">万+</span></div>
                 <div class="stat-label">表型数据记录数</div>
             </div>
             <!-- 基因型个体数 -->

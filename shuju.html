@@ -9,6 +9,8 @@
     <!-- ECharts -->
     <script src="assets/js/echarts.min.js">
     </script>
+    <!-- Supabase JS：匿名只读查询育种值数据 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --clr-dark: #1a1a2e;
@@ -306,7 +308,7 @@
         .pageTitle {
             font-size: 30px;
             text-align: center;
-            margin: 10px 0 36px;
+            margin: 10px 0 24px;
             color: var(--clr-dark);
             font-weight: 700;
             position: relative;
@@ -325,6 +327,59 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
+        }
+
+        /* ============ 总数据统计条 ============ */
+        .stats-bar {
+            background-color: var(--clr-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            padding: 28px 20px;
+            margin: 0 0 28px;
+            animation: fadeInUp 0.45s ease forwards;
+        }
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 8px;
+        }
+        .stat-icon {
+            font-size: 28px;
+            color: var(--clr-green);
+            margin-bottom: 10px;
+        }
+        .stat-number {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--clr-green-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: var(--clr-gray);
+            font-weight: 500;
+        }
+        .stat-number .counter-unit {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        @media (max-width: 1024px) {
+            .stats-container { grid-template-columns: repeat(3, 1fr); }
+            .stat-number { font-size: 32px; }
+        }
+        @media (max-width: 768px) {
+            .stats-container { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .stat-number { font-size: 28px; }
+            .stats-bar .stat-item:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 420px) {
+            .stat-number { font-size: 24px; }
         }
 
         /* ============ 卡片面板 ============ */
@@ -1096,6 +1151,91 @@
             cursor: pointer;
             font-size: 20px;
         }
+
+        /* ============ 42 性状筛选与卡片（详情弹窗内） ============ */
+        .modal-dialog.wide { max-width: 1000px; }
+        .trait-layout { display: flex; gap: 16px; flex-wrap: wrap; }
+        .trait-side {
+            flex: 0 0 230px; min-width: 0; border: 1px solid var(--clr-border);
+            border-radius: var(--radius-sm); padding: 12px; background: #fdfcf9;
+            max-height: 60vh; overflow-y: auto;
+        }
+        .trait-side-head { display: flex; gap: 8px; margin-bottom: 10px; }
+        .trait-side-count { font-size: 12px; color: var(--clr-gray); margin-bottom: 10px; }
+        .trait-cat { margin-bottom: 8px; }
+        .trait-cat > label { font-weight: 600; font-size: 13px; }
+        .trait-group { padding-left: 14px; margin-top: 4px; }
+        .trait-leaf { padding-left: 28px; font-size: 12px; margin-top: 2px; }
+        .trait-leaf label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+        .trait-main { flex: 1 1 360px; min-width: 0; }
+        .trait-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .trait-tab {
+            padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--clr-border);
+            background: #fff; color: var(--clr-gray); font-weight: 600; font-size: 13px;
+            cursor: pointer; font-family: var(--font-heading); transition: all var(--transition-fast);
+        }
+        .trait-tab:hover { border-color: var(--clr-green); color: var(--clr-green-dark); }
+        .trait-tab.active { background: var(--clr-green); border-color: var(--clr-green); color: #fff; }
+        .trait-tab .tab-count { font-size: 11px; opacity: .8; margin-left: 4px; }
+        .trait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+        .trait-card {
+            border: 1px solid var(--clr-border); border-radius: var(--radius-sm);
+            padding: 12px; background: #fdfcf9;
+        }
+        .trait-name {
+            display: flex; justify-content: space-between; align-items: baseline;
+            font-size: 13px; font-weight: 600; color: var(--clr-gray); margin-bottom: 6px;
+        }
+        .trait-badge {
+            font-size: 10px; padding: 1px 6px; border-radius: 8px;
+            background: #e8f3da; color: #558b2f; font-weight: 500;
+        }
+        .trait-gebv { font-size: 19px; font-weight: 700; letter-spacing: -.3px; }
+        .trait-gebv.pos { color: var(--clr-green-dark); }
+        .trait-gebv.neg { color: #c0392b; }
+        .trait-gebv.zero { color: var(--clr-dark); }
+        .trait-unit { font-size: 11px; color: var(--clr-gray-light); margin-left: 4px; font-weight: 400; }
+        .trait-acc { margin-top: 8px; }
+        .trait-acc-label {
+            display: flex; justify-content: space-between;
+            font-size: 11px; color: var(--clr-gray-light); margin-bottom: 3px;
+        }
+        .trait-acc-bar { height: 5px; background: #e8e4df; border-radius: 3px; overflow: hidden; }
+        .trait-acc-fill { height: 100%; border-radius: 3px; transition: width .45s ease; }
+        .acc-high { background: linear-gradient(90deg, #7cb342, #9ccc65); }
+        .acc-mid  { background: linear-gradient(90deg, #f0ad4e, #f5c26b); }
+        .acc-low  { background: linear-gradient(90deg, #e74c3c, #f0857a); }
+        .trait-dir { font-size: 11px; color: var(--clr-gray-light); margin-top: 6px; }
+        .trait-empty {
+            padding: 32px; text-align: center; color: var(--clr-gray-light);
+            border: 1px dashed var(--clr-border); border-radius: var(--radius-sm);
+        }
+        .trait-unavail { margin-top: 12px; border-top: 1px dashed var(--clr-border); padding-top: 10px; }
+        .trait-unavail summary { font-size: 12px; color: var(--clr-gray); cursor: pointer; }
+        .trait-unavail-body { font-size: 12px; color: var(--clr-gray-light); padding: 8px 0 0 16px; line-height: 1.9; }
+        .trait-note {
+            font-size: 12px; color: var(--clr-gray-light); margin-top: 14px;
+            padding-top: 10px; border-top: 1px dashed var(--clr-border); line-height: 1.8;
+        }
+        /* 数据完整度统计条 */
+        .trait-stats {
+            display: flex; gap: 18px; flex-wrap: wrap;
+            background: #f4f9ee; border: 1px solid #d9e8c4;
+            border-radius: var(--radius-sm); padding: 10px 16px; margin-bottom: 14px;
+            font-size: 12px; color: var(--clr-gray);
+        }
+        .trait-stats b { color: var(--clr-green-dark); font-size: 14px; margin-left: 3px; }
+        /* 卡片数据状态 */
+        .trait-missing { color: #bbb; font-size: 14px; padding: 6px 0; }
+        .trait-hint { font-size: 11px; color: #999; margin-top: 8px; line-height: 1.5; }
+        .trait-hint.warn { color: #e09b2d; }
+        .trait-rel-only { font-size: 13px; color: #888; margin-top: 6px; }
+        .trait-badge.derived { background: #f0ece5; color: #8a7a63; }
+        @media (max-width: 768px) {
+            .trait-side { flex: 1 1 100%; max-height: 220px; }
+            .trait-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-dialog.wide { max-width: 96%; }
+        }
     </style>
 </head>
 <body>
@@ -1148,6 +1288,42 @@
 
         <h2 class="pageTitle">遗传评估数据</h2>
 
+        <!-- 总数据统计条 -->
+        <section class="stats-bar">
+            <div class="stats-container">
+                <!-- 牛场数 -->
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">牛场数</div>
+                </div>
+                <!-- 性状数 -->
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">性状数</div>
+                </div>
+                <!-- 个体数 -->
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-cow"></i></div>
+                    <div class="stat-number">3000+</div>
+                    <div class="stat-label">个体数</div>
+                </div>
+                <!-- 表型数据记录数 -->
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-table"></i></div>
+                    <div class="stat-number">17<span class="counter-unit">万+</span></div>
+                    <div class="stat-label">表型数据记录数</div>
+                </div>
+                <!-- 基因型标记密度 -->
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-dna"></i></div>
+                    <div class="stat-number">140<span class="counter-unit">K</span></div>
+                    <div class="stat-label">基因型标记密度</div>
+                </div>
+            </div>
+        </section>
+
         <!-- 数据查询面板【已优化奶牛专用筛选】 -->
     <div class="panel">
         <div class="panel-header">
@@ -1157,22 +1333,28 @@
             </button>
         </div>
         <form id="data-query-form" class="form-grid" onsubmit="return false;">
-            
+
             <div class="form-group">
                 <label for="farm-select"><i class="fa-solid fa-house-chimney"></i> 所属牧场</label>
                 <select id="farm-select">
                     <option value="all">全部牧场</option>
-                    <option value="dezhou">德州视界</option>
+                    <option value="caoyuan">草原锦茂</option>
                     <option value="huaao">华澳大地</option>
+                    <option value="liangan">良安祥和</option>
                     <option value="linqing">临清乳泰</option>
+                    <option value="ningbo">宁波牛奶集团</option>
+                    <option value="weipin">山东唯品</option>
+                    <option value="aoya">神州澳亚</option>
+                    <option value="shijie">视界牧业</option>
+                    <option value="jinlan">泰安金兰</option>
                 </select>
             </div>
             <div class="form-group">
-                <label><i class="fa-solid fa-calendar-days"></i> 测定时间范围</label>
+                <label><i class="fa-solid fa-calendar-days"></i> 测定时间（暂用出生日期）</label>
                 <div class="date-range">
-                    <input type="date" id="start-date" value="2024-01-01">
+                    <input type="date" id="start-date" value="2018-10-01">
                     <span>至</span>
-                    <input type="date" id="end-date" value="2025-03-01">
+                    <input type="date" id="end-date" value="">
                 </div>
             </div>
 
@@ -1185,9 +1367,9 @@
                 </div>
             </div>-->
             <div class="form-group">
-                <label for="individual-id"><i class="fa-solid fa-hashtag"></i> 奶牛个体ID</label>
+                <label for="individual-id"><i class="fa-solid fa-hashtag"></i> 耳号</label>
                 <div class="btn-group">
-                    <input type="text" id="individual-id" placeholder="输入奶牛ID ">
+                    <input type="text" id="individual-id" placeholder="输入耳号 ">
                     <button type="submit" id="search-btn" class="btn btn-primary btn-sm">
                         <i class="fa-solid fa-magnifying-glass"></i> 查询
                     </button>
@@ -1212,10 +1394,10 @@
                 <table>
                     <thead>
                         <tr>
-                            <th data-sort="id">个体ID <i class="sort-icon fa-solid fa-sort"></i></th>
-                            <th data-sort="farm">牧场名称 <i class="sort-icon fa-solid fa-sort"></i></th>
-                            <th data-sort="birthday">出生日期 <i class="sort-icon fa-solid fa-sort"></i></th>
-                            <th data-sort="gender">胎次 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="erhao">耳号 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="nc">牛场 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="birth">出生日期 <i class="sort-icon fa-solid fa-sort"></i></th>
+                            <th data-sort="Par">胎次 <i class="sort-icon fa-solid fa-sort"></i></th>
                             <th>操作</th>
                         </tr>
                     </thead>
@@ -1300,58 +1482,105 @@
 
     <script>
 (function() {
+    // ========== Supabase 连接配置 ==========
+    // 填入后自动切换到云端真数据；不填则使用下方本地演示数据，页面照常可用。
+    // URL 与 anon key 在项目 Settings → API 中查看；表已开启 anon 只读（RLS）。
+    const SUPABASE_URL = 'https://hzhswurkwtdywyljtetd.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_6kXHYTmzdJj6YwgOpBOw6g_oUv1qdUF';
+    const SUPABASE_TABLE = 'cow_genetic_eval';
+
     // ========== 数据与状态 ==========
+    // 42 性状编码常量（与数据表列名一致，字段顺序即导出顺序）
+    const TRAIT_CODES = ['MY','FP','PP','FY','PY','SCC','SCS','305MY','FPR','LP','LY','ML','MD','TMY','Sta','CW','BD','SB','RA','RW','FA','HD','BQ','RLSV','RLRV','UD','SL','FUA','FTP','FTL','RTP','RUH','RUW','DC','AFC','AFS','DO','IFL','NS','CI','DFS','GL'];
+
+    // 本地演示数据：一套完整 42 性状样例 + 若干沿用旧字段的记录（旧字段通过兼容映射读取）
     const rawData = [
-
-
-
-  { id: '37DZ12182930', farm: '德州视界', birthday: '2018-10-24', gender: '5', milk_gebv: 7.8, fat_gebv: -0.129226, protein_gebv: 9.72712, scs: 7.9877, persistency: 4.11805, fertility: -0.50465, udder: 2.87925, feet_legs: 0.151903 },
-  { id: '37DZ12182954', farm: '德州视界', birthday: '2018-10-29', gender: '3', milk_gebv: 6.77624, fat_gebv: 0.231398, protein_gebv: 6.63343, scs: 3.75251, persistency: 6.04592, fertility: 0.3517, udder: 1.82224, feet_legs: 0.16747 },
-  { id: '37DZ12182959', farm: '德州视界', birthday: '2018-10-29', gender: '5', milk_gebv: -0.972259, fat_gebv: 0.121, protein_gebv: 0.131536, scs: 7.94247, persistency: 7.25244, fertility: -1.43624, udder: 1.20282, feet_legs: 0.184942 },
-  { id: '37DZ12182975', farm: '德州视界', birthday: '2018-10-31', gender: '5', milk_gebv: -7.09666, fat_gebv: -0.0107971, protein_gebv: -7.22802, scs: 9.69653, persistency: 5.68425, fertility: 0.101799, udder: 0.481885, feet_legs: -0.0221471 },
-  { id: '37DZ12182978', farm: '德州视界', birthday: '2018-11-01', gender: '4', milk_gebv: -8.35371, fat_gebv: 0.0498219, protein_gebv: -7.20962, scs: 9.76684, persistency: 4.69609, fertility: 0.474199, udder: -2.67411, feet_legs: 0.0515194 },
-  { id: '37DZ12182980', farm: '德州视界', birthday: '2018-11-01', gender: '4', milk_gebv: 1.22775, fat_gebv: 0.195673, protein_gebv: 3.22304, scs: -1.88717, persistency: -3.2818, fertility: -0.984597, udder: 1.59938, feet_legs: 0.0282552 },
-  { id: '37DZ12182984', farm: '德州视界', birthday: '2018-11-02', gender: '3', milk_gebv: -11.8607, fat_gebv: -0.0538924, protein_gebv: -10.5714, scs: 5.64039, persistency: 2.53233, fertility: 0.32206, udder: -2.04553, feet_legs: 0.0137378 },
-  { id: '37DZ12182986', farm: '德州视界', birthday: '2018-11-02', gender: '4', milk_gebv: 3.32577, fat_gebv: 0.107844, protein_gebv: 3.41358, scs: 8.86284, persistency: 3.35325, fertility: -0.204553, udder: 4.61459, feet_legs: 0.11734 },
-  { id: '37DZ12183810', farm: '德州视界', birthday: '2018-11-07', gender: '2', milk_gebv: 0.729974, fat_gebv: -0.0403156, protein_gebv: 1.46992, scs: 1.72301, persistency: -1.40853, fertility: -0.659526, udder: 3.8929, feet_legs: 0.152177 },
-  { id: '37DZ12183812', farm: '德州视界', birthday: '2018-11-07', gender: '3', milk_gebv: -5.69055, fat_gebv: -0.211196, protein_gebv: -4.58809, scs: -0.0145688, persistency: -2.55233, fertility: -0.183498, udder: -0.933384, feet_legs: -0.156051 },
-  { id: '37DZ12183813', farm: '德州视界', birthday: '2018-11-07', gender: '2', milk_gebv: -3.20803, fat_gebv: 0.0159696, protein_gebv: -2.34199, scs: 7.54558, persistency: 1.68796, fertility: 0.0590261, udder: -1.73526, feet_legs: 0.0344827 },
-  { id: '37DZ12183815', farm: '德州视界', birthday: '2018-11-07', gender: '3', milk_gebv: 10.4648, fat_gebv: 0.0510895, protein_gebv: 10.9318, scs: 6.08648, persistency: 6.33035, fertility: 0.567173, udder: 5.28548, feet_legs: 0.373955 },
-  { id: '37DZ12183821', farm: '德州视界', birthday: '2018-11-08', gender: '5', milk_gebv: -3.37542, fat_gebv: 0.192777, protein_gebv: -4.19104, scs: 9.85389, persistency: 14.4468, fertility: 0.189876, udder: -6.31299, feet_legs: -0.0444701 },
-  { id: '37DZ12183822', farm: '德州视界', birthday: '2018-11-08', gender: '4', milk_gebv: 2.38223, fat_gebv: -0.113762, protein_gebv: 2.56988, scs: 8.89568, persistency: -1.98209, fertility: 0.634047, udder: -0.729539, feet_legs: 0.140756 },
-  { id: '37DZ12183830', farm: '德州视界', birthday: '2018-11-10', gender: '4', milk_gebv: -1.22742, fat_gebv: 0.0743747, protein_gebv: -0.399078, scs: 5.02703, persistency: 4.03849, fertility: -0.542451, udder: -0.48486, feet_legs: 0.103598 },
-  { id: '37DZ12183831', farm: '德州视界', birthday: '2018-11-10', gender: '4', milk_gebv: 2.5302, fat_gebv: 0.158033, protein_gebv: 2.76669, scs: 7.81643, persistency: 2.76439, fertility: 0.0962311, udder: -1.25275, feet_legs: 0.0626038 },
-  { id: '37DZ12183837', farm: '德州视界', birthday: '2018-11-11', gender: '5', milk_gebv: 10.1335, fat_gebv: -0.069121, protein_gebv: 10.1554, scs: 7.03903, persistency: 4.18383, fertility: 0.491712, udder: 2.23616, feet_legs: 0.154384 },
-  { id: '37DZ12183840', farm: '德州视界', birthday: '2018-11-12', gender: '3', milk_gebv: 12.1507, fat_gebv: 0.189086, protein_gebv: 12.2509, scs: 11.2897, persistency: 11.1332, fertility: 0.703137, udder: 4.15359, feet_legs: 0.278459 },
-  { id: '37DZ12183844', farm: '德州视界', birthday: '2018-11-12', gender: '3', milk_gebv: 6.63051, fat_gebv: -0.0539279, protein_gebv: 7.54269, scs: 9.16898, persistency: 2.38563, fertility: -0.416945, udder: 1.60698, feet_legs: 0.33982 },
-  { id: '37DZ12183845', farm: '德州视界', birthday: '2018-11-13', gender: '3', milk_gebv: -5.87952, fat_gebv: 0.00966308, protein_gebv: -3.92372, scs: 4.79402, persistency: 1.26641, fertility: 1.42756, udder: -2.39206, feet_legs: 0.0943638 },
-  { id: '37DZ12183854', farm: '德州视界', birthday: '2018-11-14', gender: '3', milk_gebv: 5.47816, fat_gebv: 0.160537, protein_gebv: 6.92976, scs: 10.3163, persistency: 9.68864, fertility: 0.32947, udder: -1.68514, feet_legs: 0.31223 },
-  { id: '37DZ12183856', farm: '德州视界', birthday: '2018-11-15', gender: '2', milk_gebv: 2.1913, fat_gebv: -0.453007, protein_gebv: 2.51291, scs: 3.07945, persistency: -0.863742, fertility: 0.331215, udder: -2.12215, feet_legs: 0.135938 },
-  { id: '37DZ12183865', farm: '德州视界', birthday: '2018-11-17', gender: '2', milk_gebv: -3.92505, fat_gebv: 0.00643523, protein_gebv: -3.34148, scs: -0.15612, persistency: -1.26369, fertility: 0.431415, udder: -2.27824, feet_legs: 0.0716909 },
-  { id: '37DZ12183866', farm: '德州视界', birthday: '2018-11-18', gender: '2', milk_gebv: 7.24361, fat_gebv: -0.0192408, protein_gebv: 8.43921, scs: 3.79954, persistency: -1.0729, fertility: -0.257358, udder: 1.78058, feet_legs: 0.0742572 },
-  { id: '37DZ12183872', farm: '德州视界', birthday: '2018-11-19', gender: '3', milk_gebv: 3.49968, fat_gebv: -0.202932, protein_gebv: 3.9344, scs: 3.30122, persistency: 2.6715, fertility: 0.587631, udder: 3.65342, feet_legs: 0.0876182 },
-  { id: '37DZ12183875', farm: '德州视界', birthday: '2018-11-20', gender: '4', milk_gebv: -1.47233, fat_gebv: -0.121681, protein_gebv: -2.75419, scs: 7.7614, persistency: 2.08499, fertility: 0.651566, udder: 1.31837, feet_legs: 0.027429 },
-  { id: '37DZ12183885', farm: '德州视界', birthday: '2018-11-25', gender: '5', milk_gebv: 11.3659, fat_gebv: 0.137678, protein_gebv: 12.2604, scs: 0.838757, persistency: -2.70188, fertility: -0.0925963, udder: 2.56866, feet_legs: -0.0171258 },
-  { id: '37DZ12183886', farm: '德州视界', birthday: '2018-11-25', gender: '2', milk_gebv: 2.86122, fat_gebv: -0.0109897, protein_gebv: 3.53177, scs: 10.6807, persistency: 6.71313, fertility: 0.336908, udder: 4.7424, feet_legs: 0.179383 },
-  { id: '37DZ12183888', farm: '德州视界', birthday: '2018-11-25', gender: '4', milk_gebv: -5.80879, fat_gebv: -0.431323, protein_gebv: -4.40957, scs: 4.16851, persistency: 2.90232, fertility: 1.07062, udder: 1.23617, feet_legs: -0.0627743 },
-  { id: '37DZ12183897', farm: '德州视界', birthday: '2018-12-09', gender: '3', milk_gebv: 9.26153, fat_gebv: 0.080372, protein_gebv: 8.18994, scs: 6.59376, persistency: 3.14831, fertility: 0.627559, udder: 1.15486, feet_legs: 0.280194 },
-  { id: '37DZ12183909', farm: '德州视界', birthday: '2018-12-14', gender: '4', milk_gebv: -1.12166, fat_gebv: 0.0694627, protein_gebv: -0.851831, scs: 3.937, persistency: 2.46088, fertility: -0.616491, udder: -2.86514, feet_legs: -0.030299 },
-  { id: '37DZ12190349', farm: '德州视界', birthday: '2019-06-09', gender: '3', milk_gebv: -3.37566, fat_gebv: -0.425608, protein_gebv: -3.9328, scs: -5.19258, persistency: -12.1423, fertility: -0.390453, udder: -5.29865, feet_legs: -0.202213 },
-  { id: '37DZ12190431', farm: '德州视界', birthday: '2019-06-23', gender: '3', milk_gebv: 7.41592, fat_gebv: -0.284136, protein_gebv: 7.65994, scs: -4.04409, persistency: -11.9236, fertility: -0.667222, udder: -4.23794, feet_legs: -0.150901 },
-  { id: '37DZ12190435', farm: '德州视界', birthday: '2019-06-25', gender: '3', milk_gebv: -1.45262, fat_gebv: -0.227681, protein_gebv: -1.11496, scs: -4.0332, persistency: -8.35219, fertility: 0.524992, udder: -5.97712, feet_legs: -0.0782989 },
-  { id: '37DZ12190457', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: -5.70293, fat_gebv: -0.417921, protein_gebv: -6.52985, scs: -0.687863, persistency: -4.72231, fertility: 0.231244, udder: -2.02032, feet_legs: -0.0692814 },
-  { id: '37DZ12190459', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: -3.44355, fat_gebv: -0.267121, protein_gebv: -3.82893, scs: -2.41303, persistency: -5.68707, fertility: -0.236798, udder: 1.71677, feet_legs: -0.106479 },
-  { id: '37DZ12190461', farm: '德州视界', birthday: '2019-06-28', gender: '4', milk_gebv: 0.640092, fat_gebv: -0.62194, protein_gebv: 0.822352, scs: -1.04412, persistency: -7.12983, fertility: -0.433511, udder: -5.36994, feet_legs: -0.12287 },
-  { id: '37DZ12190464', farm: '德州视界', birthday: '2019-06-28', gender: '3', milk_gebv: 11.0156, fat_gebv: -0.291968, protein_gebv: 10.9527, scs: -1.78594, persistency: -6.16259, fertility: -0.241998, udder: -0.286468, feet_legs: 0.0590322 },
-  { id: '37DZ12190499', farm: '德州视界', birthday: '2019-07-03', gender: '4', milk_gebv: 2.39085, fat_gebv: -0.250717, protein_gebv: 1.99823, scs: -3.06516, persistency: -7.31708, fertility: -0.366805, udder: -0.417701, feet_legs: -0.016739 },
-  { id: '37DZ12190520', farm: '德州视界', birthday: '2019-07-05', gender: '3', milk_gebv: -7.82708, fat_gebv: -0.501885, protein_gebv: -8.36365, scs: -1.02005, persistency: -2.10951, fertility: -0.15395, udder: -4.23089, feet_legs: -0.22893 }
-
+  { id: '37DZ12182930', nc: '德州视界', birth: '2018-10-24', Par: '5', MY: 10.94, FP: -0.082, PP: -0.71, FY: 0.188, PY: 0.596, SCC: -6.8, SCS: -1.42, '305MY': 210, FPR: -0.004, LP: -0.14, LY: 13.0, ML: -131.5, MD: 399.4, TMY: -2902, Sta: -5.7, CW: -0.3, BD: -1.2, SB: -1.4, RA: -1.1, RW: -0.2, FA: -1.7, HD: -0.5, BQ: -0.5, RLSV: 1.1, RLRV: -0.0, UD: -2.0, SL: 1.1, FUA: -0.1, FTP: 0.3, FTL: -1.4, RTP: 0.8, RUH: -0.8, RUW: -1.6, DC: 0.9, AFC: 5, AFS: 31, DO: -16, IFL: 18, NS: -0.8, CI: 24, DFS: 5, GL: 6 },
+  { id: '37DZ12182954', nc: '德州视界', birth: '2018-10-29', Par: '3', MY: 1.29, FP: 0.435, PP: 1.30, FY: -0.323, PY: 0.549, SCC: 3.4, SCS: 1.24, '305MY': -599, FPR: -0.016, LP: -0.24, LY: -11.1, ML: -386.8, MD: 394.9, TMY: 1413, Sta: 1.6, CW: -0.9, BD: 0.9, SB: -1.3, RA: -1.9, RW: 0.2, FA: 1.0, HD: -1.8, BQ: 1.0, RLSV: -0.1, RLRV: 1.4, UD: -1.3, SL: -1.7, FUA: 0.8, FTP: 0.2, FTL: -0.1, RTP: 0.2, RUH: 0.2, RUW: -1.8, DC: -0.2, AFC: 54, AFS: 36, DO: 14, IFL: -0, NS: 1.1, CI: 24, DFS: 15, GL: -6 },
+  { id: '37DZ12182959', nc: '德州视界', birth: '2018-10-29', Par: '5', MY: -9.89, FP: 0.712, PP: -0.70, FY: 0.371, PY: 0.666, SCC: 6.1, SCS: 1.28, '305MY': -1471, FPR: -0.104, LP: -0.47, LY: -1.9, ML: -42.7, MD: -418.5, TMY: 1890, Sta: -2.9, CW: -0.0, BD: 0.4, SB: -1.1, RA: 0.1, RW: -1.6, FA: 2.0, HD: 0.1, BQ: -0.5, RLSV: 1.2, RLRV: -0.9, UD: -0.0, SL: -0.9, FUA: 1.5, FTP: -0.2, FTL: 1.9, RTP: -0.2, RUH: 1.6, RUW: 1.8, DC: 1.4, AFC: -41, AFS: 10, DO: 6, IFL: -13, NS: 0.3, CI: -36, DFS: -28, GL: 2 },
+  { id: '37DZ12182975', nc: '德州视界', birth: '2018-10-31', Par: '5', MY: -10.83, FP: 0.427, PP: -0.17, FY: 0.258, PY: 0.002, SCC: -2.2, SCS: -2.13, '305MY': -579, FPR: 0.148, LP: -0.40, LY: 28.0, ML: -372.2, MD: 263.8, TMY: 2664, Sta: -2.4, CW: -0.3, BD: 2.0, SB: -0.8, RA: 0.0, RW: 0.1, FA: 1.2, HD: 1.3, BQ: -1.6, RLSV: 1.1, RLRV: -0.8, UD: 1.5, SL: -1.5, FUA: -1.3, FTP: 0.4, FTL: -0.3, RTP: 0.7, RUH: -0.5, RUW: 1.0, DC: -1.2, AFC: -18, AFS: 36, DO: 30, IFL: 23, NS: 0.3, CI: -12, DFS: -19, GL: -10 },
+  { id: '37DZ12182978', nc: '德州视界', birth: '2018-11-01', Par: '4', MY: 7.59, FP: -0.398, PP: -0.11, FY: -0.136, PY: 0.662, SCC: -7.8, SCS: -1.98, '305MY': 472, FPR: 0.008, LP: -0.31, LY: -34.7, ML: 300.7, MD: -293.4, TMY: 2286, Sta: 6.0, CW: -1.6, BD: -1.0, SB: -1.2, RA: 1.7, RW: -1.8, FA: 0.1, HD: -0.1, BQ: 1.2, RLSV: -1.1, RLRV: 1.1, UD: 0.5, SL: -1.5, FUA: 0.6, FTP: 2.0, FTL: -1.1, RTP: 1.2, RUH: 0.2, RUW: 0.1, DC: -0.0, AFC: -44, AFS: 28, DO: -36, IFL: -10, NS: 1.3, CI: 24, DFS: -19, GL: 5 },
+  { id: '37DZ12182980', nc: '德州视界', birth: '2018-11-01', Par: '4', MY: 1.31, FP: -0.429, PP: 0.09, FY: 0.282, PY: -0.539, SCC: 2.4, SCS: -0.05, '305MY': -982, FPR: 0.260, LP: 0.43, LY: 10.0, ML: -343.4, MD: 585.2, TMY: -1846, Sta: 0.8, CW: 1.8, BD: -0.1, SB: -0.5, RA: 1.2, RW: 1.7, FA: 1.4, HD: -1.1, BQ: -0.8, RLSV: 0.7, RLRV: 1.6, UD: -0.4, SL: 1.6, FUA: 0.7, FTP: 1.5, FTL: -0.4, RTP: -1.3, RUH: -0.3, RUW: 0.8, DC: -0.6, AFC: -32, AFS: 13, DO: 3, IFL: -15, NS: -1.1, CI: 39, DFS: -5, GL: 10 },
+  { id: '37DZ12182984', nc: '德州视界', birth: '2018-11-02', Par: '3', MY: -5.42, FP: 0.089, PP: 1.44, FY: -0.485, PY: 0.586, SCC: 1.5, SCS: -1.57, '305MY': 230, FPR: 0.112, LP: -0.31, LY: -39.7, ML: 65.0, MD: -478.7, TMY: 4814, Sta: 5.5, CW: -0.9, BD: -0.3, SB: -0.1, RA: 1.5, RW: -1.0, FA: -0.5, HD: 0.4, BQ: -1.2, RLSV: 0.2, RLRV: 0.4, UD: -0.5, SL: 0.5, FUA: 1.9, FTP: -0.0, FTL: 1.7, RTP: -0.7, RUH: 1.7, RUW: -1.6, DC: -1.5, AFC: 38, AFS: 29, DO: 13, IFL: 24, NS: -0.5, CI: 13, DFS: -1, GL: -0 },
+  { id: '37DZ12182986', nc: '德州视界', birth: '2018-11-02', Par: '4', MY: -2.27, FP: -0.678, PP: 0.83, FY: -0.277, PY: -0.299, SCC: -2.5, SCS: 0.39, '305MY': -537, FPR: 0.146, LP: -0.15, LY: 18.4, ML: 95.4, MD: 191.4, TMY: -33, Sta: -5.3, CW: -0.3, BD: 1.2, SB: 1.1, RA: -0.7, RW: 1.8, FA: 1.4, HD: -1.2, BQ: -0.0, RLSV: -0.4, RLRV: -1.1, UD: -0.7, SL: 1.7, FUA: 1.5, FTP: -0.8, FTL: -1.9, RTP: 1.3, RUH: -0.8, RUW: -0.9, DC: 0.8, AFC: -54, AFS: 6, DO: -8, IFL: 4, NS: 0.1, CI: 18, DFS: -22, GL: -5 },
+  { id: '37DZ12183810', nc: '德州视界', birth: '2018-11-07', Par: '2', MY: -4.70, FP: 0.077, PP: -1.48, FY: -0.064, PY: 0.207, SCC: -5.9, SCS: -0.42, '305MY': 1293, FPR: 0.292, LP: -0.43, LY: -4.6, ML: -393.6, MD: 423.6, TMY: 1895, Sta: -3.9, CW: 1.7, BD: -1.4, SB: 0.8, RA: 1.7, RW: 0.6, FA: 1.8, HD: 0.5, BQ: 1.4, RLSV: 0.8, RLRV: -1.8, UD: -0.2, SL: 1.6, FUA: 0.9, FTP: -1.8, FTL: 1.2, RTP: 1.0, RUH: -1.8, RUW: 1.7, DC: 1.1, AFC: 21, AFS: -35, DO: 33, IFL: 27, NS: -0.9, CI: 11, DFS: -12, GL: -5 },
+  { id: '37DZ12183812', nc: '德州视界', birth: '2018-11-07', Par: '3', MY: -2.45, FP: 0.562, PP: 0.59, FY: -0.572, PY: 0.779, SCC: -1.5, SCS: -1.94, '305MY': -210, FPR: -0.086, LP: 0.43, LY: 8.0, ML: -218.3, MD: 131.0, TMY: 704, Sta: 1.2, CW: 0.4, BD: -0.3, SB: 1.5, RA: 0.8, RW: 1.9, FA: 0.8, HD: -1.1, BQ: -0.8, RLSV: -0.7, RLRV: -0.2, UD: 0.9, SL: 0.4, FUA: -0.5, FTP: -0.9, FTL: -1.1, RTP: 0.1, RUH: 1.7, RUW: 0.2, DC: 0.9, AFC: -19, AFS: 36, DO: 12, IFL: -3, NS: -0.7, CI: 21, DFS: 29, GL: -9 },
+  { id: '37DZ12183813', nc: '德州视界', birth: '2018-11-07', Par: '2', MY: -4.15, FP: 0.445, PP: 0.49, FY: 0.135, PY: -0.353, SCC: -3.5, SCS: 1.46, '305MY': 358, FPR: -0.127, LP: 0.41, LY: 39.5, ML: -284.6, MD: -717.3, TMY: -2806, Sta: -2.2, CW: 0.1, BD: -0.8, SB: 1.6, RA: 2.0, RW: -0.5, FA: -2.0, HD: -2.0, BQ: -1.1, RLSV: -1.8, RLRV: -0.9, UD: -1.0, SL: -0.3, FUA: -0.7, FTP: -0.5, FTL: 1.7, RTP: 1.3, RUH: 0.9, RUW: 0.1, DC: 0.2, AFC: -33, AFS: 1, DO: -6, IFL: 15, NS: -0.0, CI: -3, DFS: -26, GL: -6 },
+  { id: '37DZ12183815', nc: '德州视界', birth: '2018-11-07', Par: '3', MY: -1.05, FP: -0.163, PP: 1.19, FY: -0.013, PY: -0.719, SCC: -4.5, SCS: 1.07, '305MY': 780, FPR: 0.167, LP: -0.32, LY: -8.8, ML: -194.4, MD: 250.7, TMY: 512, Sta: -5.7, CW: -1.7, BD: -0.6, SB: -1.7, RA: 0.1, RW: 1.3, FA: 0.7, HD: -1.0, BQ: 0.3, RLSV: -0.2, RLRV: 0.7, UD: 0.0, SL: 0.6, FUA: -1.5, FTP: 0.8, FTL: -0.7, RTP: -2.0, RUH: 1.7, RUW: 0.2, DC: -1.1, AFC: 56, AFS: -35, DO: -7, IFL: 2, NS: -0.4, CI: 38, DFS: 5, GL: 9 },
+  { id: '37DZ12183821', nc: '德州视界', birth: '2018-11-08', Par: '5', MY: -5.17, FP: 0.208, PP: 0.06, FY: 0.017, PY: 0.322, SCC: -1.0, SCS: -1.32, '305MY': -616, FPR: 0.123, LP: -0.47, LY: -10.5, ML: 242.8, MD: 212.6, TMY: -3616, Sta: -5.0, CW: 1.3, BD: 0.4, SB: -0.5, RA: -1.0, RW: -0.3, FA: -1.6, HD: 0.8, BQ: -0.5, RLSV: -0.9, RLRV: -0.1, UD: -0.9, SL: -1.1, FUA: -0.7, FTP: 1.1, FTL: 0.1, RTP: 1.1, RUH: -0.9, RUW: -1.8, DC: 0.1, AFC: -29, AFS: -40, DO: -6, IFL: 23, NS: -1.0, CI: -24, DFS: -15, GL: 10 },
+  { id: '37DZ12183822', nc: '德州视界', birth: '2018-11-08', Par: '4', MY: 8.35, FP: 0.693, PP: -0.06, FY: -0.488, PY: 0.479, SCC: 3.8, SCS: 0.85, '305MY': -204, FPR: -0.208, LP: -0.05, LY: -13.1, ML: 250.2, MD: 294.7, TMY: -3661, Sta: 0.2, CW: 1.6, BD: 0.9, SB: 1.6, RA: -0.1, RW: 1.6, FA: -1.7, HD: 1.9, BQ: 1.6, RLSV: 0.9, RLRV: 1.3, UD: -1.9, SL: -1.9, FUA: 1.4, FTP: 0.4, FTL: 0.7, RTP: 1.4, RUH: -0.6, RUW: -0.1, DC: -1.1, AFC: -27, AFS: 26, DO: 25, IFL: -20, NS: 1.5, CI: -36, DFS: -28, GL: 1 },
+  { id: '37DZ12183830', nc: '德州视界', birth: '2018-11-10', Par: '4', MY: -11.12, FP: 0.719, PP: 0.20, FY: -0.172, PY: 0.037, SCC: 6.9, SCS: 0.93, '305MY': 1156, FPR: 0.181, LP: 0.47, LY: 8.3, ML: 287.6, MD: -176.3, TMY: -3384, Sta: 2.0, CW: 1.2, BD: 0.6, SB: 0.1, RA: -0.5, RW: 1.0, FA: -0.4, HD: 1.9, BQ: 0.4, RLSV: -1.2, RLRV: -0.2, UD: -0.1, SL: 1.7, FUA: -0.7, FTP: 0.8, FTL: 0.9, RTP: 0.7, RUH: -1.0, RUW: 1.8, DC: -1.8, AFC: -45, AFS: -13, DO: -4, IFL: -15, NS: 1.3, CI: 6, DFS: -7, GL: -5 },
+  { id: '37DZ12183831', nc: '德州视界', birth: '2018-11-10', Par: '4', MY: -7.12, FP: 0.229, PP: 0.71, FY: -0.243, PY: 0.291, SCC: 1.1, SCS: 0.07, '305MY': 249, FPR: 0.298, LP: -0.08, LY: 16.5, ML: -199.5, MD: 632.0, TMY: 5490, Sta: -1.1, CW: 1.9, BD: 1.4, SB: 1.4, RA: 0.1, RW: -1.4, FA: 1.8, HD: -1.6, BQ: -0.5, RLSV: -1.8, RLRV: 0.5, UD: 1.3, SL: 0.6, FUA: -1.0, FTP: 1.4, FTL: -1.0, RTP: 0.8, RUH: 0.2, RUW: 1.2, DC: -0.8, AFC: 2, AFS: 0, DO: 13, IFL: -8, NS: 0.5, CI: 16, DFS: -26, GL: -3 },
+  { id: '37DZ12183837', nc: '德州视界', birth: '2018-11-11', Par: '5', MY: -1.87, FP: 0.760, PP: 0.82, FY: -0.444, PY: -0.638, SCC: 3.7, SCS: -1.22, '305MY': 469, FPR: 0.043, LP: 0.26, LY: 14.2, ML: 339.7, MD: -564.5, TMY: 910, Sta: 0.7, CW: 1.5, BD: 0.5, SB: -1.7, RA: -0.3, RW: -1.5, FA: 0.5, HD: 0.6, BQ: -1.5, RLSV: -1.5, RLRV: -1.9, UD: 0.2, SL: 0.2, FUA: -1.0, FTP: -0.9, FTL: 1.8, RTP: -1.4, RUH: 1.6, RUW: 1.5, DC: -1.1, AFC: -35, AFS: -26, DO: 25, IFL: 3, NS: 0.3, CI: 6, DFS: -23, GL: -9 },
+  { id: '37DZ12183840', nc: '德州视界', birth: '2018-11-12', Par: '3', MY: -2.27, FP: -0.612, PP: -1.11, FY: 0.272, PY: 0.551, SCC: 7.2, SCS: 2.43, '305MY': 325, FPR: -0.250, LP: -0.45, LY: 7.6, ML: 146.4, MD: 775.4, TMY: 3524, Sta: -0.9, CW: 0.8, BD: -1.1, SB: -1.5, RA: 0.9, RW: 1.7, FA: -1.0, HD: -0.4, BQ: -0.4, RLSV: -1.7, RLRV: 1.0, UD: -1.5, SL: -0.8, FUA: -0.3, FTP: 0.6, FTL: 1.9, RTP: 0.2, RUH: 1.3, RUW: -0.7, DC: 1.9, AFC: -40, AFS: -30, DO: -32, IFL: 26, NS: -0.7, CI: 29, DFS: 10, GL: -9 },
+  { id: '37DZ12183844', nc: '德州视界', birth: '2018-11-12', Par: '3', MY: 3.37, FP: 0.106, PP: -0.85, FY: -0.034, PY: 0.066, SCC: 3.3, SCS: 0.59, '305MY': -479, FPR: -0.024, LP: -0.16, LY: 37.5, ML: -122.6, MD: 48.0, TMY: -1186, Sta: 1.3, CW: 0.1, BD: -1.6, SB: -1.5, RA: 0.2, RW: -1.4, FA: -0.7, HD: -0.8, BQ: 1.6, RLSV: 1.5, RLRV: -0.5, UD: -0.4, SL: 1.5, FUA: 1.7, FTP: 0.9, FTL: -0.7, RTP: -1.1, RUH: -1.1, RUW: -0.5, DC: 0.1, AFC: -44, AFS: 32, DO: 22, IFL: 10, NS: 0.5, CI: -9, DFS: 12, GL: 4 },
+  { id: '37DZ12183845', nc: '德州视界', birth: '2018-11-13', Par: '3', MY: -6.67, FP: 0.607, PP: 1.42, FY: -0.517, PY: 0.157, SCC: 5.3, SCS: -0.82, '305MY': 398, FPR: 0.247, LP: 0.33, LY: -18.5, ML: -133.5, MD: -370.7, TMY: 2185, Sta: 1.8, CW: -1.5, BD: -1.4, SB: 1.3, RA: -1.2, RW: -1.0, FA: -0.4, HD: 1.5, BQ: 0.8, RLSV: -0.7, RLRV: -0.9, UD: -0.8, SL: -0.5, FUA: 0.0, FTP: 0.1, FTL: -0.7, RTP: 1.4, RUH: -2.0, RUW: -0.7, DC: -0.7, AFC: 32, AFS: 2, DO: 14, IFL: 10, NS: 0.8, CI: -8, DFS: -24, GL: -6 },
+  { id: '37DZ12183854', nc: '德州视界', birth: '2018-11-14', Par: '3', MY: -3.13, FP: -0.152, PP: -0.94, FY: -0.056, PY: 0.476, SCC: 6.6, SCS: -0.58, '305MY': -340, FPR: 0.207, LP: 0.10, LY: -11.5, ML: -226.3, MD: -59.3, TMY: 417, Sta: 2.1, CW: -1.7, BD: -1.7, SB: -1.4, RA: -1.8, RW: 1.0, FA: 1.2, HD: -0.1, BQ: 0.3, RLSV: 0.4, RLRV: 1.5, UD: -1.3, SL: 1.9, FUA: 0.7, FTP: 0.9, FTL: 1.6, RTP: -1.9, RUH: 0.1, RUW: 0.7, DC: -1.8, AFC: -13, AFS: 2, DO: -27, IFL: -2, NS: -0.8, CI: 23, DFS: -8, GL: 6 },
+  { id: '37DZ12183856', nc: '德州视界', birth: '2018-11-15', Par: '2', MY: 9.29, FP: -0.356, PP: -0.62, FY: -0.252, PY: -0.118, SCC: -4.2, SCS: -2.47, '305MY': -918, FPR: -0.272, LP: -0.12, LY: -22.4, ML: 365.1, MD: 587.9, TMY: -1366, Sta: 2.7, CW: 1.2, BD: 0.4, SB: 1.3, RA: 0.9, RW: 0.7, FA: -0.7, HD: 0.0, BQ: 1.9, RLSV: -1.2, RLRV: -0.5, UD: -0.9, SL: 0.2, FUA: -0.4, FTP: 1.8, FTL: -0.3, RTP: 1.7, RUH: -0.2, RUW: 0.6, DC: 1.5, AFC: 39, AFS: 26, DO: 26, IFL: 4, NS: -0.1, CI: 13, DFS: -15, GL: -5 },
+  { id: '37DZ12183865', nc: '德州视界', birth: '2018-11-17', Par: '2', MY: 3.41, FP: -0.188, PP: 0.45, FY: -0.510, PY: -0.731, SCC: 1.2, SCS: -1.88, '305MY': 289, FPR: 0.095, LP: -0.11, LY: -27.3, ML: 168.1, MD: -693.7, TMY: 1282, Sta: -3.9, CW: -1.2, BD: -1.8, SB: -0.7, RA: 0.9, RW: -1.9, FA: 0.2, HD: -0.5, BQ: 0.6, RLSV: 0.2, RLRV: 0.5, UD: 1.0, SL: -1.1, FUA: 0.6, FTP: -0.6, FTL: 0.4, RTP: -0.1, RUH: -0.8, RUW: 1.4, DC: -1.2, AFC: 44, AFS: 38, DO: -6, IFL: -15, NS: -0.6, CI: 25, DFS: 22, GL: 0 },
+  { id: '37DZ12183866', nc: '德州视界', birth: '2018-11-18', Par: '2', MY: -4.05, FP: -0.691, PP: 0.92, FY: -0.276, PY: 0.380, SCC: 2.4, SCS: -1.08, '305MY': -175, FPR: 0.120, LP: -0.30, LY: -15.5, ML: -83.9, MD: 679.9, TMY: 1103, Sta: 3.6, CW: -1.5, BD: 0.5, SB: -1.0, RA: -1.5, RW: 1.4, FA: -0.2, HD: -0.7, BQ: 0.1, RLSV: 1.1, RLRV: 2.0, UD: -0.5, SL: -0.2, FUA: 1.5, FTP: -1.5, FTL: 0.9, RTP: -1.1, RUH: 0.9, RUW: 2.0, DC: -1.4, AFC: 13, AFS: -38, DO: 2, IFL: -15, NS: 1.1, CI: 28, DFS: -27, GL: 1 },
+  { id: '37DZ12183872', nc: '德州视界', birth: '2018-11-19', Par: '3', MY: -4.38, FP: -0.635, PP: 0.48, FY: -0.469, PY: -0.416, SCC: 6.1, SCS: 1.42, '305MY': -563, FPR: 0.296, LP: 0.07, LY: -37.5, ML: -12.7, MD: -738.6, TMY: 1914, Sta: 0.7, CW: -1.9, BD: 1.8, SB: -0.6, RA: -1.3, RW: -1.1, FA: 0.8, HD: 1.0, BQ: 1.5, RLSV: -0.3, RLRV: 1.8, UD: -1.8, SL: -1.6, FUA: -0.1, FTP: -0.6, FTL: 0.8, RTP: 1.7, RUH: -0.0, RUW: -0.1, DC: 2.0, AFC: 42, AFS: 12, DO: -23, IFL: -12, NS: 0.7, CI: -10, DFS: 28, GL: 4 },
+  { id: '37DZ12183875', nc: '德州视界', birth: '2018-11-20', Par: '4', MY: 11.11, FP: -0.782, PP: 0.74, FY: 0.199, PY: 0.406, SCC: -5.6, SCS: -0.07, '305MY': 466, FPR: -0.264, LP: 0.20, LY: 28.7, ML: 287.7, MD: -87.4, TMY: -1595, Sta: 1.9, CW: -0.5, BD: -0.5, SB: 0.8, RA: -1.7, RW: -1.5, FA: -1.2, HD: 1.2, BQ: -0.1, RLSV: -0.5, RLRV: -1.3, UD: -0.8, SL: -0.1, FUA: -1.5, FTP: -0.9, FTL: 0.8, RTP: -0.8, RUH: 0.6, RUW: -1.3, DC: -1.5, AFC: 33, AFS: 30, DO: -20, IFL: -7, NS: 1.1, CI: 16, DFS: -3, GL: -3 },
+  { id: '37DZ12183885', nc: '德州视界', birth: '2018-11-25', Par: '5', MY: -6.94, FP: 0.063, PP: 0.42, FY: -0.155, PY: -0.142, SCC: -3.0, SCS: 1.94, '305MY': 428, FPR: 0.174, LP: 0.49, LY: -6.4, ML: -361.2, MD: 75.8, TMY: -4546, Sta: -4.0, CW: -0.9, BD: -1.7, SB: 1.6, RA: -0.9, RW: -0.5, FA: -1.9, HD: 1.8, BQ: -0.6, RLSV: 0.1, RLRV: -0.8, UD: -1.6, SL: -1.8, FUA: 0.9, FTP: -1.5, FTL: 0.8, RTP: 1.9, RUH: 1.7, RUW: 1.3, DC: -0.2, AFC: -21, AFS: 29, DO: 7, IFL: 1, NS: -0.4, CI: 8, DFS: -4, GL: 9 },
+  { id: '37DZ12183886', nc: '德州视界', birth: '2018-11-25', Par: '2', MY: -8.66, FP: 0.317, PP: 1.19, FY: -0.547, PY: 0.459, SCC: 4.6, SCS: -2.19, '305MY': 695, FPR: -0.248, LP: -0.18, LY: 16.8, ML: -106.4, MD: 99.0, TMY: -844, Sta: -0.7, CW: -0.4, BD: 0.6, SB: 0.2, RA: 0.4, RW: -1.8, FA: -0.9, HD: -0.2, BQ: -0.5, RLSV: 1.0, RLRV: -0.7, UD: -0.4, SL: -0.4, FUA: -1.4, FTP: 1.3, FTL: 2.0, RTP: 0.4, RUH: 1.9, RUW: -0.6, DC: -0.1, AFC: -42, AFS: -36, DO: 26, IFL: -1, NS: 0.5, CI: -32, DFS: -24, GL: -5 },
+  { id: '37DZ12183888', nc: '德州视界', birth: '2018-11-25', Par: '4', MY: -4.76, FP: 0.549, PP: 0.27, FY: 0.222, PY: 0.522, SCC: -6.3, SCS: 1.06, '305MY': -307, FPR: 0.095, LP: 0.48, LY: 13.0, ML: 374.9, MD: 588.3, TMY: -4713, Sta: -3.0, CW: 1.8, BD: 1.7, SB: -0.9, RA: 0.8, RW: -1.7, FA: 1.8, HD: 0.7, BQ: 1.8, RLSV: 0.3, RLRV: 0.7, UD: 0.3, SL: 1.1, FUA: -0.8, FTP: 1.2, FTL: -1.9, RTP: 0.3, RUH: -1.5, RUW: 1.4, DC: -0.7, AFC: -35, AFS: -17, DO: 16, IFL: -23, NS: 0.4, CI: 30, DFS: 16, GL: -8 },
+  { id: '37DZ12183897', nc: '德州视界', birth: '2018-12-09', Par: '3', MY: -9.84, FP: 0.685, PP: 1.17, FY: 0.324, PY: -0.780, SCC: -2.2, SCS: 1.41, '305MY': -464, FPR: -0.230, LP: 0.12, LY: -17.9, ML: -50.1, MD: -622.8, TMY: -3266, Sta: 0.5, CW: 1.2, BD: 0.4, SB: 0.4, RA: -0.9, RW: -1.9, FA: -1.1, HD: 0.8, BQ: 0.9, RLSV: -1.4, RLRV: 1.0, UD: -1.8, SL: -1.5, FUA: 1.0, FTP: 1.0, FTL: 1.5, RTP: -1.6, RUH: -0.7, RUW: -0.7, DC: 1.8, AFC: 27, AFS: 16, DO: -33, IFL: 3, NS: 0.3, CI: -14, DFS: -9, GL: 4 },
+  { id: '37DZ12183909', nc: '德州视界', birth: '2018-12-14', Par: '4', MY: -2.79, FP: 0.358, PP: 0.90, FY: 0.067, PY: -0.394, SCC: 0.2, SCS: -2.42, '305MY': -130, FPR: -0.116, LP: -0.13, LY: 36.5, ML: -148.2, MD: -444.3, TMY: 992, Sta: -4.9, CW: 0.4, BD: 1.7, SB: -0.2, RA: 1.4, RW: 0.0, FA: 0.8, HD: -0.8, BQ: 1.5, RLSV: -0.5, RLRV: 1.6, UD: -1.8, SL: 0.4, FUA: -1.2, FTP: -0.9, FTL: -1.1, RTP: -1.1, RUH: 0.9, RUW: 1.8, DC: -1.1, AFC: 18, AFS: -24, DO: -10, IFL: -10, NS: 1.0, CI: -11, DFS: -14, GL: -2 },
+  { id: '37DZ12190349', nc: '德州视界', birth: '2019-06-09', Par: '3', MY: -2.49, FP: 0.665, PP: -1.35, FY: 0.283, PY: 0.039, SCC: 2.6, SCS: -1.17, '305MY': 384, FPR: 0.290, LP: -0.24, LY: -30.4, ML: 160.1, MD: -613.9, TMY: -3846, Sta: 5.5, CW: 0.4, BD: 1.3, SB: -1.2, RA: -1.1, RW: -1.5, FA: 1.7, HD: 1.8, BQ: 0.9, RLSV: -1.1, RLRV: -1.8, UD: -0.6, SL: -0.4, FUA: -0.6, FTP: 0.4, FTL: 0.6, RTP: -0.7, RUH: 0.1, RUW: 1.2, DC: -1.8, AFC: 5, AFS: -22, DO: -31, IFL: -5, NS: 0.9, CI: -27, DFS: -11, GL: 1 },
+  { id: '37DZ12190431', nc: '德州视界', birth: '2019-06-23', Par: '3', MY: 6.65, FP: 0.719, PP: -1.08, FY: 0.232, PY: -0.147, SCC: -2.0, SCS: -1.36, '305MY': -894, FPR: -0.068, LP: 0.05, LY: 3.9, ML: -259.0, MD: -230.2, TMY: 190, Sta: 1.9, CW: -1.7, BD: 0.2, SB: 0.5, RA: 2.0, RW: 0.3, FA: 2.0, HD: 1.9, BQ: 0.8, RLSV: 0.4, RLRV: 1.4, UD: 1.9, SL: 1.5, FUA: 0.1, FTP: -0.1, FTL: 1.0, RTP: 2.0, RUH: 0.3, RUW: -0.6, DC: -1.0, AFC: 40, AFS: 39, DO: -24, IFL: -22, NS: 1.2, CI: 11, DFS: -21, GL: 4 },
+  { id: '37DZ12190435', nc: '德州视界', birth: '2019-06-25', Par: '3', MY: -5.00, FP: -0.361, PP: -0.54, FY: -0.149, PY: -0.438, SCC: -1.5, SCS: 2.33, '305MY': -3, FPR: -0.046, LP: -0.47, LY: -32.6, ML: -239.3, MD: 28.1, TMY: -4903, Sta: 5.1, CW: 1.2, BD: 1.4, SB: 0.8, RA: 0.1, RW: 1.3, FA: -1.0, HD: -1.9, BQ: -1.2, RLSV: -0.9, RLRV: -0.8, UD: -1.1, SL: 1.2, FUA: -1.6, FTP: -1.7, FTL: 0.1, RTP: -0.5, RUH: 1.2, RUW: -0.7, DC: -0.6, AFC: -17, AFS: -6, DO: 29, IFL: -8, NS: 0.7, CI: -5, DFS: -6, GL: -9 },
+  { id: '37DZ12190457', nc: '德州视界', birth: '2019-06-28', Par: '3', MY: -7.76, FP: -0.012, PP: -0.59, FY: 0.186, PY: 0.200, SCC: -6.5, SCS: -1.17, '305MY': 1190, FPR: -0.009, LP: 0.16, LY: -11.3, ML: 352.1, MD: -588.6, TMY: 693, Sta: 5.4, CW: -0.4, BD: -0.6, SB: -0.6, RA: -1.8, RW: 0.6, FA: 1.0, HD: -0.5, BQ: 1.0, RLSV: 0.8, RLRV: 1.3, UD: -0.6, SL: -1.3, FUA: -1.7, FTP: 1.4, FTL: -1.7, RTP: -2.0, RUH: -0.9, RUW: -0.2, DC: 1.7, AFC: 22, AFS: -6, DO: -31, IFL: -23, NS: -1.0, CI: 4, DFS: 29, GL: -9 },
+  { id: '37DZ12190459', nc: '德州视界', birth: '2019-06-28', Par: '3', MY: -10.52, FP: 0.574, PP: 0.88, FY: 0.429, PY: -0.507, SCC: -4.1, SCS: 1.04, '305MY': -77, FPR: -0.157, LP: -0.27, LY: 11.2, ML: -6.7, MD: 651.5, TMY: 5085, Sta: 0.6, CW: -0.8, BD: -0.5, SB: -0.6, RA: 0.8, RW: -1.4, FA: -0.2, HD: -0.0, BQ: -0.1, RLSV: -2.0, RLRV: -1.8, UD: -1.3, SL: 1.4, FUA: 1.6, FTP: 1.9, FTL: -0.9, RTP: -1.1, RUH: 0.6, RUW: 1.5, DC: -0.2, AFC: 25, AFS: 36, DO: -37, IFL: -3, NS: 1.0, CI: -19, DFS: -15, GL: 3 },
+  { id: '37DZ12190461', nc: '德州视界', birth: '2019-06-28', Par: '4', MY: -9.88, FP: -0.267, PP: 1.35, FY: 0.493, PY: 0.593, SCC: 0.7, SCS: 0.83, '305MY': 1434, FPR: -0.063, LP: -0.48, LY: 17.2, ML: 395.3, MD: 435.0, TMY: 5994, Sta: -4.6, CW: 0.1, BD: 1.1, SB: -1.0, RA: -0.6, RW: 0.6, FA: 1.5, HD: 0.4, BQ: 0.7, RLSV: 1.6, RLRV: -1.7, UD: -0.5, SL: 1.0, FUA: 0.4, FTP: -1.7, FTL: 1.3, RTP: 1.6, RUH: 1.2, RUW: 0.2, DC: -1.4, AFC: -12, AFS: -13, DO: -10, IFL: 12, NS: -1.3, CI: -4, DFS: 15, GL: 1 },
+  { id: '37DZ12190464', nc: '德州视界', birth: '2019-06-28', Par: '3', MY: 10.19, FP: 0.187, PP: 0.36, FY: -0.421, PY: 0.608, SCC: -6.0, SCS: -0.23, '305MY': 700, FPR: -0.272, LP: -0.34, LY: -8.0, ML: -242.4, MD: 685.2, TMY: 596, Sta: 4.0, CW: -1.7, BD: -0.4, SB: -1.5, RA: 0.8, RW: 1.6, FA: 0.3, HD: -1.7, BQ: 0.5, RLSV: -2.0, RLRV: 1.0, UD: 0.3, SL: -1.9, FUA: 0.2, FTP: -0.7, FTL: -0.3, RTP: -0.8, RUH: 1.6, RUW: -0.7, DC: -1.3, AFC: 4, AFS: -37, DO: 9, IFL: 5, NS: 0.0, CI: 37, DFS: 18, GL: -1 },
+  { id: '37DZ12190499', nc: '德州视界', birth: '2019-07-03', Par: '4', MY: 6.77, FP: 0.098, PP: 0.41, FY: -0.223, PY: -0.062, SCC: -2.4, SCS: -1.68, '305MY': -664, FPR: 0.241, LP: 0.42, LY: -0.5, ML: -206.9, MD: 796.6, TMY: 5418, Sta: 0.3, CW: -1.0, BD: 0.3, SB: -0.2, RA: 0.6, RW: 0.7, FA: 1.0, HD: 0.1, BQ: -1.7, RLSV: 1.3, RLRV: -1.9, UD: -1.6, SL: 0.2, FUA: 1.3, FTP: 1.4, FTL: 1.0, RTP: -2.0, RUH: 0.3, RUW: 1.3, DC: -1.1, AFC: -13, AFS: 7, DO: 32, IFL: 20, NS: -0.7, CI: 33, DFS: 25, GL: -9 },
+  { id: '37DZ12190520', nc: '德州视界', birth: '2019-07-05', Par: '3', MY: -3.80, FP: -0.563, PP: 1.09, FY: -0.285, PY: -0.357, SCC: -2.4, SCS: -2.36, '305MY': -1147, FPR: 0.012, LP: -0.38, LY: 8.0, ML: -191.2, MD: -311.1, TMY: -5057, Sta: -3.1, CW: 1.1, BD: 1.0, SB: -0.4, RA: 0.3, RW: 0.8, FA: -1.2, HD: -1.0, BQ: 1.7, RLSV: -0.0, RLRV: -0.7, UD: -0.3, SL: -2.0, FUA: 1.1, FTP: 1.6, FTL: -0.5, RTP: 0.9, RUH: -0.2, RUW: 1.4, DC: 1.9, AFC: 17, AFS: 12, DO: 19, IFL: 22, NS: -0.4, CI: -24, DFS: 15, GL: -1 }
     ];
 
     let filteredData = [...rawData];
     let currentSort = { field: null, order: 'asc' };
     let currentPage = 1;
     const pageSize = 10;
+
+    // ========== 云端数据加载：分批 range(0,999) 拉全表，成功替换 rawData，失败保留演示数据 ==========
+    async function loadFromSupabase() {
+        // 未配置或 CDN 未加载时，静默使用演示数据
+        if (!window.supabase || !SUPABASE_URL || SUPABASE_URL.indexOf('YOUR_') === 0 ||
+            !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('YOUR_') === 0) {
+            console.info('[结果查询] 未配置 Supabase，使用本地演示数据');
+            return false;
+        }
+        try {
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            const batchSize = 1000;
+            const all = [];
+            let from = 0;
+            while (true) {
+                const { data, error } = await client
+                    .from(SUPABASE_TABLE)
+                    .select('*')
+                    .range(from, from + batchSize - 1);
+                if (error) throw error;
+                if (!data || !data.length) break;
+                all.push(...data);
+                if (data.length < batchSize) break;
+                from += batchSize;
+            }
+            if (!all.length) {
+                console.warn('[结果查询] 云端暂无数据，保留演示数据');
+                return false;
+            }
+            rawData.length = 0;
+            rawData.push(...all);
+            filteredData = [...rawData];
+            currentPage = 1;
+            console.info('[结果查询] 已从 Supabase 加载 ' + all.length + ' 条记录');
+            return true;
+        } catch (e) {
+            console.warn('[结果查询] Supabase 加载失败，使用本地演示数据：', e);
+            return false;
+        }
+    }
 
     // ========== 移动端菜单 ==========
     const mobileBtn = document.getElementById('mobileBtn');
@@ -1403,9 +1632,10 @@
     const closeModalBtn = document.getElementById('close-modal-btn');
     const modalCloseFooter = document.getElementById('modal-close-footer');
 
-    function openModal(title, content) {
+    function openModal(title, content, wide) {
         modalTitle.textContent = title;
         modalContent.innerHTML = content;
+        modalOverlay.querySelector('.modal-dialog').classList.toggle('wide', !!wide);
         modalOverlay.classList.add('show');
         body.style.overflow = 'hidden';
     }
@@ -1430,62 +1660,310 @@
 
 
 
-    // ========== 详情弹窗（仅基础信息 + 8个GEBV，两行） ==========
+    // ========== 42 性状配置（key = 数据表列名，共 42 项） ==========
+    const DIR_UP = '↑ 越高越好', DIR_DOWN = '↓ 越低越好', DIR_MID = '≈ 适中';
+    function T(key, name, unit, extra) {
+        return Object.assign({ key: key, name: name, unit: unit || '', dec: 2, dir: DIR_MID }, extra || {});
+    }
+    const TRAIT_TREE = [
+        { key: 'milk', name: '产奶与乳成分（14）', groups: [
+            { key: 'yieldComp', name: '产奶量与乳成分', traits: [
+                T('MY','产奶量','kg',{ dir: DIR_UP, dec: 1 }), T('FP','乳脂率','%',{ dir: DIR_UP, dec: 3 }),
+                T('PP','蛋白率','%',{ dir: DIR_UP }), T('FY','乳脂量','kg',{ dir: DIR_UP, dec: 3 }),
+                T('PY','乳蛋白量','kg',{ dir: DIR_UP, dec: 3 }), T('LP','乳糖率','%',{ dir: DIR_MID }),
+                T('LY','乳糖量','kg',{ dir: DIR_UP })
+            ]},
+            { key: 'somatic', name: '体细胞', traits: [
+                T('SCC','体细胞数','×10³/mL',{ dir: DIR_DOWN, dec: 0 }), T('SCS','体细胞评分','',{ dir: DIR_DOWN })
+            ]},
+            { key: 'milkDer', name: '产奶派生指标', traits: [
+                T('305MY','305奶量','kg',{ dir: DIR_UP, dec: 0 }), T('FPR','脂蛋比','',{ dir: DIR_MID, dec: 3 }),
+                T('ML','奶损失','kg',{ dir: DIR_DOWN }), T('MD','奶款差','元',{ dir: DIR_DOWN }),
+                T('TMY','总奶量','kg',{ dir: DIR_UP, dec: 0 })
+            ]}
+        ]},
+        { key: 'body', name: '体型外貌（20）', groups: [
+            { key: 'frame', name: '体躯结构', traits: [
+                T('Sta','体高','cm',{ dec: 1 }), T('CW','胸宽','cm',{ dec: 1 }),
+                T('BD','体深','',{ dec: 1 }), T('SB','腰强度','',{ dec: 1 })
+            ]},
+            { key: 'rump', name: '尻部', traits: [
+                T('RA','尻角度','',{ dec: 1 }), T('RW','尻宽','cm',{ dec: 1 })
+            ]},
+            { key: 'limb', name: '肢蹄', traits: [
+                T('FA','蹄角度','',{ dec: 1 }), T('HD','蹄踵深度','',{ dec: 1 }), T('BQ','骨质地','',{ dec: 1 }),
+                T('RLSV','后肢侧视','',{ dec: 1 }), T('RLRV','后肢后视','',{ dec: 1 })
+            ]},
+            { key: 'udder', name: '乳房', traits: [
+                T('UD','乳房深度','',{ dec: 1 }), T('SL','悬韧带','',{ dec: 1 }), T('FUA','前乳房附着','',{ dec: 1 }),
+                T('FTP','前乳头位置','',{ dec: 1 }), T('FTL','前乳头长度','',{ dec: 1 }), T('RTP','后乳头位置','',{ dec: 1 }),
+                T('RUH','后附着高度','',{ dec: 1 }), T('RUW','后附着宽度','',{ dec: 1 })
+            ]},
+            { key: 'dairy', name: '乳用特征', traits: [
+                T('DC','乳用特征','',{ dir: DIR_UP, dec: 1 })
+            ]}
+        ]},
+        { key: 'repro', name: '繁殖性能（8）', groups: [
+            { key: 'firstMate', name: '初情与初配', traits: [
+                T('AFC','初产日龄','d',{ dir: DIR_DOWN, dec: 0 }), T('AFS','初配日龄','d',{ dir: DIR_DOWN, dec: 0 })
+            ]},
+            { key: 'efficiency', name: '配种效率', traits: [
+                T('DO','空怀天数','d',{ dir: DIR_DOWN, dec: 0 }), T('IFL','首末次配种间隔','d',{ dir: DIR_DOWN, dec: 0 }),
+                T('NS','重复配种次数','次',{ dir: DIR_DOWN, dec: 1 }), T('CI','产犊间隔','d',{ dir: DIR_DOWN, dec: 0 }),
+                T('DFS','产后首次配种间隔','d',{ dir: DIR_DOWN, dec: 0 }), T('GL','妊娠期长度','d',{ dir: DIR_MID, dec: 0 })
+            ]}
+        ]}
+    ];
+    const ALL_KEYS = [];
+    const DEFAULT_KEYS = ['MY', 'FP', 'PP', 'SCC'];
+    TRAIT_TREE.forEach(c => c.groups.forEach(g => g.traits.forEach(t => ALL_KEYS.push(t.key))));
+
+    // ========== 数据接入层（育种值与可靠性各自可缺失） ==========
+    // 支持三种数据组织方式，按优先级依次查找：
+    //   1) 编码字段：item[trait.key]（如 item.MY），与数据库列名一致
+    //   2) 批量结果：item.gebv[trait.key] / item.rel[trait.key] / item.acc[trait.key]
+    //   3) 扁平字段：item[trait.key + '_gebv'] / item[trait.key + '_rel'] / item[trait.key + '_acc']
+    // 注意：0 是合法值，只能用 == null 判缺失；数据库 *_acc 列直接存可靠性 R²，取出即展示（不再开方）。
+    function isNum(v) { return v != null && v !== '' && !isNaN(Number(v)); }
+    function firstNum(candidates) {
+        for (let i = 0; i < candidates.length; i++) {
+            if (isNum(candidates[i])) return Number(candidates[i]);
+        }
+        return null;
+    }
+    function resolveTrait(item, trait) {
+        const k = trait.key;
+        // 优先读编码字段（如 item.MY），兼容批量/扁平写法；旧字段名 src 作为最后兜底
+        const gebv = firstNum([
+            item[k],
+            item.gebv ? item.gebv[k] : null,
+            item[k + '_gebv'],
+            trait.src ? item[trait.src] : null
+        ]);
+        const rel = firstNum([
+            item.rel ? item.rel[k] : null,
+            trait.src ? item[trait.src + '_rel'] : null,
+            item[k + '_rel']
+        ]);
+        const accDirect = firstNum([
+            item.acc ? item.acc[k] : null,
+            item[k + '_acc']
+        ]);
+        const acc = accDirect != null ? accDirect : (rel != null ? Math.sqrt(Math.max(0, Math.min(1, rel))) : null);
+        const hasG = gebv != null, hasR = acc != null;
+        let status = 'missing';
+        if (hasG && hasR) status = 'full';
+        else if (hasG) status = 'gebv_only';
+        else if (hasR) status = 'rel_only';
+        return {
+            status: status, gebv: gebv, rel: rel, acc: acc,
+            gebvText: hasG ? (gebv > 0 ? '+' : '') + gebv.toFixed(trait.dec) : '—',
+            gebvSign: !hasG ? 'zero' : gebv > 0 ? 'pos' : gebv < 0 ? 'neg' : 'zero',
+            accPct: hasR ? Math.round(acc * 100) : null,
+            // _acc 列存的是可靠性 R²（0~1，实际多在 0~0.5），阈值按 R² 尺度分档
+            accClass: !hasR ? '' : acc >= .4 ? 'high' : acc >= .25 ? 'mid' : 'low'
+        };
+    }
+    // 统计当前个体 42 个性状的数据完整度
+    function traitStats(item) {
+        const s = { full: 0, gebv_only: 0, rel_only: 0, missing: 0 };
+        ALL_KEYS.forEach(k => {
+            const t = TRAIT_TREE.reduce((a, c) => a.concat(c.groups.reduce((x, g) => x.concat(g.traits), [])), []).find(x => x.key === k);
+            if (t) s[resolveTrait(item, t).status]++;
+        });
+        return s;
+    }
+
+    // ========== 详情弹窗：基础信息 + 42 性状树形筛选 + Tab + 卡片 ==========
     window.showDataDetails = function(id) {
-        // 从 rawData 中查找该个体
         const item = rawData.find(d => d.id === id);
         if (!item) {
             openModal('错误', '<p>未找到该个体数据</p>');
             return;
         }
 
-        // 解构所有字段
-        const { farm, birthday, gender, milk_gebv, fat_gebv, protein_gebv, scs, persistency, fertility, udder, feet_legs } = item;
-
-        // 基础信息（四个）
         const basicInfo = `
-            <div class="detail-item"><div class="detail-label">个体ID</div><div class="detail-value">${id}</div></div>
-            <div class="detail-item"><div class="detail-label">所属牧场</div><div class="detail-value">${farm}</div></div>
-            <div class="detail-item"><div class="detail-label">出生日期</div><div class="detail-value">${birthday}</div></div>
-            <div class="detail-item"><div class="detail-label">胎次</div><div class="detail-value">${gender}</div></div>
+            <div class="detail-item"><div class="detail-label">耳号</div><div class="detail-value">${item.erhao || '—'}</div></div>
+            <div class="detail-item"><div class="detail-label">牛场</div><div class="detail-value">${item.nc || item.farm || '—'}</div></div>
+            <div class="detail-item"><div class="detail-label">出生日期</div><div class="detail-value">${item.birth || item.birthday || '—'}</div></div>
+            <div class="detail-item"><div class="detail-label">胎次</div><div class="detail-value">${item.Par || item.gender || '—'}</div></div>
         `;
 
-        // 8个GEBV，分两行（每行4个）
-        const gebvItems = [
-            { label: '初产日龄', value: milk_gebv },
-            { label: '初配日龄', value: fat_gebv },
-            { label: '空怀天数', value: protein_gebv },
-            { label: '首末次配种间隔', value: scs },
-            { label: '重复配种次数', value: persistency },
-            { label: '产犊间隔', value: fertility },
-            { label: '产后首配', value: udder },
-            { label: '妊娠长度', value: feet_legs }
-        ];
-
-        // 生成GEBV的HTML
-        const gebvHtml = gebvItems.map(item => `
-            <div class="detail-item">
-                <div class="detail-label">${item.label}</div>
-                <div class="detail-value accent">${item.value}</div>
-            </div>
-        `).join('');
+        const selected = new Set(DEFAULT_KEYS);
+        let activeCat = 'milk';
 
         const content = `
-            <div style="margin-bottom:24px;">
+            <div style="margin-bottom:20px;">
                 <h4 style="font-weight:700;margin-bottom:12px;color:#222;border-left:4px solid var(--clr-green);padding-left:10px;">个体基础信息</h4>
-                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">
-                    ${basicInfo}
-                </div>
+                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">${basicInfo}</div>
             </div>
             <div>
-                <h4 style="font-weight:700;margin-bottom:12px;color:#222;border-left:4px solid var(--clr-green);padding-left:10px;">各性状基因组育种值GEBV</h4>
-                <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr);">
-                    ${gebvHtml}
+                <h4 style="font-weight:700;margin-bottom:12px;color:#222;border-left:4px solid var(--clr-green);padding-left:10px;">
+                    全性状基因组评估
+                    <span style="font-size:12px;color:#999;font-weight:400;">共 42 项育种值</span>
+                </h4>
+                <div class="trait-stats" id="trait-stats"></div>
+                <div class="trait-layout">
+                    <aside class="trait-side" id="trait-side"></aside>
+                    <section class="trait-main">
+                        <div class="trait-tabs" id="trait-tabs"></div>
+                        <div id="trait-cards"></div>
+                    </section>
+                </div>
+                <div class="trait-note">
+                    说明：42 项育种值按产奶与乳成分（14）、体型外貌（20）、繁殖性能（8）三大类展示，字段编码与数据库列名一致。<br>
+                    <b>数据状态</b>：<span style="color:#558b2f">完整</span>=育种值与可靠性齐全；
+                    <span style="color:#e09b2d">仅育种值</span>=有育种值、可靠性待补（显示育种值，进度条位置标注"可靠性待补"）；
+                    <span style="color:#7b8794">仅可靠性</span>=有可靠性、育种值缺失（显示 R²，育种值位置显示"—"）；
+                    <span style="color:#bbb">暂无数据</span>=两者均缺。<br>
+                    数据字段支持三种写法：编码字段 <code>MY</code> / <code>MY_gebv</code>；
+                    批量 <code>gebv[MY]</code> / <code>rel[MY]</code> / <code>acc[MY]</code>。数据库 <code>MY_acc</code> 列直接存可靠性 R²，取出即展示（不再开方）。
                 </div>
             </div>
         `;
 
-        openModal('个体 ' + id + ' 遗传评估详情', content);
+        openModal('牛 ' + (item.erhao || '—') + ' 遗传评估详情', content, true);
+
+
+        const side = document.getElementById('trait-side');
+        const tabs = document.getElementById('trait-tabs');
+
+        function findGroup(id) {
+            const parts = id.split('.');
+            const c = TRAIT_TREE.find(x => x.key === parts[0]);
+            const g = c && c.groups.find(x => x.key === parts[1]);
+            return g ? g.traits : [];
+        }
+        function renderSide() {
+            if (!side) return;
+            let html = `
+                <div class="trait-side-head">
+                    <button type="button" class="btn btn-outline btn-xs" id="trait-all">全选</button>
+                    <button type="button" class="btn btn-outline btn-xs" id="trait-reset">重置</button>
+                </div>
+                <div class="trait-side-count" id="trait-count">已选 ${selected.size} / ${ALL_KEYS.length}</div>
+            `;
+            TRAIT_TREE.forEach(c => {
+                const cKeys = [];
+                c.groups.forEach(g => g.traits.forEach(t => cKeys.push(t.key)));
+                const cAll = cKeys.every(k => selected.has(k));
+                const cHalf = !cAll && cKeys.some(k => selected.has(k));
+                html += `<div class="trait-cat">
+                    <label><input type="checkbox" data-cat="${c.key}" ${cAll ? 'checked' : ''} data-half="${cHalf ? 1 : 0}"> <b>${c.name} (${cKeys.length})</b></label>`;
+                c.groups.forEach(g => {
+                    const gKeys = g.traits.map(t => t.key);
+                    const gAll = gKeys.every(k => selected.has(k));
+                    const gHalf = !gAll && gKeys.some(k => selected.has(k));
+                    html += `<div class="trait-group">
+                        <label><input type="checkbox" data-group="${c.key}.${g.key}" ${gAll ? 'checked' : ''} data-half="${gHalf ? 1 : 0}"> ${g.name}</label>`;
+                    g.traits.forEach(t => {
+                        html += `<div class="trait-leaf"><label><input type="checkbox" data-trait="${t.key}" ${selected.has(t.key) ? 'checked' : ''}> ${t.name}${t.derived ? ' · 衍生' : ''}</label></div>`;
+                    });
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            });
+            side.innerHTML = html;
+            side.querySelectorAll('input[data-half="1"]').forEach(el => { el.indeterminate = true; });
+        }
+        function renderTabs() {
+            if (!tabs) return;
+            tabs.innerHTML = TRAIT_TREE.map(c => {
+                const cnt = c.groups.reduce((n, g) => n + g.traits.filter(t => selected.has(t.key)).length, 0);
+                return `<button type="button" class="trait-tab ${c.key === activeCat ? 'active' : ''}" data-tab="${c.key}">${c.name}<span class="tab-count">${cnt}</span></button>`;
+            }).join('');
+        }
+        function renderCards() {
+            const box = document.getElementById('trait-cards');
+            if (!box) return;
+            const cat = TRAIT_TREE.find(c => c.key === activeCat);
+            const list = cat ? cat.groups.reduce((a, g) => a.concat(g.traits), []) : [];
+            const shown = list.filter(t => selected.has(t.key));
+            if (!shown.length) {
+                box.innerHTML = `<div class="trait-empty">该分类下暂无已选性状</div>`;
+                return;
+            }
+            box.innerHTML = `<div class="trait-grid">` + shown.map(t => {
+                const d = resolveTrait(item, t);
+                let bodyHtml = '';
+                // GEBV 区：有值显示数值，无值显示 —（带单位占位）
+                const gebvBlock = d.gebv != null
+                    ? `<div class="trait-gebv ${d.gebvSign}">${d.gebvText}<span class="trait-unit">${t.unit}</span></div>`
+                    : `<div class="trait-missing">— 暂无 GEBV</div>`;
+                // 可靠性/准确性区：三种状态
+                let accBlock = '';
+                if (d.accPct != null) {
+                    accBlock = `<div class="trait-acc">
+                        <div class="trait-acc-label"><span>可靠性 R²</span><span>${d.accPct}%</span></div>
+                        <div class="trait-acc-bar"><div class="trait-acc-fill acc-${d.accClass}" style="width:${d.accPct}%"></div></div>
+                    </div>`;
+                } else if (d.gebv != null) {
+                    accBlock = `<div class="trait-hint warn">可靠性 R² 待补 · 暂无法计算</div>`;
+                } else {
+                    accBlock = `<div class="trait-hint">该性状暂无评估结果</div>`;
+                }
+                bodyHtml = gebvBlock + accBlock;
+                const badge = t.derived ? `<span class="trait-badge derived">派生</span>` : '';
+                const stateTag = d.status === 'gebv_only' ? '仅 GEBV' : d.status === 'rel_only' ? '仅可靠性' : '';
+                const stateHtml = stateTag ? `<div class="trait-hint" style="color:#999;">${stateTag}</div>` : '';
+                return `<div class="trait-card" title="状态：${d.status} · GEBV 字段：${t.src || t.key}">
+                    <div class="trait-name"><span>${t.name}</span>${badge}</div>
+                    ${bodyHtml}
+                    ${stateHtml}
+                    <div class="trait-dir">${t.dir}</div>
+                </div>`;
+            }).join('') + `</div>`;
+        }
+        function refresh() {
+            renderSide(); renderTabs(); renderCards();
+            const c = document.getElementById('trait-count');
+            if (c) c.textContent = `已选 ${selected.size} / ${ALL_KEYS.length}`;
+            const stBox = document.getElementById('trait-stats');
+            if (stBox) {
+                const s = traitStats(item);
+                stBox.innerHTML = `
+                    <span>数据完整度</span>
+                    <span>完整 <b style="color:#558b2f">${s.full}</b></span>
+                    <span>仅 GEBV <b style="color:#e09b2d">${s.gebv_only}</b></span>
+                    <span>仅可靠性 <b style="color:#7b8794">${s.rel_only}</b></span>
+                    <span>暂无数据 <b style="color:#999">${s.missing}</b></span>
+                    <span style="margin-left:auto;">可评估性状 ${ALL_KEYS.length} 项</span>
+                `;
+            }
+        }
+
+        if (side) {
+            side.addEventListener('click', function(e) {
+                const el = e.target;
+                if (el.id === 'trait-all') { ALL_KEYS.forEach(k => selected.add(k)); refresh(); return; }
+                if (el.id === 'trait-reset') { selected.clear(); DEFAULT_KEYS.forEach(k => selected.add(k)); refresh(); return; }
+                if (el.dataset.trait) {
+                    el.checked ? selected.add(el.dataset.trait) : selected.delete(el.dataset.trait);
+                    refresh(); return;
+                }
+                if (el.dataset.group) {
+                    const g = findGroup(el.dataset.group);
+                    g.forEach(t => el.checked ? selected.add(t.key) : selected.delete(t.key));
+                    refresh(); return;
+                }
+                if (el.dataset.cat) {
+                    const c = TRAIT_TREE.find(x => x.key === el.dataset.cat);
+                    const keys = c.groups.reduce((a, g) => a.concat(g.traits.map(t => t.key)), []);
+                    keys.forEach(k => el.checked ? selected.add(k) : selected.delete(k));
+                    refresh(); return;
+                }
+            });
+        }
+        if (tabs) {
+            tabs.addEventListener('click', function(e) {
+                const b = e.target.closest('[data-tab]');
+                if (!b) return;
+                activeCat = b.dataset.tab;
+                renderTabs(); renderCards();
+            });
+        }
+
+        refresh();
     };
 
 
@@ -1498,10 +1976,10 @@
         if (!tbody) return;
         tbody.innerHTML = pageData.map(item => `
             <tr>
-                <td>${item.id}</td>
-                <td>${item.farm}</td>
-                <td>${item.birthday}</td>
-                <td>${item.gender}</td>
+                <td>${item.erhao || '—'}</td>
+                <td>${item.nc || item.farm || '—'}</td>
+                <td>${item.birth || item.birthday || '—'}</td>
+                <td>${item.Par || item.gender || '—'}</td>
                 <td><button class="btn-link" onclick="showDataDetails('${item.id}')">详情</button></td>
             </tr>
         `).join('');
@@ -1513,13 +1991,30 @@
         const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
         const pageNumbers = document.getElementById('page-numbers');
         if (!pageNumbers) return;
+        // 只显示当前页前后各 5 页，相隔的部分用省略号替代，首尾页始终保留
+        const radius = 5;
+        const start = Math.max(1, currentPage - radius);
+        const end = Math.min(totalPages, currentPage + radius);
+        const pages = [];
+        const addPage = (p) => { if (!pages.includes(p)) pages.push(p); };
+        addPage(1);
+        if (start > 2) pages.push('...');
+        for (let i = start; i <= end; i++) addPage(i);
+        if (end < totalPages - 1) pages.push('...');
+        addPage(totalPages);
         let html = '';
-        for (let i = 1; i <= totalPages; i++) {
-            html += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
-        }
+        pages.forEach(p => {
+            if (p === '...') {
+                html += '<span class="ellipsis">.....</span>';
+            } else {
+                html += `<button class="${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`;
+            }
+        });
         pageNumbers.innerHTML = html;
-        document.getElementById('prev-page').disabled = currentPage === 1;
-        document.getElementById('next-page').disabled = currentPage === totalPages;
+        const prevBtn = document.getElementById('prev-page');
+        const nextBtn = document.getElementById('next-page');
+        if (prevBtn) prevBtn.disabled = currentPage === 1;
+        if (nextBtn) nextBtn.disabled = currentPage === totalPages;
         const jumpInput = document.getElementById('page-jump-input');
         if (jumpInput) jumpInput.value = currentPage;
     }
@@ -1562,35 +2057,56 @@
         const farm = document.getElementById('farm-select').value;
         const genderSelect = document.getElementById('gender-select');
         const gender = genderSelect ? genderSelect.value : 'all';
-        const milkMin = parseFloat(document.getElementById('gebv-milk-min')?.value) || -Infinity;
-        const milkMax = parseFloat(document.getElementById('gebv-milk-max')?.value) || Infinity;
         const idSearch = document.getElementById('individual-id').value.trim().toLowerCase();
+        const startDate = document.getElementById('start-date')?.value || '';
+        const endDate = document.getElementById('end-date')?.value || '';
+        // 下拉框 value 是拼音，数据里 nc 是牛场中文名，需映射后再比较
+        const FARM_NAME = {
+            caoyuan: '草原锦茂', huaao: '华澳大地', liangan: '良安祥和',
+            linqing: '临清乳泰', ningbo: '宁波牛奶集团', weipin: '山东唯品',
+            aoya: '神州澳亚', shijie: '视界牧业', jinlan: '泰安金兰'
+        };
+        const farmName = FARM_NAME[farm] || farm;
 
         filteredData = rawData.filter(item => {
-            if (farm !== 'all' && item.farm !== farm) return false;
-            if (gender !== 'all' && item.gender !== gender) return false;
-            if (item.milk_gebv < milkMin || item.milk_gebv > milkMax) return false;
-            if (idSearch && !item.id.toLowerCase().includes(idSearch)) return false;
+            const nc = item.nc || item.farm || '';
+            const birth = item.birth || item.birthday || '';
+            const par = item.Par || item.gender || '';
+            if (farm !== 'all' && nc !== farmName) return false;
+            if (gender !== 'all' && par !== gender) return false;
+            // 暂无测定时间列，暂以出生日期作为时间筛选依据；设了日期范围时排除缺出生日期的记录
+            if (startDate || endDate) {
+                if (!birth) return false;
+                if (startDate && birth < startDate) return false;
+                if (endDate && birth > endDate) return false;
+            }
+            if (idSearch && !String(item.erhao || '').toLowerCase().includes(idSearch)) return false;
             return true;
         });
         currentPage = 1;
         renderTable();
     }
 
-    // ========== 导出 CSV（修改列） ==========
+    // ========== 导出 CSV：42 个性状的育种值 + 准确性，缺失留空 ==========
     function exportToCSV() {
-        const headers = ['个体ID', '牧场名称', '出生日期', '胎次', '初产日龄GEBV', '初配日龄GEBV', '空怀天数GEBV', '首末次配种间隔GEBV', '重复配种次数GEBV', '产犊间隔GEBV', '产后首配GEBV', '妊娠长度GEBV'];
-        const rows = filteredData.map(item => [
-            item.id, item.farm, item.birthday, item.gender,
-            item.milk_gebv, item.fat_gebv, item.protein_gebv, item.scs,
-            item.persistency, item.fertility, item.udder, item.feet_legs
-        ]);
-        let csvContent = headers.join(',') + '\n';
-        rows.forEach(row => csvContent += row.join(',') + '\n');
+        const allTraits = TRAIT_TREE.reduce((a, c) => a.concat(c.groups.reduce((x, g) => x.concat(g.traits), [])), []);
+        const headers = ['耳号', '牛场', '出生日期', '胎次'];
+        allTraits.forEach(t => { headers.push(t.name + '(' + t.key + ')育种值', t.name + '(' + t.key + ')可靠性R²'); });
+        const rows = filteredData.map(item => {
+            const base = [item.erhao || '', item.nc || item.farm || '', item.birth || item.birthday || '', item.Par || item.gender || ''];
+            allTraits.forEach(t => {
+                const d = resolveTrait(item, t);
+                base.push(d.gebv != null ? d.gebv : '', d.accPct != null ? d.accPct + '%' : '');
+            });
+            return base;
+        });
+        const esc = v => { const s = String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+        let csvContent = headers.map(esc).join(',') + '\n';
+        rows.forEach(row => csvContent += row.map(esc).join(',') + '\n');
         const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `遗传数据_${new Date().toISOString().slice(0,10)}.csv`;
+        link.download = `遗传数据_含${allTraits.length}性状_${new Date().toISOString().slice(0,10)}.csv`;
         link.click();
     }
 
@@ -1655,8 +2171,9 @@
         th.style.cursor = 'pointer';
     });
 
-    // ========== 初始渲染 ==========
+    // ========== 初始渲染：先用演示数据渲染，再异步尝试云端加载 ==========
     renderTable();
+    loadFromSupabase().then(ok => { if (ok) renderTable(); });
 
     // ========== 工具函数 ==========
     function getRandomInt(min, max) {
